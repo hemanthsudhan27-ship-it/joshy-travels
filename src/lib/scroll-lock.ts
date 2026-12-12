@@ -116,3 +116,4 @@ export function useScrollLock(isLocked: boolean, lockId: string): void {
     }
   }, [isLocked, lockId]);
 }
+

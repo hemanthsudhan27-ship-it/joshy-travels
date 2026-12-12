@@ -111,16 +111,7 @@ export async function readJsonData<T>(relativePath: string, defaultData: T): Pro
       const ghFile = await getGitHubFile(relativePath)
       if (ghFile && ghFile.content) {
         const decoded = Buffer.from(ghFile.content, 'base64').toString('utf-8')
-        const parsed = JSON.parse(decoded) as T
-        // Also update local copy in development
-        try {
-          const localPath = resolveLocalPath(relativePath)
-          await fs.mkdir(path.dirname(localPath), { recursive: true })
-          await fs.writeFile(localPath, JSON.stringify(parsed, null, 2), 'utf-8')
-        } catch {
-          // Ignore local write error in read-only environments
-        }
-        return parsed
+        return JSON.parse(decoded) as T
       }
     } catch (err) {
       console.warn(`GitHub read failed for ${relativePath}, falling back to local file:`, err)
