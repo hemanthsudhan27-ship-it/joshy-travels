@@ -215,13 +215,13 @@ export default function EnquiriesTab() {
 
         {/* Quick Counters */}
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1.5 rounded-full bg-[#FFD700]/15 border border-[#FFD700]/30 text-[#FFD700] text-xs font-bold">
+          <span className="px-3 py-1.5 rounded-md bg-[#FFD700]/15 border border-[#FFD700]/30 text-[#FFD700] text-xs font-bold">
             {pendingCount} Pending
           </span>
-          <span className="px-3 py-1.5 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-400 text-xs font-bold">
+          <span className="px-3 py-1.5 rounded-md bg-sky-500/15 border border-sky-500/30 text-sky-400 text-xs font-bold">
             {followedUpCount} Followed Up
           </span>
-          <span className="px-3 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-bold">
+          <span className="px-3 py-1.5 rounded-md bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-bold">
             {convertedCount} Converted
           </span>
         </div>
@@ -256,7 +256,7 @@ export default function EnquiriesTab() {
             <button
               key={tab.key}
               onClick={() => setStatusFilter(tab.key)}
-              className={`px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider transition-all ${
+              className={`px-3 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all ${
                 statusFilter === tab.key
                   ? "bg-[#FFD700] text-black shadow-[0_0_15px_rgba(255,215,0,0.25)]"
                   : "bg-white/5 text-[#A3A3A3] hover:text-white border border-white/5"
@@ -317,7 +317,7 @@ export default function EnquiriesTab() {
                       <h3 className="font-bold text-white text-base font-syne">
                         {enquiry.name}
                       </h3>
-                      <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold border uppercase tracking-wider ${cfg.badge}`}>
+                      <span className={`px-2.5 py-0.5 rounded-md text-[10px] font-bold border uppercase tracking-wider ${cfg.badge}`}>
                         {cfg.label}
                       </span>
                     </div>

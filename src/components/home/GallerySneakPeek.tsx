@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, MapPin, Sparkles, Eye } from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
 import defaultGalleryData from "@/data/gallery.json";
 
 interface GalleryItem {
@@ -74,7 +74,7 @@ export default function GallerySneakPeek() {
 
           <Link
             href="/gallery"
-            className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full border border-gold/40 text-gold hover:bg-gold hover:text-black font-semibold text-xs sm:text-sm uppercase tracking-wider transition-all duration-300 group self-start lg:self-end shadow-[0_0_20px_rgba(255,215,0,0.1)] hover:shadow-[0_0_25px_rgba(255,215,0,0.3)]"
+            className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-lg border border-gold/40 text-gold hover:bg-gold hover:text-black font-semibold text-xs sm:text-sm uppercase tracking-wider transition-all duration-300 group self-start lg:self-end shadow-[0_0_20px_rgba(255,215,0,0.1)] hover:shadow-[0_0_25px_rgba(255,215,0,0.3)]"
           >
             <span>View Full Gallery ({defaultGalleryData.length}+ Photos)</span>
             <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -87,7 +87,7 @@ export default function GallerySneakPeek() {
           {mainItem && (
             <Link
               href="/gallery"
-              className="lg:col-span-7 group relative rounded-3xl overflow-hidden aspect-[4/3] lg:aspect-auto lg:min-h-[540px] bg-zinc-950 border border-white/10 hover:border-gold/50 shadow-2xl transition-all duration-500 flex flex-col justify-between"
+              className="lg:col-span-7 group relative rounded-3xl overflow-hidden aspect-[4/3] lg:aspect-auto lg:min-h-[540px] bg-zinc-950 border border-white/10 hover:border-gold/50 shadow-2xl transition-all duration-500 flex flex-col justify-end"
             >
               <Image
                 src={mainItem.image}
@@ -98,25 +98,15 @@ export default function GallerySneakPeek() {
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
               />
 
-              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-black/20" />
-
-              {/* Top Badges */}
-              <div className="relative z-10 p-6 sm:p-8 flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/70 backdrop-blur-md border border-gold/40 text-[11px] font-semibold tracking-wider uppercase text-gold">
-                  <Sparkles className="w-3 h-3 text-gold" />
-                  {mainItem.categoryLabel}
-                </span>
-
-                <div className="w-10 h-10 rounded-full bg-black/60 backdrop-blur-md border border-white/20 flex items-center justify-center text-white/80 group-hover:bg-gold group-hover:text-black group-hover:border-gold transition-all duration-300">
-                  <Eye className="w-4 h-4" />
-                </div>
-              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent" />
 
               {/* Bottom Details */}
               <div className="relative z-10 p-6 sm:p-8">
                 <div className="flex items-center gap-1.5 text-xs font-semibold text-gold mb-2">
                   <MapPin className="w-3.5 h-3.5" />
                   <span>{mainItem.location}</span>
+                  <span className="text-white/30">&middot;</span>
+                  <span className="uppercase tracking-wider text-[10px] text-white/80">{mainItem.categoryLabel}</span>
                 </div>
                 <h3 className="font-display font-bold text-2xl sm:text-3xl text-white group-hover:text-gold transition-colors duration-200 mb-2 leading-tight">
                   {mainItem.title}
@@ -134,7 +124,7 @@ export default function GallerySneakPeek() {
               <Link
                 key={item.id}
                 href="/gallery"
-                className="group relative rounded-2xl overflow-hidden aspect-[4/3] bg-zinc-950 border border-white/10 hover:border-gold/50 shadow-xl transition-all duration-500 flex flex-col justify-between hover:-translate-y-1"
+                className="group relative rounded-2xl overflow-hidden aspect-[4/3] bg-zinc-950 border border-white/10 hover:border-gold/50 shadow-xl transition-all duration-500 flex flex-col justify-end hover:-translate-y-1"
               >
                 <Image
                   src={item.image}
@@ -147,21 +137,13 @@ export default function GallerySneakPeek() {
 
                 <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
 
-                {/* Top Location Kicker */}
-                <div className="relative z-10 p-4">
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-black/75 backdrop-blur-md border border-white/15 text-[10px] font-medium text-white/90">
-                    <MapPin className="w-3 h-3 text-gold" />
-                    <span className="truncate max-w-[150px]">{item.location}</span>
-                  </span>
-                </div>
-
                 {/* Bottom Details */}
                 <div className="relative z-10 p-4">
                   <h4 className="font-display font-bold text-sm sm:text-base text-white group-hover:text-gold transition-colors duration-200 line-clamp-1 leading-snug">
                     {item.title}
                   </h4>
                   <span className="text-[10px] uppercase tracking-wider text-gold font-mono block mt-0.5">
-                    {item.categoryLabel}
+                    {item.location} &middot; {item.categoryLabel}
                   </span>
                 </div>
               </Link>

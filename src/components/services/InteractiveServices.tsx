@@ -153,7 +153,7 @@ export default function InteractiveServices() {
                   href={getWhatsappUrl(activeService.title)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-gold text-black font-semibold text-xs sm:text-sm tracking-wide hover:bg-[#ffe033] hover:shadow-[0_0_20px_rgba(255,215,0,0.3)] transition-all duration-300 group"
+                  className="inline-flex items-center gap-2.5 px-6 py-3 rounded-lg bg-gold text-black font-semibold text-xs sm:text-sm tracking-wide hover:bg-[#ffe033] hover:shadow-[0_0_20px_rgba(255,215,0,0.3)] transition-all duration-300 group"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>Discover Service</span>

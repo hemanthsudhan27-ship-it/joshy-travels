@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Clock, MapPin } from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
 import { packagesData, PackageDetail } from "@/data/packagesData";
 
 interface SimilarPackagesProps {
@@ -51,10 +51,6 @@ export default function SimilarPackages({ currentSlug }: SimilarPackagesProps) {
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-                <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-md text-[11px] text-white/90 font-medium flex items-center gap-1 border border-white/10">
-                  <Clock className="w-3 h-3 text-gold" />
-                  <span>{item.duration}</span>
-                </div>
                 <div className="absolute bottom-3 left-4 text-xs text-white/80 flex items-center gap-1 font-medium">
                   <MapPin className="w-3 h-3 text-gold" />
                   <span className="truncate max-w-[240px]">{item.destination}</span>
@@ -63,6 +59,9 @@ export default function SimilarPackages({ currentSlug }: SimilarPackagesProps) {
 
               <div className="p-5 flex flex-col justify-between flex-1">
                 <div>
+                  <span className="text-[10px] uppercase tracking-wider text-gold font-semibold block mb-1">
+                    {item.duration}
+                  </span>
                   <h3 className="font-heading text-lg font-bold text-white group-hover:text-gold transition-colors mb-2">
                     {item.title}
                   </h3>

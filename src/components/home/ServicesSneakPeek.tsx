@@ -67,7 +67,7 @@ export default function ServicesSneakPeek() {
 
           <Link
             href="/services"
-            className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full border border-gold/40 text-gold hover:bg-gold hover:text-black font-semibold text-xs sm:text-sm uppercase tracking-wider transition-all duration-300 group self-start lg:self-end shadow-[0_0_20px_rgba(255,215,0,0.1)] hover:shadow-[0_0_25px_rgba(255,215,0,0.3)]"
+            className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-lg border border-gold/40 text-gold hover:bg-gold hover:text-black font-semibold text-xs sm:text-sm uppercase tracking-wider transition-all duration-300 group self-start lg:self-end shadow-[0_0_20px_rgba(255,215,0,0.1)] hover:shadow-[0_0_25px_rgba(255,215,0,0.3)]"
           >
             <span>Explore All 9 Services</span>
             <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />

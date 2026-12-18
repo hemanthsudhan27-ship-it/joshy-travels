@@ -35,7 +35,7 @@ export default function CustomTripBanner() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full bg-gold text-black font-semibold text-sm sm:text-base tracking-wide hover:bg-[#ffe033] hover:shadow-[0_0_30px_rgba(255,215,0,0.35)] transition-all duration-300 group"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-lg bg-gold text-black font-semibold text-sm sm:text-base tracking-wide hover:bg-[#ffe033] hover:shadow-[0_0_30px_rgba(255,215,0,0.35)] transition-all duration-300 group"
               >
                 <MessageCircle className="w-5 h-5 transition-transform duration-300 group-hover:rotate-12" />
                 <span>Plan a Custom Journey</span>
@@ -43,7 +43,7 @@ export default function CustomTripBanner() {
 
               <a
                 href="#catalog"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full border border-white/20 text-white font-medium text-sm sm:text-base hover:border-gold hover:text-gold transition-all duration-300 group"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg border border-white/20 text-white font-medium text-sm sm:text-base hover:border-gold hover:text-gold transition-all duration-300 group"
               >
                 <span>Browse All Collections</span>
                 <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />

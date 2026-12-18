@@ -89,7 +89,7 @@ export default function Navbar() {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-full border border-gold text-gold text-sm font-semibold tracking-wide hover:bg-gold hover:text-black transition-all duration-300 group"
+            className="inline-flex items-center gap-2.5 px-6 py-2.5 rounded-lg border border-gold text-gold text-sm font-semibold tracking-wide hover:bg-gold hover:text-black transition-all duration-300 group"
           >
             <MessageCircle className="w-4 h-4 transition-transform duration-300 group-hover:rotate-12" />
             <span>Enquire Now</span>
@@ -132,7 +132,7 @@ export default function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-gold text-gold text-sm font-semibold hover:bg-gold hover:text-black transition-all duration-300"
+                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-gold text-gold text-sm font-semibold hover:bg-gold hover:text-black transition-all duration-300"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>Enquire Now</span>

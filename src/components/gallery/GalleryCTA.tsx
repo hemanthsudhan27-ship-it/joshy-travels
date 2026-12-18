@@ -34,7 +34,7 @@ export default function GalleryCTA() {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-gold text-black font-semibold text-sm hover:bg-white transition-all duration-300 group"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-lg bg-gold text-black font-semibold text-sm hover:bg-white transition-all duration-300 group"
           >
             <MessageCircle className="w-4 h-4 transition-transform group-hover:scale-110" />
             <span>Consult on WhatsApp</span>
@@ -42,7 +42,7 @@ export default function GalleryCTA() {
 
           <Link
             href="/packages"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full border border-white/20 text-white font-medium text-sm hover:border-gold hover:text-gold transition-colors"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg border border-white/20 text-white font-medium text-sm hover:border-gold hover:text-gold transition-colors"
           >
             <span>Explore Tour Packages</span>
             <ArrowRight className="w-4 h-4" />

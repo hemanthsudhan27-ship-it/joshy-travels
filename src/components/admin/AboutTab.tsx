@@ -222,7 +222,7 @@ export default function AboutTab() {
         <button
           onClick={handleSave}
           disabled={saving}
-          className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#FFD700] text-black text-xs font-bold uppercase tracking-wider hover:bg-white transition-all shadow-[0_0_20px_rgba(255,215,0,0.2)] disabled:opacity-50"
+          className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#FFD700] text-black text-xs font-bold uppercase tracking-wider hover:bg-white transition-all shadow-[0_0_20px_rgba(255,215,0,0.2)] disabled:opacity-50"
         >
           {saving ? 'Committing...' : 'Commit All Changes'}
         </button>
@@ -823,7 +823,7 @@ export default function AboutTab() {
           <button
             type="submit"
             disabled={saving}
-            className="px-8 py-3 rounded-full bg-[#FFD700] text-black text-xs font-bold uppercase tracking-wider hover:bg-white transition-all shadow-[0_0_20px_rgba(255,215,0,0.2)] disabled:opacity-50"
+            className="px-8 py-3 rounded-lg bg-[#FFD700] text-black text-xs font-bold uppercase tracking-wider hover:bg-white transition-all shadow-[0_0_20px_rgba(255,215,0,0.2)] disabled:opacity-50"
           >
             {saving ? 'Committing Changes...' : 'Save & Commit About Changes'}
           </button>

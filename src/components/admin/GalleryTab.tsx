@@ -230,7 +230,7 @@ export default function GalleryTab() {
 
         <button
           onClick={handleOpenAdd}
-          className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#FFD700] text-black text-xs font-bold uppercase tracking-wider hover:bg-white transition-all shadow-[0_0_20px_rgba(255,215,0,0.2)]"
+          className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-[#FFD700] text-black text-xs font-bold uppercase tracking-wider hover:bg-white transition-all shadow-[0_0_20px_rgba(255,215,0,0.2)]"
         >
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 4v16m8-8H4" />
@@ -260,7 +260,7 @@ export default function GalleryTab() {
         <div className="flex flex-wrap gap-2 w-full lg:w-auto">
           <button
             onClick={() => setActiveCategoryFilter('all')}
-            className={`px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider transition-all ${
+            className={`px-3 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all ${
               activeCategoryFilter === 'all'
                 ? 'bg-[#FFD700] text-black shadow-[0_0_15px_rgba(255,215,0,0.25)]'
                 : 'bg-white/5 text-[#A3A3A3] hover:text-white border border-white/5'
@@ -272,7 +272,7 @@ export default function GalleryTab() {
             <button
               key={cat.value}
               onClick={() => setActiveCategoryFilter(cat.value)}
-              className={`px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider transition-all ${
+              className={`px-3 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all ${
                 activeCategoryFilter === cat.value
                   ? 'bg-[#FFD700] text-black shadow-[0_0_15px_rgba(255,215,0,0.25)]'
                   : 'bg-white/5 text-[#A3A3A3] hover:text-white border border-white/5'
@@ -325,21 +325,14 @@ export default function GalleryTab() {
                 </div>
               )}
               <div className="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent" />
-
-              {/* Badges */}
-              <div className="absolute top-3 left-3 flex flex-wrap gap-2">
-                <span className="px-2.5 py-1 rounded-full bg-black/80 backdrop-blur-md border border-[#FFD700]/40 text-[#FFD700] text-[9px] font-bold uppercase tracking-widest">
-                  {item.categoryLabel}
-                </span>
-                <span className="px-2 py-1 rounded-full bg-black/80 backdrop-blur-md border border-white/20 text-white text-[9px] font-mono uppercase">
-                  {item.aspect}
-                </span>
-              </div>
             </div>
 
             {/* Content Details */}
             <div className="p-5 flex-1 flex flex-col justify-between">
               <div>
+                <p className="text-[10px] text-[#FFD700] font-bold uppercase tracking-wider mb-1">
+                  {item.categoryLabel} &middot; {item.aspect}
+                </p>
                 <p className="text-[10px] text-[#A3A3A3] font-bold uppercase tracking-wider mb-1">
                   📍 {item.location}
                 </p>

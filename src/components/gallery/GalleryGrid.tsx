@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { MapPin, Maximize2, Sparkles } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { galleryData, GalleryItem } from "@/data/galleryData";
 import GalleryLightbox from "./GalleryLightbox";
 
@@ -43,7 +43,7 @@ export default function GalleryGrid() {
                 key={cat.key}
                 type="button"
                 onClick={() => setActiveCategory(cat.key)}
-                className={`px-5 py-2.5 rounded-full text-xs font-semibold tracking-wider uppercase transition-all duration-300 cursor-pointer ${
+                className={`px-5 py-2.5 rounded-lg text-xs font-semibold tracking-wider uppercase transition-all duration-300 cursor-pointer ${
                   isActive
                     ? "bg-gold text-black shadow-lg shadow-gold/20"
                     : "bg-white/[0.04] text-white/70 border border-white/10 hover:border-gold/40 hover:text-white"
@@ -84,23 +84,13 @@ export default function GalleryGrid() {
                 {/* Dark Scrim */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent transition-opacity duration-300 group-hover:opacity-95" />
 
-                {/* Top Badge: Category */}
-                <div className="absolute top-4 left-4 right-4 flex items-center justify-between z-10">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-[10px] font-semibold tracking-wider uppercase text-gold">
-                    <Sparkles className="w-2.5 h-2.5 text-gold" />
-                    {item.categoryLabel}
-                  </span>
-
-                  <div className="w-8 h-8 rounded-full bg-black/60 backdrop-blur-md border border-white/15 flex items-center justify-center text-white/60 group-hover:text-gold group-hover:border-gold transition-colors">
-                    <Maximize2 className="w-3.5 h-3.5" />
-                  </div>
-                </div>
-
                 {/* Bottom Caption Overlay */}
                 <div className="relative z-10 p-5 sm:p-6 transition-transform duration-300 group-hover:-translate-y-1">
                   <div className="flex items-center gap-1.5 text-xs text-white/70 mb-1.5">
                     <MapPin className="w-3.5 h-3.5 text-gold" />
                     <span>{item.location}</span>
+                    <span className="text-white/30">&middot;</span>
+                    <span className="text-gold/90 uppercase tracking-wider text-[10px] font-semibold">{item.categoryLabel}</span>
                   </div>
                   <h3 className="font-heading text-lg sm:text-xl font-bold text-white group-hover:text-gold transition-colors leading-snug">
                     {item.title}

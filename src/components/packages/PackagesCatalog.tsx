@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Clock, MapPin, Sparkles } from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
 import { packagesData, type PackageDetail } from "@/data/packagesData";
 import EnquiryModal from "@/components/common/EnquiryModal";
 
@@ -68,7 +68,7 @@ export default function PackagesCatalog() {
                   key={tab.key}
                   type="button"
                   onClick={() => setActiveFilter(tab.key)}
-                  className={`px-6 py-2.5 rounded-full text-xs sm:text-sm font-semibold tracking-wide whitespace-nowrap transition-all duration-300 ${
+                  className={`px-6 py-2.5 rounded-lg text-xs sm:text-sm font-semibold tracking-wide whitespace-nowrap transition-all duration-300 ${
                     isActive
                       ? "bg-gold text-black shadow-[0_0_20px_rgba(255,215,0,0.3)] scale-105"
                       : "bg-zinc-950/80 text-white/70 border border-white/10 hover:border-gold/40 hover:text-white"
@@ -102,20 +102,7 @@ export default function PackagesCatalog() {
                     />
 
                     {/* Scrim Gradient */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/20 to-black/40" />
-
-                    {/* Top Badges */}
-                    <div className="absolute top-4 left-4 right-4 flex items-center justify-between z-10">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-[11px] font-semibold tracking-wider uppercase text-gold">
-                        <Sparkles className="w-3 h-3 text-gold" />
-                        {pkg.categoryLabel || pkg.category}
-                      </span>
-
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-[11px] font-medium tracking-wide text-white/90">
-                        <Clock className="w-3 h-3 text-white/70" />
-                        {pkg.duration}
-                      </span>
-                    </div>
+                    <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/20 to-transparent" />
 
                     {/* Destination Kicker on bottom of image */}
                     <div className="absolute bottom-4 left-6 z-10 flex items-center gap-1.5 text-xs text-white/80 font-medium">
@@ -127,6 +114,9 @@ export default function PackagesCatalog() {
                   {/* Card Body Content */}
                   <div className="p-6 sm:p-7 flex flex-col justify-between flex-1">
                     <div>
+                      <p className="text-[11px] uppercase tracking-wider text-gold font-semibold mb-1.5">
+                        {pkg.categoryLabel || pkg.category} &middot; {pkg.duration}
+                      </p>
                       <Link href={`/packages/${pkg.slug}`}>
                         <h3 className="font-display font-bold text-2xl sm:text-3xl text-white group-hover:text-gold transition-colors duration-200 mb-3 leading-tight">
                           {pkg.title}
@@ -162,14 +152,14 @@ export default function PackagesCatalog() {
                       <div className="flex items-center gap-2">
                         <Link
                           href={`/packages/${pkg.slug}`}
-                          className="px-3.5 py-2 rounded-full border border-white/20 text-white text-xs font-semibold hover:border-gold hover:text-gold transition-colors"
+                          className="px-3.5 py-2 rounded-lg border border-white/20 text-white text-xs font-semibold hover:border-gold hover:text-gold transition-colors"
                         >
                           Itinerary
                         </Link>
                         <button
                           type="button"
                           onClick={() => handleOpenEnquiry(pkg)}
-                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-gold text-black text-xs font-bold hover:bg-white transition-colors cursor-pointer"
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-gold text-black text-xs font-bold hover:bg-white transition-colors cursor-pointer"
                         >
                           <span>Enquire</span>
                           <ArrowRight className="w-3 h-3" />

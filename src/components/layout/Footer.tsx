@@ -101,7 +101,7 @@ export default function Footer({ variant = "default" }: FooterProps) {
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 px-8 py-3.5 rounded-full bg-gold text-black font-semibold text-sm sm:text-base tracking-wide hover:bg-[#ffe033] hover:shadow-[0_0_30px_rgba(255,215,0,0.35)] transition-all duration-300 group"
+              className="inline-flex items-center gap-3 px-8 py-3.5 rounded-lg bg-gold text-black font-semibold text-sm sm:text-base tracking-wide hover:bg-[#ffe033] hover:shadow-[0_0_30px_rgba(255,215,0,0.35)] transition-all duration-300 group"
             >
               <MessageCircle className="w-5 h-5 transition-transform duration-300 group-hover:rotate-12" />
               <span>Enquire on WhatsApp</span>

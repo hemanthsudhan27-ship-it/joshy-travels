@@ -147,7 +147,7 @@ export default function GalleryLightbox({
               <Link
                 href={`/packages/${currentItem.packageSlug}`}
                 onClick={onClose}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-white/20 text-white text-xs font-semibold hover:border-gold hover:text-gold transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-white/20 text-white text-xs font-semibold hover:border-gold hover:text-gold transition-colors"
               >
                 <span>View Package</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -158,7 +158,7 @@ export default function GalleryLightbox({
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gold text-black text-xs font-bold hover:bg-white transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-gold text-black text-xs font-bold hover:bg-white transition-colors"
             >
               <MessageCircle className="w-3.5 h-3.5" />
               <span>Enquire About This</span>

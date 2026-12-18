@@ -40,7 +40,7 @@ export default function PackageHero({ pkg }: PackageHeroProps) {
 
         {/* Eyebrow & Category */}
         <div className="flex flex-wrap items-center gap-3 mb-4">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/15 border border-gold/40 text-xs uppercase tracking-wider text-gold font-semibold">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-gold/15 border border-gold/40 text-xs uppercase tracking-wider text-gold font-semibold">
             <Sparkles className="w-3.5 h-3.5 text-gold" />
             {pkg.categoryLabel}
           </span>

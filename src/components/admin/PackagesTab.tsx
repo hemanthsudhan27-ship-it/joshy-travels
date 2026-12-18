@@ -317,15 +317,15 @@ export default function PackagesTab() {
                     unoptimized
                     className="object-cover"
                   />
-                  <div className="absolute top-2 left-2 px-2.5 py-1 rounded-md bg-black/70 backdrop-blur-md text-[10px] font-semibold text-gold border border-white/10">
-                    {pkg.categoryLabel}
-                  </div>
                   <div className="absolute bottom-2 left-2 px-2.5 py-1 rounded-md bg-black/70 backdrop-blur-md text-[10px] text-white/90 flex items-center gap-1">
                     <Clock className="w-3 h-3 text-gold" />
                     <span>{pkg.duration}</span>
                   </div>
                 </div>
 
+                <span className="text-[10px] uppercase tracking-wider text-gold font-semibold block mb-1">
+                  {pkg.categoryLabel}
+                </span>
                 <h3 className="font-heading text-lg font-bold text-white mb-1">
                   {pkg.title}
                 </h3>

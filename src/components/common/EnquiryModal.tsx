@@ -239,7 +239,7 @@ export default function EnquiryModal({
               <button
                 type="button"
                 onClick={handleClose}
-                className="px-8 py-3 rounded-full bg-[#FFD700] hover:bg-white text-black font-bold text-xs uppercase tracking-wider transition-all shadow-[0_0_20px_rgba(255,215,0,0.25)]"
+                className="px-8 py-3 rounded-lg bg-[#FFD700] hover:bg-white text-black font-bold text-xs uppercase tracking-wider transition-all shadow-[0_0_20px_rgba(255,215,0,0.25)]"
               >
                 Close Window
               </button>
