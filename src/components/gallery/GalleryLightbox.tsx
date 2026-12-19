@@ -145,11 +145,11 @@ export default function GalleryLightbox({
           <div className="flex items-center gap-3 shrink-0">
             {currentItem.packageSlug && (
               <Link
-                href={`/packages/${currentItem.packageSlug}`}
+                href={`/destinations/${currentItem.packageSlug}`}
                 onClick={onClose}
                 className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-white/20 text-white text-xs font-semibold hover:border-gold hover:text-gold transition-colors"
               >
-                <span>View Package</span>
+                <span>Explore Destination</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             )}

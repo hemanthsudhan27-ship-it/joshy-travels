@@ -36,7 +36,7 @@ export const faqData: FAQEntry[] = [
       "service list", "type of services"
     ],
     answer:
-      "Joshy Travels offers a comprehensive range of travel services:\n\n• **Tour Packages** — Domestic & International curated itineraries\n• **Flight Ticketing** — Domestic & international bookings\n• **Hotel Reservations** — Luxury & boutique stays\n• **Visa Assistance** — Documentation guidance & support\n• **Customized Trips** — Fully bespoke private itineraries\n• **Honeymoon Packages** — Romantic getaways designed for couples\n• **Family Holidays** — Kid-friendly, all-inclusive family trips\n• **Group Tours** — Coordinated travel for groups of all sizes",
+      "Joshy Travels offers 8 dedicated travel services:\n\n• **Customized Tour Packages** — Trips tailored around your dates & preferences\n• **Domestic and International Tours** — Curated India & global journeys\n• **All Types of Vehicle Rentals** — Sedans, SUVs, Tempo Travellers & tourist buses\n• **Flights to Anywhere** — Domestic & international air ticketing\n• **Hotel and Resort Bookings** — Verified stays from boutique hotels to luxury resorts\n• **Students Tour Packages** — Organized school & college group excursions\n• **Pilgrim Packages** — Comfortable, peaceful sacred tours\n• **Honeymoon Packages** — Romantic escapes crafted for couples",
     followUps: [
       "Do you arrange international trips?",
       "Can I customize my itinerary?",
@@ -73,7 +73,7 @@ export const faqData: FAQEntry[] = [
       "india trip", "kerala", "rajasthan", "goa", "himalayas", "andaman"
     ],
     answer:
-      "Yes! Joshy Travels offers curated domestic tour packages across India's most iconic destinations — from the backwaters of Kerala and the golden deserts of Rajasthan, to the beaches of Goa, the temples of Tamil Nadu, and the majestic Himalayas. Each itinerary is crafted to reflect the region's authentic culture and natural beauty.\n\nContact our team to discuss available domestic packages and customise an itinerary to your interests.",
+      "Yes! Joshy Travels curates domestic tours across India's most loved regions — including **Kashmir** (4N / 5D), **Leh Ladakh** (4N / 5D), and **Goa** (2D / 3N), alongside tailored Kerala, Himalayan, and Rajasthan journeys.\n\nVisit our Destinations page to read our guides, or enquire on WhatsApp to customize a domestic trip around your dates.",
     followUps: [
       "Can I customize my itinerary?",
       "Do you offer family holiday packages?",
@@ -94,7 +94,7 @@ export const faqData: FAQEntry[] = [
       "world tour", "global"
     ],
     answer:
-      "Absolutely! International travel is our speciality. Joshy Travels curates premium packages to some of the world's most coveted destinations, including:\n\n• **Asia** — Bali, Singapore, Thailand, Sri Lanka, Maldives\n• **Middle East** — Dubai, Abu Dhabi\n• **Europe** — Switzerland, Italy (Amalfi Coast), France, UK\n• **And many more** — based on your dream destination\n\nEach international package includes carefully vetted accommodation, transfers, and guided experiences.",
+      "Absolutely! Joshy Travels curates international holidays across popular regional escapes and worldwide destinations — including **Malaysia** (3N / 4D), **Thailand** (3N / 4D), **Bali** (3N / 4D), and **Nepal** (4N / 5D), as well as custom long-haul journeys tailored on request.\n\nEach international trip is arranged with flights, vetted hotels & resorts, private transfers, and tourist clearance guidance.",
     followUps: [
       "Do you provide visa assistance?",
       "What travel packages do you offer?",
@@ -111,7 +111,7 @@ export const faqData: FAQEntry[] = [
       "package options", "which packages", "what trips"
     ],
     answer:
-      "Joshy Travels offers a diverse range of thoughtfully curated travel packages:\n\n• **Bali Escape** — Lush tropical paradise, temples & rice terraces\n• **Switzerland Explorer** — Alpine grandeur, Matterhorn & pristine lakes\n• **Dubai Getaway** — Iconic skyline, desert safaris & luxury shopping\n• **Honeymoon Specials** — Romantic escapes for couples\n• **Family Holidays** — Fun-filled, safe & memorable family adventures\n• **Group Tours** — Shared experiences for friends or colleagues\n• **Custom Itineraries** — Fully personalised to your wishes\n\nVisit the Packages page to explore full itineraries, or enquire to discuss a bespoke trip.",
+      "At Joshy Travels, we offer customized tours designed around your dates and preferences. Our featured tours include:\n\n• **Malaysia** — 3 Nights / 4 Days\n• **Thailand** — 3 Nights / 4 Days\n• **Bali** — 3 Nights / 4 Days\n• **Nepal** — 4 Nights / 5 Days\n• **Kashmir** — 4 Nights / 5 Days\n• **Leh Ladakh** — 4 Nights / 5 Days\n• **Goa** — 2 Days / 3 Nights\n\nVisit our Destinations page to read full destination guides and enquire for a customized itinerary.",
     followUps: [
       "Do you arrange international trips?",
       "Can I customize my itinerary?",
@@ -383,6 +383,57 @@ export const faqData: FAQEntry[] = [
     followUps: [
       "What travel packages do you offer?",
       "Can I customize my itinerary?",
+      "How can I contact Joshy Travels?",
+    ],
+    whatsappRedirect: true,
+  },
+
+  // ── VEHICLE RENTALS, STUDENTS & PILGRIM TOURS ────────────
+  {
+    id: "vehicle-rentals",
+    category: "general",
+    question: "Do you provide vehicle rentals?",
+    keywords: [
+      "vehicle", "vehicle rental", "car rental", "rent a car", "tempo traveller",
+      "bus rental", "coach", "cab", "taxi", "transport", "suv", "sedan",
+      "all types of vehicle rentals"
+    ],
+    answer:
+      "Yes! Joshy Travels provides **All Types of Vehicle Rentals** for solo travellers, families, and large groups — including sedans, SUVs, executive Tempo Travellers, mini-coaches, and tourist buses with experienced drivers for airport transfers and outstation tours.\n\nContact us on WhatsApp with your travel dates, pickup location, and passenger count to arrange the right vehicle.",
+    followUps: [
+      "What services do you provide?",
+      "How can I contact Joshy Travels?",
+    ],
+    whatsappRedirect: true,
+  },
+  {
+    id: "students-tours",
+    category: "group",
+    question: "Do you organize students tour packages?",
+    keywords: [
+      "student", "students", "college", "college tour", "school tour",
+      "industrial visit", "iv", "campus", "university", "students tour packages"
+    ],
+    answer:
+      "Yes! We organize **Students Tour Packages** for schools, colleges, and university groups — including educational trips and industrial visits with safe coach transport, student-friendly accommodations, and coordinated group support.\n\nReach out to our team on WhatsApp with your institution details, student count, and preferred destination.",
+    followUps: [
+      "Do you provide vehicle rentals?",
+      "How can I contact Joshy Travels?",
+    ],
+    whatsappRedirect: true,
+  },
+  {
+    id: "pilgrim-packages",
+    category: "domestic",
+    question: "Do you offer pilgrim packages?",
+    keywords: [
+      "pilgrim", "pilgrimage", "temple", "temple tour", "church", "shrine",
+      "spiritual", "holy", "religious tour", "pilgrim packages", "devotional"
+    ],
+    answer:
+      "Yes! Joshy Travels offers **Pilgrim Packages** thoughtfully paced for families, elders, and group devotees — arranging comfortable transport, convenient stays near sacred sites, and smooth logistics across India and abroad.\n\nMessage us on WhatsApp to plan a comfortable pilgrimage for your family or group.",
+    followUps: [
+      "What services do you provide?",
       "How can I contact Joshy Travels?",
     ],
     whatsappRedirect: true,

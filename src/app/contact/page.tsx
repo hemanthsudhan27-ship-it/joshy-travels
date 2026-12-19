@@ -9,7 +9,7 @@ import ContactFAQ from "@/components/contact/ContactFAQ";
 export const metadata: Metadata = {
   title: "Contact Us | Joshy Travels — Bespoke Journeys & Concierge Coordination",
   description:
-    "Get in touch with Joshy Travels (Joshy Tours & Travels). Direct WhatsApp concierge with our coordinators Joby, Akhil, and team for bespoke tour packages, flights, hotels, and visa assistance.",
+    "Get in touch with Joshy Travels (Joshy Tours & Travels). Direct WhatsApp concierge with our coordinators Joby, Akhil, and team for custom-tailored trips, flights, hotels, and visa assistance.",
 };
 
 export default function ContactPage() {

@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://joshytravels.com"),
   title: "Joshy Travels | Curated Journeys & Luxury Travel Experiences",
   description:
-    "Explore the world with Joshy Travels. Bespoke luxury tour packages, flight ticketing, premium hotel booking, and visa assistance worldwide.",
+    "Explore the world with Joshy Travels. Custom-tailored international and domestic journeys, curated destination guides, flight ticketing, hotel stays, and visa assistance.",
   icons: {
     icon: "/images/logo.png",
   },

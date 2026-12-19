@@ -14,7 +14,7 @@ export default function Footer({ variant = "default" }: FooterProps) {
 
   const navLinks = [
     { label: "Home", href: "/" },
-    { label: "Packages", href: "/packages" },
+    { label: "Destinations", href: "/destinations" },
     { label: "Reviews", href: "/reviews" },
     { label: "Services", href: "/services" },
     { label: "Gallery", href: "/gallery" },

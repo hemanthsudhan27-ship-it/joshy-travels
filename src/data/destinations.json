@@ -1,0 +1,219 @@
+[
+  {
+    "id": "malaysia",
+    "slug": "malaysia",
+    "name": "Malaysia",
+    "countryOrRegion": "Kuala Lumpur, Genting & Batu Caves, Malaysia",
+    "duration": "3 Nights / 4 Days",
+    "tagline": "Futuristic skylines, cool misty highland resorts, limestone temple caves, and vibrant street cuisine.",
+    "category": "international",
+    "categoryLabel": "International Tours",
+    "coverImage": "/images/destinations/malaysia.jpg",
+    "galleryImages": [
+      "/images/destinations/malaysia.jpg"
+    ],
+    "introSummary": "Where glittering skyscrapers rise beside lush rainforest peaks, historic temples, and multicultural warmth.",
+    "overviewParagraphs": [
+      "Malaysia is one of Asia's most effortless yet deeply rewarding international getaways. In a single thoughtfully paced journey, you can step from the illuminated glass towers of Kuala Lumpur into the misty mountain air of Genting Highlands and the dramatic pastel staircase of Batu Caves.",
+      "Across its bustling night markets, gleaming promenades, and rainforest cableways, Malaysia brings Malay, Chinese, and Indian heritage together into an unforgettable blend of architecture, shopping, family entertainment, and culinary discovery."
+    ],
+    "whyVisitIntro": "Ideal for first-time international travellers, families, honeymooners, and student groups alike, a 3-night / 4-day escape lets you experience Malaysia's icons without feeling rushed.",
+    "highlights": [
+      "Stand beneath the iconic Petronas Twin Towers and stroll through landscaped KLCC Park at twilight",
+      "Climb the vibrant rainbow steps to the sacred limestone caverns of Batu Caves",
+      "Ride high above tropical canopies aboard the Awana SkyWay to cool Genting Highlands",
+      "Discover Putrajaya's pink-domed waterfront architecture and Bukit Bintang's lively evening street food",
+      "Enjoy world-class family attractions, observation decks, and duty-free shopping in one compact route"
+    ],
+    "bestTimeToVisit": "Year-round tropical climate; March to October and December to February offer pleasant sightseeing weather across Kuala Lumpur and Genting.",
+    "whyTravelWithUs": "At Joshy Travels, we arrange your Malaysia flights, tourist clearance support, handpicked central city hotels, private vehicle transfers, and sightseeing pacing around your family or group — with direct WhatsApp coordination from departure to return.",
+    "featured": true,
+    "published": true
+  },
+  {
+    "id": "thailand",
+    "slug": "thailand",
+    "name": "Thailand",
+    "countryOrRegion": "Bangkok, Pattaya & Coral Islands, Thailand",
+    "duration": "3 Nights / 4 Days",
+    "tagline": "Emerald Andaman coves, ornate golden temples, floating markets, and effortless tropical hospitality.",
+    "category": "international",
+    "categoryLabel": "International Tours",
+    "coverImage": "/images/destinations/thailand.jpg",
+    "galleryImages": [
+      "/images/destinations/thailand.jpg"
+    ],
+    "introSummary": "Sunlit turquoise bays framed by limestone cliffs, serene Buddhist shrines, and vibrant coastal energy.",
+    "overviewParagraphs": [
+      "Known around the world as the Land of Smiles, Thailand effortlessly balances vibrant city energy with tranquil coastal beauty. Within a 3-night / 4-day itinerary, travellers move seamlessly from Bangkok's gilded riverside temples and bustling markets to white-sand islands lapped by warm turquoise waters.",
+      "Whether your group craves longtail island hopping and sunset beaches, family marine adventures, or authentic Thai flavours along lantern-lit streets, Thailand delivers unforgettable variety within easy flight reach."
+    ],
+    "whyVisitIntro": "Short direct flights, warm hospitality, vivid marine scenery, and unbeatable value make Thailand a perennial favourite for couples, friends, and families.",
+    "highlights": [
+      "Cruise across crystal-clear waters to sun-drenched beaches and vibrant coral reefs",
+      "Admire the ornate golden spires of Bangkok's historic riverside temples and cultural palaces",
+      "Experience lively floating markets, sunset dinner cruises along the Chao Phraya River, and night bazaars",
+      "Tailored coastal relaxation for honeymooners or thrilling water sports and safari parks for families",
+      "World-famous Thai cuisine, spice markets, and soothing traditional hospitality at every stop"
+    ],
+    "bestTimeToVisit": "November to March offers cool breezes, calm turquoise seas, and sunny skies ideal for both Bangkok sightseeing and island excursions.",
+    "whyTravelWithUs": "We handle everything end to end — international flights, vetted beachfront or city resorts, private airport and inter-city vehicles, island ferry timings, and personalized itinerary adjustments so you simply relax and enjoy Thailand.",
+    "featured": false,
+    "published": true
+  },
+  {
+    "id": "bali",
+    "slug": "bali",
+    "name": "Bali",
+    "countryOrRegion": "Ubud, Kintamani & Nusa Dua, Indonesia",
+    "duration": "3 Nights / 4 Days",
+    "tagline": "Emerald rice terraces, sacred lake temples, misty volcanic highlands, and peaceful coastal villas.",
+    "category": "international",
+    "categoryLabel": "International Tours",
+    "coverImage": "/images/packages/bali-hd.jpg",
+    "galleryImages": [
+      "/images/packages/bali-hd.jpg"
+    ],
+    "introSummary": "Frangipani mornings, serene highland temples, and warm Indian Ocean sunsets crafted for pure serenity.",
+    "overviewParagraphs": [
+      "Bali feels less like a destination and more like a deep breath. From the emerald carved rice terraces and artisan villages of Ubud to mountain-framed Lake Beratan and golden-hour cliffs along Uluwatu and Jimbaran, every corner of the island moves at a soothing, restorative rhythm.",
+      "Over 3 nights and 4 curated days, our itineraries weave Bali's spiritual heritage, lush waterfalls, and private coastal hospitality into an intimate escape tailored equally well for romantic honeymoons and relaxed family holidays."
+    ],
+    "whyVisitIntro": "Lush volcanic scenery, deeply gracious local culture, and serene private resorts make Bali unmatched for rejuvenation and romance.",
+    "highlights": [
+      "Witness morning reflections at the iconic floating Ulun Danu Beratan water temple",
+      "Walk through emerald tiered rice paddies, jungle swings, and tranquil temple courtyards in Ubud",
+      "Soak in dramatic coastal sunset views at clifftop Uluwatu followed by oceanfront dining in Jimbaran",
+      "Customize your stay with private pool villas, couple spa rituals, or island boat trips to Nusa Penida",
+      "Seamless private car-and-driver exploration without rushed coach schedules"
+    ],
+    "bestTimeToVisit": "April to October brings dry, sunny island weather ideal for temple visits, highlands, and calm beach days.",
+    "whyTravelWithUs": "Joshy Travels pairs carefully verified Balinese resorts and private pool villas with dedicated local drivers, flexible day-by-day timing, flight coordination, and personal WhatsApp assistance throughout your stay.",
+    "featured": true,
+    "published": true
+  },
+  {
+    "id": "nepal",
+    "slug": "nepal",
+    "name": "Nepal",
+    "countryOrRegion": "Kathmandu, Pokhara & Nagarkot, Nepal",
+    "duration": "4 Nights / 5 Days",
+    "tagline": "Mirror-calm Himalayan lakes, ancient heritage squares, sacred temples, and golden mountain sunrises.",
+    "category": "international",
+    "categoryLabel": "International Tours",
+    "coverImage": "/images/destinations/nepal.jpg",
+    "galleryImages": [
+      "/images/destinations/nepal.jpg"
+    ],
+    "introSummary": "Where snow-crowned Annapurna summits mirror in serene Pokhara waters beside centuries-old spiritual heritage.",
+    "overviewParagraphs": [
+      "Nepal captivates travellers with a rare sense of timelessness. Nestled beneath the towering Himalayan range, this spiritual kingdom blends Kathmandu's UNESCO-listed courtyards and revered Pashupatinath shrines with Pokhara's tranquil Phewa Lake and crisp mountain vistas.",
+      "Across 4 nights and 5 unhurried days, you can watch sunrise ignite the snow-clad Annapurna and Machapuchare peaks, paddle across glassy alpine waters, and feel a warmth of hospitality that stays with you long after returning home."
+    ],
+    "whyVisitIntro": "Dramatic Himalayan panoramas, sacred pilgrimage landmarks, and tranquil lakeside serenity await within a remarkably accessible 4-night journey.",
+    "highlights": [
+      "Paddle across mirror-calm Phewa Lake beneath the snow-covered peaks of the Annapurna range",
+      "Watch golden Himalayan sunrise light sweep across the valleys from Sarangkot or Nagarkot",
+      "Seek blessings at revered Pashupatinath Temple, Swayambhunath Stupa, and Boudhanath",
+      "Explore Pokhara's cascading waterfalls, mystic caves, and peaceful lakeside promenades",
+      "Seamless mix of scenic mountain views, family comfort, and cultural/pilgrimage heritage"
+    ],
+    "bestTimeToVisit": "September to December and March to May offer crystal-clear Himalayan visibility and comfortable valley temperatures.",
+    "whyTravelWithUs": "From private hill-capable vehicles and experienced drivers to clean scenic hotels, elder-friendly pacing for pilgrim families, and flight coordination, Joshy Travels makes Himalayan travel in Nepal smooth and deeply memorable.",
+    "featured": false,
+    "published": true
+  },
+  {
+    "id": "kashmir",
+    "slug": "kashmir",
+    "name": "Kashmir",
+    "countryOrRegion": "Srinagar, Gulmarg, Pahalgam & Sonamarg, India",
+    "duration": "4 Nights / 5 Days",
+    "tagline": "Tranquil shikara rides on Dal Lake, pine-scented alpine meadows, snowy gondolas, and timeless valley charm.",
+    "category": "domestic",
+    "categoryLabel": "Domestic India Tours",
+    "coverImage": "/images/destinations/kashmir.jpg",
+    "galleryImages": [
+      "/images/destinations/kashmir.jpg"
+    ],
+    "introSummary": "Misty morning reflections on Dal Lake framed by cedar slopes, saffron meadows, and snow-draped peaks.",
+    "overviewParagraphs": [
+      "Often celebrated as Paradise on Earth, Kashmir unfolds like a living painting. As wooden shikaras glide silently across Srinagar's Dal Lake beside snow-dusted Zabarwan ridges, the bustle of daily life melts away into mountain stillness.",
+      "Over 4 nights and 5 curated days, a customized Kashmir journey links iconic houseboat hospitality and terraced Mughal gardens with Gulmarg's lofty snowy meadows and the gentle pine-lined rivers of Pahalgam."
+    ],
+    "whyVisitIntro": "Few regions anywhere on earth offer such sweeping pine valleys, glacier gondolas, and serene lake culture inside a single 5-day escape.",
+    "highlights": [
+      "Glide across tranquil Dal Lake at dawn or dusk aboard an ornate hand-carved shikara",
+      "Experience an authentic overnight stay in a heritage cedarwood Kashmiri houseboat",
+      "Ascend snowy alpine ridges via the world-renowned Gulmarg Gondola cable car",
+      "Wander beside emerald streams through Pahalgam's Betaab Valley and Aru pine meadows",
+      "Stroll historic Mughal gardens — Nishat Bagh and Shalimar Bagh — and taste warm Kashmiri kahwa"
+    ],
+    "bestTimeToVisit": "March to June for blooming tulip and lush spring valleys; December to February for enchanting snowfall in Gulmarg and Pahalgam.",
+    "whyTravelWithUs": "We coordinate every Kashmir detail personally — reliable flights to Srinagar, verified houseboats and mountain hotels, heated private vehicles, local sightseeing permits, and warm on-trip WhatsApp assistance for families and honeymooners.",
+    "featured": true,
+    "published": true
+  },
+  {
+    "id": "leh-ladakh",
+    "slug": "leh-ladakh",
+    "name": "Leh Ladakh",
+    "countryOrRegion": "Leh, Nubra Valley & Pangong Lake, India",
+    "duration": "4 Nights / 5 Days",
+    "tagline": "Dramatic Himalayan passes, colour-shifting alpine lakes, ancient hilltop monasteries, and open-road awe.",
+    "category": "domestic",
+    "categoryLabel": "Domestic India Tours",
+    "coverImage": "/images/destinations/ladakh.jpg",
+    "galleryImages": [
+      "/images/destinations/ladakh.jpg"
+    ],
+    "introSummary": "Towering snow passes, high-altitude sapphire lakes, and centuries-old monasteries perched under endless azure skies.",
+    "overviewParagraphs": [
+      "Leh Ladakh is an expedition for the soul. Set high among towering Himalayan and Karakoram ridges, its dramatic mountain highways sweep past barren moonscapes, fluttering prayer flags, whitewashed monasteries, and sudden bursts of turquoise water.",
+      "Careful acclimatization is the secret to loving Ladakh. Over 4 nights and 5 well-paced days, we balance tranquil exploration around Leh and Sangam Valley with breathtaking drives over high mountain passes into Nubra's silver dunes and Pangong Lake."
+    ],
+    "whyVisitIntro": "Dramatic landscapes unlike anywhere else in India make Ladakh extraordinary for road-trip enthusiasts, college groups, friends, and adventure seekers.",
+    "highlights": [
+      "Drive along scenic high-altitude mountain passes including legendary Khardung La",
+      "Stand before the hypnotic turquoise hues of Pangong Tso ringed by bare snow peaks",
+      "Explore Nubra Valley's silver sand dunes, Diskit Monastery, and twin-humped Bactrian camels",
+      "Watch golden sunset light sweep over the valley from Shanti Stupa and Leh Palace",
+      "Witness the emerald confluence of the Indus and Zanskar rivers at Sangam along the Sham circuit"
+    ],
+    "bestTimeToVisit": "May to September offers clear mountain passes, bright sapphire lakes, and ideal road-trip weather.",
+    "whyTravelWithUs": "High-altitude travel demands precision. Joshy Travels handles Inner Line Permits, reliable high-altitude SUVs or Tempo Travellers with veteran mountain drivers, comfortable heated camps/hotels, and sensible acclimatization pacing.",
+    "featured": false,
+    "published": true
+  },
+  {
+    "id": "goa",
+    "slug": "goa",
+    "name": "Goa",
+    "countryOrRegion": "North & South Goa, India",
+    "duration": "2 Days / 3 Nights",
+    "tagline": "Palm-fringed Arabian Sea coves, sunset heritage forts, pastel Portuguese lanes, and effortless coastal bliss.",
+    "category": "domestic",
+    "categoryLabel": "Domestic India Tours",
+    "coverImage": "/images/destinations/goa.jpg",
+    "galleryImages": [
+      "/images/destinations/goa.jpg"
+    ],
+    "introSummary": "Golden coastal light filtering through coconut palms onto serene sandy bays and timeless heritage quarters.",
+    "overviewParagraphs": [
+      "Goa is India's timeless coastal sanctuary — whether you seek lively beachfront sunsets and cliffside cafes in North Goa, or quiet palm-shaded shores and boutique resorts along South Goa's serene bays.",
+      "Over a crisp, rejuvenating coastal break, you can wander through Fontainhas' colourful Portuguese-era lanes in Panaji, watch ships glide beneath Chapora and Aguada forts, and unwind to the gentle rhythm of the Arabian Sea."
+    ],
+    "whyVisitIntro": "Easy flights, relaxing beaches, heritage charm, and great group or couple stays make Goa perfect for quick weekend resets, student trips, and honeymoons.",
+    "highlights": [
+      "Unwind along palm-lined golden beaches from vibrant North Goa bays to tranquil South Goa shores",
+      "Catch sweeping Arabian Sea sunsets from historic Aguada Fort and Chapora cliff viewpoints",
+      "Stroll past pastel heritage facades, bakeries, and galleries in Old Goa and Fontainhas",
+      "Enjoy sunset Mandovi river cruises, dolphin-spotting trips, or relaxed coastal dining",
+      "Easily tailored for lively friends & student batches, peaceful family retreats, or couple stays"
+    ],
+    "bestTimeToVisit": "November to February brings breezy coastal sunshine and pleasant evenings; July to September transforms Goa into a lush monsoon paradise.",
+    "whyTravelWithUs": "Whether you need a private resort stay for two or coaches, SUVs, and group hotels for friends and college tours, Joshy Travels coordinates flights, vehicle rentals, and handpicked stays seamlessly.",
+    "featured": false,
+    "published": true
+  }
+]

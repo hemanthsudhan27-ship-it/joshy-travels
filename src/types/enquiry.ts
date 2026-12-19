@@ -7,6 +7,7 @@ export interface Enquiry {
   phone: string
   email?: string
   destination: string
+  destinationSlug?: string
   packageSlug?: string
   adults: string
   children: string

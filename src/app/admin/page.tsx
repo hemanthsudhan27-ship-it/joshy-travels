@@ -4,7 +4,7 @@ import React, { Suspense, useState, useEffect } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import AdminHeader, { AdminTab } from '@/components/admin/AdminHeader'
 import HomeTab from '@/components/admin/HomeTab'
-import PackagesTab from '@/components/admin/PackagesTab'
+import DestinationsTab from '@/components/admin/DestinationsTab'
 import ReviewsTab from '@/components/admin/ReviewsTab'
 import ServicesTab from '@/components/admin/ServicesTab'
 import GalleryTab from '@/components/admin/GalleryTab'
@@ -16,7 +16,7 @@ function AdminDashboardContent() {
   const router = useRouter()
   const tabParam = searchParams.get('tab') as AdminTab | null
 
-  const validTabs: AdminTab[] = ['enquiries', 'home', 'packages', 'reviews', 'services', 'gallery', 'about']
+  const validTabs: AdminTab[] = ['enquiries', 'home', 'destinations', 'reviews', 'services', 'gallery', 'about']
   const initialTab: AdminTab = tabParam && validTabs.includes(tabParam) ? tabParam : 'enquiries'
 
   const [activeTab, setActiveTab] = useState<AdminTab>(initialTab)
@@ -39,7 +39,7 @@ function AdminDashboardContent() {
       <main className="flex-1 max-w-[1500px] w-full mx-auto px-4 sm:px-8 py-8 lg:py-10">
         {activeTab === 'enquiries' && <EnquiriesTab />}
         {activeTab === 'home' && <HomeTab />}
-        {activeTab === 'packages' && <PackagesTab />}
+        {activeTab === 'destinations' && <DestinationsTab />}
         {activeTab === 'reviews' && <ReviewsTab />}
         {activeTab === 'services' && <ServicesTab />}
         {activeTab === 'gallery' && <GalleryTab />}

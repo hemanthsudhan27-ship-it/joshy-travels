@@ -394,17 +394,17 @@ export default function EnquiriesTab() {
                   </div>
                 </div>
 
-                {/* Package / Destination */}
+                {/* Destination Enquired */}
                 <div className="p-3 bg-[#111] rounded-xl border border-white/5 space-y-1">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-[#A3A3A3] block">
-                    Destination / Package
+                    Requested Destination
                   </span>
                   <div className="font-bold text-[#FFD700] truncate">
                     {enquiry.destination}
                   </div>
-                  {enquiry.packageSlug && (
+                  {(enquiry.destinationSlug || enquiry.packageSlug) && (
                     <span className="text-[10px] text-white/50 font-mono block">
-                      /{enquiry.packageSlug}
+                      /destinations/{enquiry.destinationSlug || enquiry.packageSlug}
                     </span>
                   )}
                 </div>
@@ -432,7 +432,7 @@ export default function EnquiriesTab() {
                 {enquiry.message ? (
                   <div className="p-3 bg-[#141414] rounded-xl border border-white/5">
                     <span className="text-[10px] font-bold uppercase tracking-wider text-[#FFD700] block mb-1">
-                      Client Special Request / Notes:
+                      Custom Travel Preferences &amp; Notes:
                     </span>
                     <p className="text-white/80 italic leading-relaxed">
                       &ldquo;{enquiry.message}&rdquo;

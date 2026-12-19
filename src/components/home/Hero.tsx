@@ -9,7 +9,7 @@ export default function Hero() {
   const { hero } = homeData;
 
   return (
-    <section className="relative min-h-[92vh] lg:min-h-screen flex items-center justify-between overflow-hidden bg-black pt-28 pb-16">
+    <section className="relative min-h-screen flex items-center overflow-hidden bg-black pt-24 pb-12">
       {/* Background Photography with Depth Overlays */}
       <div className="absolute inset-0 z-0">
         <Image
@@ -27,30 +27,28 @@ export default function Hero() {
 
       {/* Main Content Container */}
       <div className="relative z-20 max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16 w-full flex items-center justify-between">
-        <div className="max-w-2xl">
-          {/* Overline Kicker */}
-          <div className="mb-6 flex items-center gap-3">
-            <span className="text-[11px] sm:text-[13px] tracking-[0.28em] uppercase font-semibold text-white/90">
+        <div className="max-w-2xl space-y-5">
+          {/* Eyebrow */}
+          <div>
+            <span className="text-xs tracking-[0.25em] uppercase font-semibold text-white/70">
               {hero.overline}
             </span>
           </div>
 
-          {/* Massive Display Headline */}
-          <h1 className="font-display font-extrabold text-5xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight leading-[1.04] uppercase text-white mb-6">
-            {hero.titleLine1}
-            <br />
-            {hero.titleLine2}
+          {/* Main Headline */}
+          <h1 className="font-display font-extrabold text-4xl md:text-5xl lg:text-[54px] tracking-tight leading-[1.1] uppercase text-white">
+            {hero.titleLine1} {hero.titleLine2}
             <br />
             <span className="text-gold">{hero.titleLine3}</span>
           </h1>
 
-          {/* Supporting Narrative */}
-          <p className="font-body text-base sm:text-lg md:text-xl text-white/80 max-w-xl leading-relaxed mb-10 font-normal">
+          {/* Subheadline */}
+          <p className="font-body text-base md:text-lg text-white/80 max-w-md leading-relaxed font-normal">
             Curated journeys, seamless planning and unforgettable experiences across the globe.
           </p>
 
-          {/* Primary Action Button */}
-          <div>
+          {/* Primary CTA */}
+          <div className="pt-2">
             <Link
               href={hero.buttonHref || "/packages"}
               className="inline-flex items-center gap-3.5 px-8 py-4 rounded-lg bg-gold text-black font-semibold text-sm sm:text-base tracking-wide hover:bg-[#ffe033] hover:shadow-[0_0_30px_rgba(255,215,0,0.35)] transition-all duration-300 group"

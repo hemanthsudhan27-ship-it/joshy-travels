@@ -4,15 +4,14 @@ import { useState } from "react";
 import { Send, MessageCircle, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 
 const SERVICE_OPTIONS = [
-  "Customized Travel Experience",
-  "International Tour Package",
-  "Domestic Tour Package",
-  "Honeymoon Package",
-  "Family Vacation Package",
-  "Group Tour",
-  "Flight Ticket Booking",
-  "Hotel Reservations",
-  "Visa Assistance",
+  "Customized Tour Packages",
+  "Domestic and International Tours",
+  "All Types of Vehicle Rentals",
+  "Flights to Anywhere",
+  "Hotel and Resort Bookings",
+  "Students Tour Packages",
+  "Pilgrim Packages",
+  "Honeymoon Packages",
   "General Inquiry",
 ];
 
@@ -21,7 +20,7 @@ export default function ContactForm() {
     fullName: "",
     phone: "",
     email: "",
-    service: "Customized Travel Experience",
+    service: "Customized Tour Packages",
     travelDates: "",
     travelersCount: "",
     message: "",
@@ -159,7 +158,7 @@ export default function ContactForm() {
                 fullName: "",
                 phone: "",
                 email: "",
-                service: "Customized Travel Experience",
+                service: "Customized Tour Packages",
                 travelDates: "",
                 travelersCount: "",
                 message: "",

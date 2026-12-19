@@ -1,7 +1,7 @@
 import Navbar from "@/components/layout/Navbar";
 import Hero from "@/components/home/Hero";
 import ServiceShortcuts from "@/components/home/ServiceShortcuts";
-import FeaturedPackages from "@/components/home/FeaturedPackages";
+import FeaturedDestinations from "@/components/home/FeaturedDestinations";
 import ServicesSneakPeek from "@/components/home/ServicesSneakPeek";
 import AboutSection from "@/components/home/AboutSection";
 import GallerySneakPeek from "@/components/home/GallerySneakPeek";
@@ -21,8 +21,8 @@ export default function HomePage() {
         {/* 2.2 Quick Category Shortcuts Bar */}
         <ServiceShortcuts />
 
-        {/* 2.3 Handpicked Featured Tour Packages */}
-        <FeaturedPackages />
+        {/* 2.3 Handpicked Featured Destinations */}
+        <FeaturedDestinations />
 
         {/* 2.4 Concierge Capabilities & Services Sneak Peek */}
         <ServicesSneakPeek />

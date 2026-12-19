@@ -3,89 +3,128 @@
     "overline": "WHAT WE OFFER",
     "titlePrefix": "Travel,",
     "titleAccent": "Made Simple.",
-    "description": "From carefully planned holidays to flights, stays and personalized travel experiences, we bring everything together to make your journey seamless."
+    "description": "From customized tour packages and global flight ticketing to vehicle rentals, stays, student tours, pilgrim journeys, and honeymoons — everything handled under one roof."
   },
   "services": [
     {
-      "id": "domestic",
+      "id": "customized-tour-packages",
       "number": "01",
-      "title": "Domestic Tour Packages",
-      "category": "Curated Escapes",
-      "description": "Handcrafted journeys uncovering the most breathtaking domestic sanctuaries, cultural heritage destinations, and private retreats.",
-      "image": "/images/packages/bali-hd.jpg",
-      "slug": "domestic-tour-packages"
-    },
-    {
-      "id": "international",
-      "number": "02",
-      "title": "International Tour Packages",
-      "category": "Global Destinations",
-      "description": "Seamless worldwide holiday curations spanning Europe's alpine summits, Asian cultural capitals, and iconic desert metropolises.",
-      "image": "/images/packages/switzerland-hd.jpg",
-      "slug": "international-tour-packages"
-    },
-    {
-      "id": "honeymoon",
-      "number": "03",
-      "title": "Honeymoon Packages",
-      "category": "Romantic Journeys",
-      "description": "Intimate coastal villas, private sunset catamaran sails, and candlelit cliffside dinners curated for couples.",
-      "image": "/images/about/amalfi-hd.jpg",
-      "slug": "honeymoon-packages"
-    },
-    {
-      "id": "family",
-      "number": "04",
-      "title": "Family Vacation Packages",
-      "category": "Generational Travel",
-      "description": "Expansive private villas, child-friendly excursions, and seamless multi-generational planning with zero logistical stress.",
-      "image": "/images/about/villa-hd.jpg",
-      "slug": "family-vacation-packages"
-    },
-    {
-      "id": "custom",
-      "number": "05",
-      "title": "Customized Travel Experiences",
-      "category": "Bespoke Curation",
-      "description": "Tailor-made itineraries constructed from scratch around your personal pace, culinary desires, and private access requests.",
+      "title": "Customized Tour Packages",
+      "category": "Tailored Itineraries",
+      "description": "Every trip designed strictly around your schedule, budget, travel pace, and personal interests — completely flexible from route planning to handpicked local experiences.",
+      "highlights": [
+        "1-on-1 trip planning consultation from scratch",
+        "Flexible travel dates, route & daily pacing",
+        "Handpicked stays, transfers & private sightseeing",
+        "Direct WhatsApp coordination throughout your trip"
+      ],
       "image": "/images/hero/hero-hd.jpg",
-      "slug": "customized-travel-experiences"
+      "slug": "customized-tour-packages"
     },
     {
-      "id": "group",
-      "number": "06",
-      "title": "Group Tours",
-      "category": "Guided Expeditions",
-      "description": "Carefully orchestrated private group travels, corporate retreats, and scenic rail expeditions with dedicated tour directors.",
-      "image": "/images/about/about-viaduct-hd.jpg",
-      "slug": "group-tours"
+      "id": "domestic-and-international-tours",
+      "number": "02",
+      "title": "Domestic and International Tours",
+      "category": "India & Worldwide",
+      "description": "Thoughtfully planned holidays spanning India's iconic regions — Kerala, Himalayas, Rajasthan, Goa — and international escapes across Switzerland, Bali, Dubai, Europe, and beyond.",
+      "highlights": [
+        "Curated India & worldwide destination itineraries",
+        "Multi-city and cross-border holiday planning",
+        "Guided sightseeing with trusted local partners",
+        "Visa guidance & seamless airport-to-hotel coordination"
+      ],
+      "image": "/images/packages/switzerland-hd.jpg",
+      "slug": "domestic-and-international-tours"
     },
     {
-      "id": "flights",
-      "number": "07",
-      "title": "Flight Ticket Booking",
-      "category": "Aviation & First-Class",
-      "description": "Premium cabin ticketing, preferred seat assignments, schedule optimization, and dedicated flight disruption assistance.",
+      "id": "all-types-of-vehicle-rentals",
+      "number": "03",
+      "title": "All Types of Vehicle Rentals",
+      "category": "Ground Mobility",
+      "description": "Clean, comfortable vehicles for every journey and group size — from executive sedans and family SUVs to Tempo Travellers and tourist buses with reliable drivers.",
+      "highlights": [
+        "Sedans, SUVs & premium cars for solo or family trips",
+        "Tempo Travellers & executive vans for mid-size groups",
+        "Luxury & standard tourist buses for large tours",
+        "Airport transfers, city sightseeing & outstation travel"
+      ],
+      "image": "/images/about/amalfi-hd.jpg",
+      "slug": "all-types-of-vehicle-rentals"
+    },
+    {
+      "id": "flights-to-anywhere",
+      "number": "04",
+      "title": "Flights to Anywhere",
+      "category": "Global Aviation",
+      "description": "Domestic and international air ticketing across Economy, Premium, and Business cabins — finding well-timed routes, preferred seating, and reliable schedule support.",
+      "highlights": [
+        "Domestic & international routes to any destination",
+        "Multi-city & group airline ticket coordination",
+        "Preferred seat selection, meal & baggage support",
+        "Rescheduling & itinerary connection assistance"
+      ],
       "image": "/images/services/flight-hd.jpg",
-      "slug": "flight-ticket-booking"
+      "slug": "flights-to-anywhere"
     },
     {
-      "id": "hotels",
-      "number": "08",
-      "title": "Hotel Reservations",
-      "category": "5-Star Stays & Villas",
-      "description": "Preferred partner privileges, complimentary room upgrades where available, and vetted luxury accommodations worldwide.",
+      "id": "hotel-and-resort-bookings",
+      "number": "05",
+      "title": "Hotel and Resort Bookings",
+      "category": "Verified Stays",
+      "description": "Carefully vetted hotels, boutique properties, luxury resorts, and private villas selected for location, hospitality standards, and comfort suited to your preferences.",
+      "highlights": [
+        "City hotels, beach resorts, heritage stays & villas",
+        "Family suites, connecting rooms & honeymoon setups",
+        "Breakfast & custom meal plan arrangements",
+        "Verified comfort, cleanliness & central locations"
+      ],
       "image": "/images/services/hotel-hd.jpg",
-      "slug": "hotel-reservations"
+      "slug": "hotel-and-resort-bookings"
     },
     {
-      "id": "visa",
-      "number": "09",
-      "title": "Visa Assistance",
-      "category": "Travel Clearance & Concierge",
-      "description": "Thorough documentation guidance, embassy appointment scheduling, and fast-track processing support for seamless border transit.",
-      "image": "/images/services/visa-hd.jpg",
-      "slug": "visa-assistance"
+      "id": "students-tour-packages",
+      "number": "06",
+      "title": "Students Tour Packages",
+      "category": "Campus & Educational Tours",
+      "description": "Safe, energetic, and well-organized excursions for schools, colleges, and university batches — combining cultural exploration, industrial visits, and dedicated group coordination.",
+      "highlights": [
+        "School excursions & college industrial visits",
+        "Safe private coach transport & student-friendly stays",
+        "Dedicated trip coordinator accompanying the group",
+        "Organized group meals, entry tickets & safety tracking"
+      ],
+      "image": "/images/about/about-viaduct-hd.jpg",
+      "slug": "students-tour-packages"
+    },
+    {
+      "id": "pilgrim-packages",
+      "number": "07",
+      "title": "Pilgrim Packages",
+      "category": "Sacred Journeys",
+      "description": "Peaceful, thoughtfully paced spiritual tours to revered temples, churches, and pilgrimage circuits — prioritized for elder comfort, clean stays, and smooth darshan logistics.",
+      "highlights": [
+        "Senior-friendly travel pace & comfortable vehicles",
+        "Temple, church & sacred circuit itinerary planning",
+        "Clean, convenient accommodations near holy sites",
+        "Dedicated family & group pilgrimage support"
+      ],
+      "image": "/images/packages/bali-hd.jpg",
+      "slug": "pilgrim-packages"
+    },
+    {
+      "id": "honeymoon-packages",
+      "number": "08",
+      "title": "Honeymoon Packages",
+      "category": "Romantic Escapes",
+      "description": "Intimate, custom-designed getaways for couples and newlyweds — featuring scenic cliffside villas, tranquil islands, mountain retreats, and memorable romantic touches.",
+      "highlights": [
+        "Handpicked romantic resorts & private pool villas",
+        "Domestic & international honeymoon destinations",
+        "Candlelit dinners, sunset cruises & floral room setups",
+        "Privacy-focused pace tailored specifically for couples"
+      ],
+      "image": "/images/packages/santorini-hd.jpg",
+      "slug": "honeymoon-packages"
     }
   ],
   "coreValues": [

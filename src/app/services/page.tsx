@@ -9,7 +9,7 @@ import ServicesCTA from "@/components/services/ServicesCTA";
 export const metadata: Metadata = {
   title: "Services | Joshy Travels - Travel, Made Simple",
   description:
-    "Everything you need, one travel partner. Explore Joshy Travels' 9 specialized services: domestic & international packages, honeymoons, custom trips, flights, stays, and visas.",
+    "Everything you need, one travel partner. Explore Joshy Travels' 8 official services: customized tour packages, domestic & international tours, vehicle rentals, flights to anywhere, hotel & resort bookings, students tours, pilgrim packages, and honeymoon packages.",
 };
 
 export default function ServicesPage() {

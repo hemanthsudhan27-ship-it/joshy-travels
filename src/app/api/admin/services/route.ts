@@ -18,6 +18,7 @@ interface ServicesData {
     title: string
     category: string
     description: string
+    highlights?: string[]
     image: string
     slug: string
   }>

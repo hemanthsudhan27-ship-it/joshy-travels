@@ -83,10 +83,10 @@ export default function OurPromise() {
 
           <div>
             <Link
-              href="/packages"
+              href="/destinations"
               className="inline-flex items-center gap-3 px-8 py-4 rounded-lg bg-gold text-black font-semibold text-sm sm:text-base tracking-wide hover:bg-[#ffe033] hover:shadow-[0_0_30px_rgba(255,215,0,0.35)] transition-all duration-300 group"
             >
-              <span>Plan Your Trip</span>
+              <span>Plan Custom Trip</span>
               <ArrowRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1.5" />
             </Link>
           </div>

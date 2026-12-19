@@ -21,7 +21,7 @@ export default function ContactHero() {
 
         {/* Supporting description */}
         <p className="mt-8 text-base sm:text-lg lg:text-xl text-white/70 max-w-2xl font-light leading-relaxed">
-          Whether you are dreaming of a bespoke international itinerary, looking for family and honeymoon packages, or require immediate flight and visa coordination — our travel coordinators are at your service.
+          Whether you are dreaming of a bespoke international itinerary, custom honeymoon or family trip, or require flight and visa coordination — our travel coordinators are at your service.
         </p>
 
         {/* Quick Trust Badges Strip */}

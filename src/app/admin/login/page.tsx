@@ -87,7 +87,7 @@ function LoginForm() {
         <span>Secure Sign In</span>
       </div>
       <p className="text-xs text-white/60 mb-6 font-light leading-relaxed">
-        Authenticate to manage packages, client enquiries, reviews, services, gallery photographs, and live page narratives.
+        Authenticate to manage destination guides, client enquiries, reviews, services, gallery photographs, and live page narratives.
       </p>
 
       {/* Error Notification */}

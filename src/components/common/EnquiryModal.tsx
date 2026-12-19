@@ -15,7 +15,11 @@ import {
   Loader2,
   Sparkles,
 } from "lucide-react";
-import { packagesData } from "@/data/packagesData";
+import {
+  destinationsData,
+  getPublishedDestinations,
+  type DestinationGuide,
+} from "@/data/destinationsData";
 import { useScrollLock } from "@/lib/scroll-lock";
 
 const WHATSAPP_TEST_NUMBER = "917907318843";
@@ -24,6 +28,7 @@ interface EnquiryModalProps {
   isOpen: boolean;
   onClose: () => void;
   defaultDestination?: string;
+  destinationSlug?: string;
   packageSlug?: string;
 }
 
@@ -31,16 +36,33 @@ export default function EnquiryModal({
   isOpen,
   onClose,
   defaultDestination,
+  destinationSlug,
   packageSlug,
 }: EnquiryModalProps) {
   // Lock background scrolling while modal is open; automatically restores on close
   useScrollLock(isOpen, "enquiry-modal");
 
+  const [destinations, setDestinations] = useState<DestinationGuide[]>(
+    getPublishedDestinations(destinationsData)
+  );
+
+  useEffect(() => {
+    if (!isOpen) return;
+    fetch("/api/admin/destinations")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => {
+        if (json?.items && Array.isArray(json.items) && json.items.length > 0) {
+          setDestinations(getPublishedDestinations(json.items));
+        }
+      })
+      .catch(() => {});
+  }, [isOpen]);
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     phone: "",
-    destination: defaultDestination || "Switzerland Explorer",
+    destination: defaultDestination || "Malaysia",
     adults: "2",
     children: "0",
     preferredDate: "",
@@ -127,21 +149,21 @@ export default function EnquiryModal({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...formData,
-          packageSlug,
+          destinationSlug: destinationSlug || packageSlug,
         }),
       });
 
       // 2. Prepare WhatsApp message
       const childrenText = formData.children === "0" ? "None" : formData.children;
-      const messageText = `Hello Joshy Travels! I would like to enquire about a bespoke package:
+      const messageText = `Hello Joshy Travels! I would like to plan a custom trip:
 
 *Name*: ${formData.name}
 *Phone*: ${formData.phone}${formData.email ? `\n*Email*: ${formData.email}` : ""}
-*Destination / Package*: ${formData.destination}
+*Destination*: ${formData.destination}
 *Adults*: ${formData.adults}
 *Children*: ${childrenText}
 *Preferred Travel Date*: ${formData.preferredDate}${
-        formData.message ? `\n*Special Notes*: ${formData.message}` : ""
+        formData.message ? `\n*Custom Preferences / Notes*: ${formData.message}` : ""
       }`;
 
       const whatsappUrl = `https://wa.me/${WHATSAPP_TEST_NUMBER}?text=${encodeURIComponent(
@@ -329,27 +351,27 @@ export default function EnquiryModal({
                 </div>
               </div>
 
-              {/* Destination / Package Select */}
+              {/* Destination Select */}
               <div>
                 <label className="block text-[11px] font-bold uppercase tracking-wider text-white/90 mb-1.5 flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5 text-[#FFD700]" />
-                  <span>Destination / Holiday Package *</span>
+                  <span>Destination *</span>
                 </label>
                 <select
                   value={formData.destination}
                   onChange={(e) => setFormData({ ...formData, destination: e.target.value })}
                   className="w-full bg-[#141414] text-white px-3.5 py-2.5 rounded-xl border border-white/15 focus:border-[#FFD700] focus:outline-none cursor-pointer"
                 >
-                  <optgroup label="Featured Tour Packages" className="bg-[#141414] text-white">
-                    {packagesData.map((p) => (
-                      <option key={p.id} value={p.title} className="bg-[#141414] text-white">
-                        {p.title} ({p.duration})
+                  <optgroup label="Featured Destinations" className="bg-[#141414] text-white">
+                    {destinations.map((d) => (
+                      <option key={d.id} value={d.name} className="bg-[#141414] text-white">
+                        {d.name}{d.duration ? ` (${d.duration})` : ""} — {d.countryOrRegion}
                       </option>
                     ))}
                   </optgroup>
-                  <optgroup label="Bespoke & Custom" className="bg-[#141414] text-white">
-                    <option value="Bespoke Custom Itinerary (Worldwide)" className="bg-[#141414] text-white">
-                      Bespoke Custom Itinerary (Worldwide)
+                  <optgroup label="Custom Worldwide" className="bg-[#141414] text-white">
+                    <option value="Custom Multi-Destination Itinerary" className="bg-[#141414] text-white">
+                      Custom Multi-Destination Itinerary (Anywhere Worldwide)
                     </option>
                   </optgroup>
                 </select>

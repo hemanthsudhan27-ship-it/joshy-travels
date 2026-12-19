@@ -13,7 +13,7 @@ interface NavItem {
 
 const navItems: NavItem[] = [
   { label: "Home", href: "/" },
-  { label: "Packages", href: "/packages" },
+  { label: "Destinations", href: "/destinations" },
   { label: "Reviews", href: "/reviews" },
   { label: "Services", href: "/services" },
   { label: "Gallery", href: "/gallery" },
@@ -65,7 +65,10 @@ export default function Navbar() {
         {/* Desktop Navigation Links */}
         <nav className="hidden md:flex items-center gap-10">
           {navItems.map((item) => {
-            const isActive = pathname === item.href;
+            const isActive =
+              item.href === "/"
+                ? pathname === "/"
+                : pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (
               <Link
                 key={item.label}
@@ -112,7 +115,10 @@ export default function Navbar() {
         <div className="md:hidden bg-black/95 backdrop-blur-xl border-b border-white/10 px-6 py-8 animate-fadeIn">
           <nav className="flex flex-col gap-5">
             {navItems.map((item) => {
-              const isActive = pathname === item.href;
+              const isActive =
+              item.href === "/"
+                ? pathname === "/"
+                : pathname === item.href || pathname.startsWith(`${item.href}/`);
               return (
                 <Link
                   key={item.label}

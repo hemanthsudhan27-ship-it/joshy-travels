@@ -9,7 +9,7 @@ const FILE_PATH = 'src/data/enquiries.json'
 export async function POST(request: Request) {
   try {
     const body = await request.json()
-    const { name, phone, email, destination, packageSlug, adults, children, preferredDate, message } = body
+    const { name, phone, email, destination, destinationSlug, packageSlug, adults, children, preferredDate, message } = body
 
     if (!name || !phone || !destination) {
       return NextResponse.json(
@@ -18,6 +18,8 @@ export async function POST(request: Request) {
       )
     }
 
+    const resolvedSlug = destinationSlug || packageSlug
+
     const newEnquiry: Enquiry = {
       id: `enq-${Date.now()}`,
       createdAt: new Date().toISOString(),
@@ -25,7 +27,7 @@ export async function POST(request: Request) {
       phone: String(phone).trim(),
       email: email ? String(email).trim() : undefined,
       destination: String(destination).trim(),
-      packageSlug: packageSlug ? String(packageSlug).trim() : undefined,
+      destinationSlug: resolvedSlug ? String(resolvedSlug).trim() : undefined,
       adults: adults ? String(adults) : '2',
       children: children ? String(children) : '0',
       preferredDate: preferredDate ? String(preferredDate) : '',

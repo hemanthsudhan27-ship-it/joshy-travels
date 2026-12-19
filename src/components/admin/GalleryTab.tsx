@@ -513,11 +513,11 @@ export default function GalleryTab() {
                 </div>
                 <div>
                   <label className="block text-[11px] font-bold uppercase tracking-wider text-[#A3A3A3] mb-1">
-                    Linked Package Slug (Optional)
+                    Linked Destination Slug (Optional)
                   </label>
                   <input
                     type="text"
-                    placeholder="e.g. switzerland-explorer"
+                    placeholder="e.g. malaysia"
                     value={formData.packageSlug || ''}
                     onChange={(e) => setFormData({ ...formData, packageSlug: e.target.value })}
                     className="w-full bg-[#111] text-xs text-white px-3 py-2 rounded-lg border border-white/10 focus:border-[#FFD700] focus:outline-none"

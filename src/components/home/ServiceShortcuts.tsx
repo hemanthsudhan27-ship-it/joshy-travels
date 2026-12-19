@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Plane, Bed, FileText, CalendarCheck } from "lucide-react";
+import { Plane, Bed, Car, Compass } from "lucide-react";
 
 interface ServiceShortcut {
   title: string;
@@ -9,24 +9,24 @@ interface ServiceShortcut {
 
 const services: ServiceShortcut[] = [
   {
-    title: "Flight Tickets",
+    title: "Customized Tours",
+    icon: Compass,
+    href: "/services#customized-tour-packages",
+  },
+  {
+    title: "Flights to Anywhere",
     icon: Plane,
-    href: "/services#flights",
+    href: "/services#flights-to-anywhere",
   },
   {
-    title: "Hotel Booking",
+    title: "Hotels & Resorts",
     icon: Bed,
-    href: "/services#hotels",
+    href: "/services#hotel-and-resort-bookings",
   },
   {
-    title: "Visa Assistance",
-    icon: FileText,
-    href: "/services#visa",
-  },
-  {
-    title: "Custom Trips",
-    icon: CalendarCheck,
-    href: "/services#custom",
+    title: "Vehicle Rentals",
+    icon: Car,
+    href: "/services#all-types-of-vehicle-rentals",
   },
 ];
 
@@ -59,4 +59,3 @@ export default function ServiceShortcuts() {
     </section>
   );
 }
-

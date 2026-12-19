@@ -10,6 +10,7 @@ interface ServiceItem {
   title: string;
   category: string;
   description: string;
+  highlights?: string[];
   image: string;
   slug: string;
 }
@@ -60,11 +61,19 @@ export default function ServicesTab() {
     setSaving(true);
     setStatus(null);
 
+    const payload: ServicesData = {
+      ...data,
+      services: data.services.map((s) => ({
+        ...s,
+        highlights: (s.highlights || []).map((h) => h.trim()).filter(Boolean),
+      })),
+    };
+
     try {
       const res = await fetch("/api/admin/services", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify(payload),
       });
 
       if (!res.ok) throw new Error("Failed to save services");
@@ -127,6 +136,7 @@ export default function ServicesTab() {
       title: "New Travel Service",
       category: "Bespoke Services",
       description: "Comprehensive assistance tailored to elevate your travel journey.",
+      highlights: [],
       image: "/images/services/flight-hd.jpg",
       slug: `service-${nextNum}`,
     };
@@ -381,6 +391,23 @@ export default function ServicesTab() {
                           updated[idx].description = e.target.value;
                           setData({ ...data, services: updated });
                         }}
+                        className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/15 text-white text-xs focus:outline-none focus:border-gold resize-none"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[10px] uppercase text-white/60 mb-1">
+                        Key Highlights (One per line)
+                      </label>
+                      <textarea
+                        rows={4}
+                        value={(svc.highlights || []).join("\n")}
+                        onChange={(e) => {
+                          const updated = [...data.services];
+                          updated[idx].highlights = e.target.value.split("\n");
+                          setData({ ...data, services: updated });
+                        }}
+                        placeholder="Add 1 highlight per line..."
                         className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/15 text-white text-xs focus:outline-none focus:border-gold resize-none"
                       />
                     </div>

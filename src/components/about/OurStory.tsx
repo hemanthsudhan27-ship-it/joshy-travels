@@ -99,10 +99,10 @@ export default function OurStory() {
 
             <div>
               <Link
-                href="/packages"
+                href="/destinations"
                 className="inline-flex items-center gap-2.5 text-gold font-medium text-base hover:text-white transition-colors duration-200 group"
               >
-                <span>Our Journey</span>
+                <span>Explore Destinations</span>
                 <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5" />
               </Link>
             </div>
