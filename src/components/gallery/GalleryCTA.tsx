@@ -44,7 +44,7 @@ export default function GalleryCTA() {
             href="/packages"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-lg border border-white/20 text-white font-medium text-sm hover:border-gold hover:text-gold transition-colors"
           >
-            <span>Explore Tour Packages</span>
+            <span>Explore Tour Destinations</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>

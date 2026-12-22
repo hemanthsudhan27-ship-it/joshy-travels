@@ -42,10 +42,6 @@ export default function Hero() {
             <span className="text-gold">{hero.titleLine3}</span>
           </h1>
 
-          {/* Subheadline */}
-          <p className="font-body text-base md:text-lg text-white/80 max-w-md leading-relaxed font-normal">
-            Curated journeys, seamless planning and unforgettable experiences across the globe.
-          </p>
 
           {/* Primary CTA */}
           <div className="pt-2">

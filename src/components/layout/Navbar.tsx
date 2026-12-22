@@ -41,11 +41,10 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? "bg-black/85 backdrop-blur-md py-4 border-b border-white/10"
-          : "bg-gradient-to-b from-black/80 via-black/40 to-transparent py-6"
-      }`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled
+        ? "bg-black/85 backdrop-blur-md py-4 border-b border-white/10"
+        : "bg-gradient-to-b from-black/80 via-black/40 to-transparent py-6"
+        }`}
     >
       <div className="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16 flex items-center justify-between">
         {/* Brand Monogram Logo */}
@@ -73,9 +72,8 @@ export default function Navbar() {
               <Link
                 key={item.label}
                 href={item.href}
-                className={`relative text-[15px] font-medium transition-colors duration-200 py-1 ${
-                  isActive ? "text-white" : "text-white/80 hover:text-gold"
-                }`}
+                className={`relative text-[15px] font-medium transition-colors duration-200 py-1 ${isActive ? "text-white" : "text-white/80 hover:text-gold"
+                  }`}
               >
                 {item.label}
                 {isActive && (
@@ -116,17 +114,16 @@ export default function Navbar() {
           <nav className="flex flex-col gap-5">
             {navItems.map((item) => {
               const isActive =
-              item.href === "/"
-                ? pathname === "/"
-                : pathname === item.href || pathname.startsWith(`${item.href}/`);
+                item.href === "/"
+                  ? pathname === "/"
+                  : pathname === item.href || pathname.startsWith(`${item.href}/`);
               return (
                 <Link
                   key={item.label}
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`text-lg font-medium py-1 transition-colors ${
-                    isActive ? "text-gold font-semibold" : "text-white/90 hover:text-gold"
-                  }`}
+                  className={`text-lg font-medium py-1 transition-colors ${isActive ? "text-gold font-semibold" : "text-white/90 hover:text-gold"
+                    }`}
                 >
                   {item.label}
                 </Link>
