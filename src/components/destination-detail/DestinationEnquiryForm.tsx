@@ -140,7 +140,7 @@ export default function DestinationEnquiryForm({
           </button>
         </div>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-4 font-sans text-xs">
+        <form onSubmit={handleSubmit} className="space-y-4 font-sans text-base sm:text-xs">
           {/* Selected Destination (pre-filled) */}
           <div>
             <label className="block text-[11px] font-bold uppercase tracking-wider text-white/80 mb-1.5">
@@ -150,7 +150,7 @@ export default function DestinationEnquiryForm({
               type="text"
               readOnly
               value={destination.name}
-              className="w-full bg-[#141414] text-[#FFD700] font-semibold px-3.5 py-2.5 rounded-xl border border-[#FFD700]/30 focus:outline-none cursor-default"
+              className="w-full bg-[#141414] text-[#FFD700] text-base sm:text-xs font-semibold px-3.5 py-2.5 rounded-xl border border-[#FFD700]/30 focus:outline-none cursor-default"
             />
           </div>
 
@@ -165,7 +165,7 @@ export default function DestinationEnquiryForm({
                 placeholder="Your full name"
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                className={`w-full bg-[#141414] text-white px-3.5 py-2.5 rounded-xl border focus:outline-none ${
+                className={`w-full bg-[#141414] text-white text-base sm:text-xs px-3.5 py-2.5 rounded-xl border focus:outline-none ${
                   errors.name ? "border-red-500" : "border-white/15 focus:border-[#FFD700]"
                 }`}
               />
@@ -182,7 +182,7 @@ export default function DestinationEnquiryForm({
                 placeholder="+91 98451 23456"
                 value={formData.phone}
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                className={`w-full bg-[#141414] text-white px-3.5 py-2.5 rounded-xl border focus:outline-none ${
+                className={`w-full bg-[#141414] text-white text-base sm:text-xs px-3.5 py-2.5 rounded-xl border focus:outline-none ${
                   errors.phone ? "border-red-500" : "border-white/15 focus:border-[#FFD700]"
                 }`}
               />
@@ -201,7 +201,7 @@ export default function DestinationEnquiryForm({
                 placeholder="you@example.com"
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                className="w-full bg-[#141414] text-white px-3.5 py-2.5 rounded-xl border border-white/15 focus:border-[#FFD700] focus:outline-none"
+                className="w-full bg-[#141414] text-white text-base sm:text-xs px-3.5 py-2.5 rounded-xl border border-white/15 focus:border-[#FFD700] focus:outline-none"
               />
               {errors.email && <p className="text-red-400 text-[10px] mt-1">{errors.email}</p>}
             </div>
@@ -214,7 +214,7 @@ export default function DestinationEnquiryForm({
               <select
                 value={formData.adults}
                 onChange={(e) => setFormData({ ...formData, adults: e.target.value })}
-                className="w-full bg-[#141414] text-white px-3.5 py-2.5 rounded-xl border border-white/15 focus:border-[#FFD700] focus:outline-none cursor-pointer"
+                className="w-full bg-[#141414] text-white text-base sm:text-xs px-3.5 py-2.5 rounded-xl border border-white/15 focus:border-[#FFD700] focus:outline-none cursor-pointer"
               >
                 {["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "10+"].map((num) => (
                   <option key={num} value={num} className="bg-[#141414]">
@@ -232,7 +232,7 @@ export default function DestinationEnquiryForm({
               <select
                 value={formData.children}
                 onChange={(e) => setFormData({ ...formData, children: e.target.value })}
-                className="w-full bg-[#141414] text-white px-3.5 py-2.5 rounded-xl border border-white/15 focus:border-[#FFD700] focus:outline-none cursor-pointer"
+                className="w-full bg-[#141414] text-white text-base sm:text-xs px-3.5 py-2.5 rounded-xl border border-white/15 focus:border-[#FFD700] focus:outline-none cursor-pointer"
               >
                 {["0", "1", "2", "3", "4", "5", "5+"].map((num) => (
                   <option key={num} value={num} className="bg-[#141414]">
@@ -271,7 +271,7 @@ export default function DestinationEnquiryForm({
               placeholder="Tell us about your ideal stay style, trip length, pace, honeymoon/family celebration, or cities you'd love to include..."
               value={formData.message}
               onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-              className="w-full bg-[#141414] text-white px-3.5 py-2.5 rounded-xl border border-white/15 focus:border-[#FFD700] focus:outline-none resize-none leading-relaxed"
+              className="w-full bg-[#141414] text-white text-base sm:text-xs px-3.5 py-2.5 rounded-xl border border-white/15 focus:border-[#FFD700] focus:outline-none resize-none leading-relaxed"
             />
           </div>
 

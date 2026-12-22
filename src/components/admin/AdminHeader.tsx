@@ -60,12 +60,12 @@ export default function AdminHeader({ activeTab, onTabChange }: AdminHeaderProps
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/[0.04] border border-white/15 text-white/80 hover:text-gold hover:border-gold/40 text-xs font-medium transition-colors"
+              className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white/[0.04] border border-white/15 text-white/80 hover:text-gold hover:border-gold/40 text-xs font-medium transition-colors"
             >
               <span>Live Website</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -74,7 +74,7 @@ export default function AdminHeader({ activeTab, onTabChange }: AdminHeaderProps
             <button
               type="button"
               onClick={handleSignOut}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-red-950/30 border border-red-500/30 text-red-200 hover:bg-red-900/40 hover:text-white text-xs font-medium transition-colors cursor-pointer"
+              className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-red-950/30 border border-red-500/30 text-red-200 hover:bg-red-900/40 hover:text-white text-xs font-medium transition-colors cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5" />
               <span>Sign Out</span>
@@ -92,7 +92,7 @@ export default function AdminHeader({ activeTab, onTabChange }: AdminHeaderProps
                 key={tab.id}
                 type="button"
                 onClick={() => onTabChange(tab.id)}
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer ${
+                className={`min-h-[44px] flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer ${
                   isActive
                     ? "bg-gold text-black shadow-lg shadow-gold/20"
                     : "text-white/70 hover:text-white hover:bg-white/5"

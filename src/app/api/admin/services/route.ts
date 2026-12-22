@@ -1,6 +1,13 @@
 import { NextResponse } from 'next/server'
-import { createClient } from '@/utils/supabase/server'
+import { ADMIN_NO_STORE_HEADERS, getAuthenticatedAdmin, isSameOriginRequest } from '@/lib/auth'
 import { readJsonData, saveJsonData } from '@/lib/github'
+import {
+  sanitizeCommitMessage,
+  sanitizeString,
+  validateServiceItem,
+  validateServicesData,
+  ValidationError,
+} from '@/lib/validation'
 import defaultServices from '@/data/services.json'
 
 const FILE_PATH = 'src/data/services.json'
@@ -29,16 +36,6 @@ interface ServicesData {
   }>
 }
 
-async function isAuthenticated(): Promise<boolean> {
-  try {
-    const supabase = await createClient()
-    const { data: { user } } = await supabase.auth.getUser()
-    return !!user
-  } catch {
-    return false
-  }
-}
-
 // GET all services data
 export async function GET() {
   try {
@@ -46,37 +43,35 @@ export async function GET() {
     return NextResponse.json({ data })
   } catch (error) {
     console.error('Error fetching services:', error)
-    return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Failed to fetch services' },
-      { status: 500 }
-    )
+    return NextResponse.json({ error: 'Failed to fetch services' }, { status: 500 })
   }
 }
 
 // PUT: Update full services object or individual items
 export async function PUT(req: Request) {
   try {
-    if (!(await isAuthenticated())) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    if (!isSameOriginRequest(req)) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403, headers: ADMIN_NO_STORE_HEADERS })
+    }
+    const admin = await getAuthenticatedAdmin()
+    if (!admin) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401, headers: ADMIN_NO_STORE_HEADERS })
     }
 
-    const body = await req.json()
+    const rawBody = await req.json()
     const currentData = await readJsonData<ServicesData>(FILE_PATH, defaultServices as ServicesData)
-
-    // Can accept full object or partial updates
-    const updatedData: ServicesData = {
-      hero: body.hero || currentData.hero,
-      services: body.services || currentData.services,
-      coreValues: body.coreValues || currentData.coreValues,
-    }
+    const updatedData = validateServicesData(rawBody, currentData)
 
     await saveJsonData(FILE_PATH, updatedData, 'admin(services): update services and core values')
-    return NextResponse.json({ success: true, data: updatedData })
+    return NextResponse.json({ success: true, data: updatedData }, { headers: ADMIN_NO_STORE_HEADERS })
   } catch (error) {
+    if (error instanceof ValidationError) {
+      return NextResponse.json({ error: error.message }, { status: 400, headers: ADMIN_NO_STORE_HEADERS })
+    }
     console.error('Error updating services:', error)
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Failed to update services' },
-      { status: 500 }
+      { error: 'Failed to update services' },
+      { status: 500, headers: ADMIN_NO_STORE_HEADERS }
     )
   }
 }
@@ -84,33 +79,35 @@ export async function PUT(req: Request) {
 // POST: Add a new service item
 export async function POST(req: Request) {
   try {
-    if (!(await isAuthenticated())) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    if (!isSameOriginRequest(req)) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403, headers: ADMIN_NO_STORE_HEADERS })
+    }
+    const admin = await getAuthenticatedAdmin()
+    if (!admin) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401, headers: ADMIN_NO_STORE_HEADERS })
     }
 
-    const newService = await req.json()
-    if (!newService.title) {
-      return NextResponse.json({ error: 'Service title is required' }, { status: 400 })
-    }
-
+    const rawBody = await req.json()
     const currentData = await readJsonData<ServicesData>(FILE_PATH, defaultServices as ServicesData)
-
-    if (!newService.id) {
-      newService.id = `svc-${Date.now()}`
-    }
-    if (!newService.number) {
-      newService.number = String(currentData.services.length + 1).padStart(2, '0')
-    }
+    const nextNumber = String(currentData.services.length + 1).padStart(2, '0')
+    const newService = validateServiceItem(rawBody, nextNumber)
 
     currentData.services.push(newService)
-    await saveJsonData(FILE_PATH, currentData, `admin(services): add service ${newService.title}`)
+    await saveJsonData(
+      FILE_PATH,
+      currentData,
+      sanitizeCommitMessage(`admin(services): add service ${newService.id}`)
+    )
 
-    return NextResponse.json({ success: true, item: newService })
+    return NextResponse.json({ success: true, item: newService }, { headers: ADMIN_NO_STORE_HEADERS })
   } catch (error) {
+    if (error instanceof ValidationError) {
+      return NextResponse.json({ error: error.message }, { status: 400, headers: ADMIN_NO_STORE_HEADERS })
+    }
     console.error('Error adding service:', error)
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Failed to add service' },
-      { status: 500 }
+      { error: 'Failed to add service' },
+      { status: 500, headers: ADMIN_NO_STORE_HEADERS }
     )
   }
 }
@@ -118,33 +115,44 @@ export async function POST(req: Request) {
 // DELETE: Delete a service by id
 export async function DELETE(req: Request) {
   try {
-    if (!(await isAuthenticated())) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    if (!isSameOriginRequest(req)) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403, headers: ADMIN_NO_STORE_HEADERS })
+    }
+    const admin = await getAuthenticatedAdmin()
+    if (!admin) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401, headers: ADMIN_NO_STORE_HEADERS })
     }
 
     const { searchParams } = new URL(req.url)
-    const id = searchParams.get('id')
+    const id = sanitizeString(searchParams.get('id'), 80)
 
     if (!id) {
-      return NextResponse.json({ error: 'Service ID is required' }, { status: 400 })
+      return NextResponse.json({ error: 'Service ID is required' }, { status: 400, headers: ADMIN_NO_STORE_HEADERS })
     }
 
     const currentData = await readJsonData<ServicesData>(FILE_PATH, defaultServices as ServicesData)
     const filteredServices = currentData.services.filter((s) => s.id !== id)
 
     if (filteredServices.length === currentData.services.length) {
-      return NextResponse.json({ error: 'Service not found' }, { status: 404 })
+      return NextResponse.json({ error: 'Service not found' }, { status: 404, headers: ADMIN_NO_STORE_HEADERS })
     }
 
     currentData.services = filteredServices
-    await saveJsonData(FILE_PATH, currentData, `admin(services): delete service ${id}`)
+    await saveJsonData(
+      FILE_PATH,
+      currentData,
+      sanitizeCommitMessage(`admin(services): delete service ${id}`)
+    )
 
-    return NextResponse.json({ success: true, message: 'Service deleted successfully' })
+    return NextResponse.json(
+      { success: true, message: 'Service deleted successfully' },
+      { headers: ADMIN_NO_STORE_HEADERS }
+    )
   } catch (error) {
     console.error('Error deleting service:', error)
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Failed to delete service' },
-      { status: 500 }
+      { error: 'Failed to delete service' },
+      { status: 500, headers: ADMIN_NO_STORE_HEADERS }
     )
   }
 }

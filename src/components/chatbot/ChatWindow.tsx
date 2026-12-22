@@ -18,9 +18,14 @@ import { useScrollLock } from "@/lib/scroll-lock";
 interface ChatWindowProps {
   onClose: () => void;
   onMinimize: () => void;
+  offsetForMobileBar?: boolean;
 }
 
-export default function ChatWindow({ onClose, onMinimize }: ChatWindowProps) {
+export default function ChatWindow({
+  onClose,
+  onMinimize,
+  offsetForMobileBar = false,
+}: ChatWindowProps) {
   // Lock background website scrolling while chatbot is open; restore on close
   useScrollLock(true, "chatbot");
 
@@ -190,19 +195,19 @@ export default function ChatWindow({ onClose, onMinimize }: ChatWindowProps) {
 
   return (
     <div
-      className="
-        fixed bottom-24 right-4 z-[9998]
+      className={`
+        fixed right-4 z-[55]
+        ${offsetForMobileBar ? "bottom-36 lg:bottom-24 max-h-[calc(100dvh-10rem)] lg:max-h-[calc(100dvh-7rem)]" : "bottom-24 max-h-[calc(100dvh-7rem)]"}
         w-[calc(100vw-2rem)] max-w-sm
         sm:right-6 sm:w-96
         h-[min(580px,calc(100dvh-7rem))]
-        max-h-[calc(100dvh-7rem)]
         flex flex-col
         bg-black/95 backdrop-blur-xl
         border border-white/10
         rounded-2xl shadow-2xl
         animate-in fade-in slide-in-from-bottom-4 duration-300
         overflow-hidden
-      "
+      `}
       role="dialog"
       aria-label="Joshy Travel Assistant Chat"
       aria-modal="true"

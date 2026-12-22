@@ -14,6 +14,9 @@ export default function AboutHero() {
   const overlineRef = useRef<HTMLSpanElement | null>(null);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
     const ctx = gsap.context(() => {
       // Background Image Scale-In
       if (imageRef.current) {
@@ -90,7 +93,7 @@ export default function AboutHero() {
           </span>
 
           {/* Large Editorial Headline */}
-          <h1 className="font-display font-extrabold text-5xl sm:text-6xl md:text-7xl lg:text-8xl tracking-tight leading-[1.05] uppercase text-white mb-8">
+          <h1 className="font-display font-extrabold text-[34px] sm:text-6xl md:text-7xl lg:text-8xl tracking-tight leading-[1.05] uppercase text-white mb-6 sm:mb-8">
             <span ref={line1Ref} className="block overflow-hidden">
               THE PEOPLE
             </span>
@@ -99,7 +102,7 @@ export default function AboutHero() {
             </span>
             <span
               ref={line3Ref}
-              className="block overflow-hidden text-gold font-editorial italic lowercase tracking-normal text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-semibold mt-1"
+              className="block overflow-hidden text-gold font-editorial italic lowercase tracking-normal text-[40px] sm:text-7xl md:text-8xl lg:text-9xl font-semibold mt-1"
             >
               <span className="capitalize">Next</span> Journey.
             </span>

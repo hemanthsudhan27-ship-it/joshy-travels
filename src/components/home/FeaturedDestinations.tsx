@@ -49,7 +49,7 @@ export default function FeaturedDestinations() {
 
           <Link
             href="/destinations"
-            className="inline-flex items-center gap-2 text-gold font-medium text-sm sm:text-base hover:text-white transition-colors duration-200 group self-start md:self-end"
+            className="min-h-[44px] py-2 inline-flex items-center gap-2 text-gold font-medium text-sm sm:text-base hover:text-white transition-colors duration-200 group self-start md:self-end"
           >
             <span>Explore Destinations</span>
             <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />

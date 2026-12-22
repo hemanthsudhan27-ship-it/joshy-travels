@@ -421,8 +421,8 @@ export default function DestinationsTab() {
 
       {/* Editor Modal */}
       {editingDest && (
-        <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-          <div className="w-full max-w-4xl max-h-[90vh] overflow-y-auto rounded-2xl bg-zinc-950 border border-gold/40 p-6 sm:p-8 text-white shadow-2xl relative my-auto">
+        <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+          <div className="w-full max-w-4xl max-h-[calc(100dvh-1.5rem)] overflow-y-auto rounded-2xl bg-zinc-950 border border-gold/40 p-5 sm:p-8 text-white shadow-2xl relative my-auto">
             {/* Modal Header */}
             <div className="flex items-center justify-between pb-4 mb-6 border-b border-white/10">
               <div>
@@ -436,7 +436,8 @@ export default function DestinationsTab() {
               <button
                 type="button"
                 onClick={() => setEditingDest(null)}
-                className="w-10 h-10 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-white/70 hover:text-white hover:border-gold transition-colors cursor-pointer"
+                aria-label="Close destination modal"
+                className="w-11 h-11 sm:w-10 sm:h-10 rounded-full bg-white/5 border border-white/15 flex items-center justify-center text-white/70 hover:text-white hover:border-gold transition-colors cursor-pointer shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -467,7 +468,7 @@ export default function DestinationsTab() {
                       });
                     }}
                     placeholder="e.g. Switzerland"
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-white/[0.04] border border-white/15 text-white text-xs sm:text-sm focus:outline-none focus:border-gold"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-white/[0.04] border border-white/15 text-white text-base sm:text-sm focus:outline-none focus:border-gold"
                   />
                 </div>
 
@@ -502,7 +503,7 @@ export default function DestinationsTab() {
                       })
                     }
                     placeholder="e.g. Kuala Lumpur, Langkawi & Genting Highlands, Malaysia"
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-white/[0.04] border border-white/15 text-white text-xs sm:text-sm focus:outline-none focus:border-gold"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-white/[0.04] border border-white/15 text-white text-base sm:text-sm focus:outline-none focus:border-gold"
                   />
                 </div>
 
@@ -520,7 +521,7 @@ export default function DestinationsTab() {
                         categoryLabel: CATEGORY_MAP[cat],
                       });
                     }}
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-zinc-900 border border-white/15 text-white text-xs sm:text-sm focus:outline-none focus:border-gold"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-zinc-900 border border-white/15 text-white text-base sm:text-sm focus:outline-none focus:border-gold"
                   >
                     <option value="international">International Tours</option>
                     <option value="domestic">Domestic India Tours</option>
@@ -541,7 +542,7 @@ export default function DestinationsTab() {
                       setEditingDest({ ...editingDest, duration: e.target.value })
                     }
                     placeholder="e.g. 3 Nights / 4 Days"
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-white/[0.04] border border-white/15 text-white text-xs sm:text-sm focus:outline-none focus:border-gold"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-white/[0.04] border border-white/15 text-white text-base sm:text-sm focus:outline-none focus:border-gold"
                   />
                 </div>
                 <div>
@@ -556,7 +557,7 @@ export default function DestinationsTab() {
                       setEditingDest({ ...editingDest, tagline: e.target.value })
                     }
                     placeholder="Glacier valleys, scenic alpine rail, and lakeside retreats..."
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-white/[0.04] border border-white/15 text-white text-xs sm:text-sm focus:outline-none focus:border-gold"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-white/[0.04] border border-white/15 text-white text-base sm:text-sm focus:outline-none focus:border-gold"
                   />
                 </div>
 
@@ -574,7 +575,7 @@ export default function DestinationsTab() {
                       })
                     }
                     placeholder="e.g. May to October or December to April"
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-white/[0.04] border border-white/15 text-white text-xs sm:text-sm focus:outline-none focus:border-gold"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-white/[0.04] border border-white/15 text-white text-base sm:text-sm focus:outline-none focus:border-gold"
                   />
                 </div>
               </div>
@@ -692,7 +693,7 @@ export default function DestinationsTab() {
                       })
                     }
                     placeholder="Editorial one-sentence intro shown in the Hero banner"
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-white/[0.04] border border-white/15 text-white text-xs sm:text-sm focus:outline-none focus:border-gold"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-white/[0.04] border border-white/15 text-white text-base sm:text-sm focus:outline-none focus:border-gold"
                   />
                 </div>
 
@@ -711,7 +712,7 @@ export default function DestinationsTab() {
                       })
                     }
                     placeholder="Write rich, multi-paragraph destination overview..."
-                    className="w-full px-3.5 py-2.5 rounded-lg bg-white/[0.04] border border-white/15 text-white text-xs sm:text-sm focus:outline-none focus:border-gold"
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-white/[0.04] border border-white/15 text-white text-base sm:text-sm focus:outline-none focus:border-gold"
                   />
                 </div>
               </div>
@@ -792,7 +793,7 @@ export default function DestinationsTab() {
                       whyTravelWithUs: e.target.value,
                     })
                   }
-                  className="w-full px-3.5 py-2.5 rounded-lg bg-white/[0.04] border border-white/15 text-white text-xs sm:text-sm focus:outline-none focus:border-gold"
+                  className="w-full px-3.5 py-2.5 rounded-lg bg-white/[0.04] border border-white/15 text-white text-base sm:text-sm focus:outline-none focus:border-gold"
                 />
               </div>
 

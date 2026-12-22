@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState, useCallback } from "react";
+import React, { Suspense, useState, useCallback } from "react";
 import dynamic from "next/dynamic";
+import { usePathname } from "next/navigation";
 import ChatLauncher from "./ChatLauncher";
 
 // Lazy-load chat window to avoid blocking initial page render
@@ -9,9 +10,15 @@ const ChatWindow = dynamic(() => import("./ChatWindow"), {
   ssr: false,
 });
 
-export default function Chatbot() {
+function ChatbotInner() {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [isMinimized, setIsMinimized] = useState(false);
+
+  // Hide chatbot inside CMS console and offset above mobile sticky CTA on destination detail pages
+  const isAdminRoute = pathname?.startsWith("/admin");
+  const hasMobileStickyBar =
+    Boolean(pathname?.startsWith("/destinations/")) && pathname !== "/destinations";
 
   const handleOpen = useCallback(() => {
     setIsOpen(true);
@@ -36,14 +43,21 @@ export default function Chatbot() {
     }
   };
 
+  if (isAdminRoute) return null;
+
   return (
     <>
-      {/* Floating Launcher — fixed bottom-right */}
-      <div className="fixed bottom-6 right-4 sm:right-6 z-[9999]">
-        {/* Greeting tooltip — shown before first open */}
+      {/* Floating Launcher — sits cleanly below open modals (z-[45]) and clears mobile destination bar */}
+      <div
+        className={`fixed right-4 sm:right-6 z-[45] transition-all duration-200 ${
+          hasMobileStickyBar ? "bottom-20 lg:bottom-6" : "bottom-6"
+        }`}
+      >
+        {/* Greeting tooltip — shown before first open on >= 640px screens so mobile bottom CTAs stay unobstructed */}
         {!isOpen && !isMinimized && (
           <div
             className="
+              hidden sm:block
               absolute bottom-16 right-0
               bg-black border border-white/10
               text-white text-xs font-body font-medium
@@ -65,9 +79,20 @@ export default function Chatbot() {
 
       {/* Chat Window — rendered when open (lazy) */}
       {isOpen && (
-        <ChatWindow onClose={handleClose} onMinimize={handleMinimize} />
+        <ChatWindow
+          onClose={handleClose}
+          onMinimize={handleMinimize}
+          offsetForMobileBar={hasMobileStickyBar}
+        />
       )}
     </>
   );
 }
 
+export default function Chatbot() {
+  return (
+    <Suspense fallback={null}>
+      <ChatbotInner />
+    </Suspense>
+  );
+}

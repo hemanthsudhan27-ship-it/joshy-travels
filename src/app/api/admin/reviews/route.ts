@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
-import { createClient } from '@/utils/supabase/server'
+import { ADMIN_NO_STORE_HEADERS, getAuthenticatedAdmin, isSameOriginRequest } from '@/lib/auth'
 import { readJsonData, saveJsonData } from '@/lib/github'
+import { sanitizeCommitMessage, sanitizeString, validateReviewInput, ValidationError } from '@/lib/validation'
 import defaultReviews from '@/data/reviews.json'
 
 const FILE_PATH = 'src/data/reviews.json'
@@ -16,16 +17,6 @@ export interface ReviewItem {
   verified?: boolean
 }
 
-async function isAuthenticated(): Promise<boolean> {
-  try {
-    const supabase = await createClient()
-    const { data: { user } } = await supabase.auth.getUser()
-    return !!user
-  } catch {
-    return false
-  }
-}
-
 // GET all reviews
 export async function GET() {
   try {
@@ -33,46 +24,41 @@ export async function GET() {
     return NextResponse.json({ items: reviews })
   } catch (error) {
     console.error('Error fetching reviews:', error)
-    return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Failed to fetch reviews' },
-      { status: 500 }
-    )
+    return NextResponse.json({ error: 'Failed to fetch reviews' }, { status: 500 })
   }
 }
 
 // POST: Add new review
 export async function POST(req: Request) {
   try {
-    if (!(await isAuthenticated())) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    if (!isSameOriginRequest(req)) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403, headers: ADMIN_NO_STORE_HEADERS })
+    }
+    const admin = await getAuthenticatedAdmin()
+    if (!admin) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401, headers: ADMIN_NO_STORE_HEADERS })
     }
 
-    const body: ReviewItem = await req.json()
-    if (!body.author || !body.quote) {
-      return NextResponse.json({ error: 'Author and Review quote are required' }, { status: 400 })
-    }
+    const rawBody = await req.json()
+    const newReview = validateReviewInput(rawBody)
 
     const currentList = await readJsonData<ReviewItem[]>(FILE_PATH, defaultReviews as ReviewItem[])
-    const newReview: ReviewItem = {
-      id: body.id || `review-${Date.now()}`,
-      author: body.author.trim(),
-      journey: body.journey?.trim() || 'Curated Journey',
-      rating: body.rating || 5,
-      quote: body.quote.trim(),
-      location: body.location?.trim() || 'Verified Client',
-      date: body.date?.trim() || new Date().toLocaleString('en-US', { month: 'long', year: 'numeric' }),
-      verified: body.verified !== false,
-    }
-
     const updatedList = [newReview, ...currentList]
-    await saveJsonData(FILE_PATH, updatedList, `admin(reviews): add review by ${newReview.author}`)
+    await saveJsonData(
+      FILE_PATH,
+      updatedList,
+      sanitizeCommitMessage(`admin(reviews): add review ${newReview.id}`)
+    )
 
-    return NextResponse.json({ success: true, item: newReview })
+    return NextResponse.json({ success: true, item: newReview }, { headers: ADMIN_NO_STORE_HEADERS })
   } catch (error) {
+    if (error instanceof ValidationError) {
+      return NextResponse.json({ error: error.message }, { status: 400, headers: ADMIN_NO_STORE_HEADERS })
+    }
     console.error('Error adding review:', error)
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Failed to add review' },
-      { status: 500 }
+      { error: 'Failed to add review' },
+      { status: 500, headers: ADMIN_NO_STORE_HEADERS }
     )
   }
 }
@@ -80,31 +66,47 @@ export async function POST(req: Request) {
 // PUT: Update existing review
 export async function PUT(req: Request) {
   try {
-    if (!(await isAuthenticated())) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    if (!isSameOriginRequest(req)) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403, headers: ADMIN_NO_STORE_HEADERS })
+    }
+    const admin = await getAuthenticatedAdmin()
+    if (!admin) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401, headers: ADMIN_NO_STORE_HEADERS })
     }
 
-    const body: ReviewItem = await req.json()
-    if (!body.id) {
-      return NextResponse.json({ error: 'Review ID is required for update' }, { status: 400 })
+    const rawBody: Record<string, unknown> = await req.json()
+    const id = sanitizeString(rawBody?.id, 80)
+    if (!id) {
+      return NextResponse.json(
+        { error: 'Review ID is required for update' },
+        { status: 400, headers: ADMIN_NO_STORE_HEADERS }
+      )
     }
 
     const currentList = await readJsonData<ReviewItem[]>(FILE_PATH, defaultReviews as ReviewItem[])
-    const index = currentList.findIndex((r) => r.id === body.id)
+    const index = currentList.findIndex((r) => r.id === id)
 
     if (index === -1) {
-      return NextResponse.json({ error: 'Review not found' }, { status: 404 })
+      return NextResponse.json({ error: 'Review not found' }, { status: 404, headers: ADMIN_NO_STORE_HEADERS })
     }
 
-    currentList[index] = { ...currentList[index], ...body }
-    await saveJsonData(FILE_PATH, currentList, `admin(reviews): update review by ${currentList[index].author}`)
+    const updatedItem = validateReviewInput(rawBody, currentList[index])
+    currentList[index] = updatedItem
+    await saveJsonData(
+      FILE_PATH,
+      currentList,
+      sanitizeCommitMessage(`admin(reviews): update review ${updatedItem.id}`)
+    )
 
-    return NextResponse.json({ success: true, item: currentList[index] })
+    return NextResponse.json({ success: true, item: updatedItem }, { headers: ADMIN_NO_STORE_HEADERS })
   } catch (error) {
+    if (error instanceof ValidationError) {
+      return NextResponse.json({ error: error.message }, { status: 400, headers: ADMIN_NO_STORE_HEADERS })
+    }
     console.error('Error updating review:', error)
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Failed to update review' },
-      { status: 500 }
+      { error: 'Failed to update review' },
+      { status: 500, headers: ADMIN_NO_STORE_HEADERS }
     )
   }
 }
@@ -112,31 +114,42 @@ export async function PUT(req: Request) {
 // DELETE: Delete review by ID
 export async function DELETE(req: Request) {
   try {
-    if (!(await isAuthenticated())) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    if (!isSameOriginRequest(req)) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403, headers: ADMIN_NO_STORE_HEADERS })
+    }
+    const admin = await getAuthenticatedAdmin()
+    if (!admin) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401, headers: ADMIN_NO_STORE_HEADERS })
     }
 
     const { searchParams } = new URL(req.url)
-    const id = searchParams.get('id')
+    const id = sanitizeString(searchParams.get('id'), 80)
 
     if (!id) {
-      return NextResponse.json({ error: 'Review ID is required' }, { status: 400 })
+      return NextResponse.json({ error: 'Review ID is required' }, { status: 400, headers: ADMIN_NO_STORE_HEADERS })
     }
 
     const currentList = await readJsonData<ReviewItem[]>(FILE_PATH, defaultReviews as ReviewItem[])
     const filteredList = currentList.filter((r) => r.id !== id)
 
     if (filteredList.length === currentList.length) {
-      return NextResponse.json({ error: 'Review not found' }, { status: 404 })
+      return NextResponse.json({ error: 'Review not found' }, { status: 404, headers: ADMIN_NO_STORE_HEADERS })
     }
 
-    await saveJsonData(FILE_PATH, filteredList, `admin(reviews): delete review ${id}`)
-    return NextResponse.json({ success: true, message: 'Review deleted successfully' })
+    await saveJsonData(
+      FILE_PATH,
+      filteredList,
+      sanitizeCommitMessage(`admin(reviews): delete review ${id}`)
+    )
+    return NextResponse.json(
+      { success: true, message: 'Review deleted successfully' },
+      { headers: ADMIN_NO_STORE_HEADERS }
+    )
   } catch (error) {
     console.error('Error deleting review:', error)
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Failed to delete review' },
-      { status: 500 }
+      { error: 'Failed to delete review' },
+      { status: 500, headers: ADMIN_NO_STORE_HEADERS }
     )
   }
 }

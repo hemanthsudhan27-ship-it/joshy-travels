@@ -49,14 +49,14 @@ export default function CoreValues() {
           {/* Core Value 01 */}
           <div
             ref={val1Ref}
-            className="flex flex-col justify-between p-8 sm:p-14 rounded-2xl bg-zinc-950/60 border border-white/10 hover:border-gold/40 transition-colors duration-300"
+            className="flex flex-col justify-between p-6 sm:p-14 rounded-2xl bg-zinc-950/60 border border-white/10 hover:border-gold/40 transition-colors duration-300"
           >
             <div>
-              <span className="font-display text-xs font-semibold tracking-widest text-gold block mb-6">
+              <span className="font-display text-xs font-semibold tracking-widest text-gold block mb-4 sm:mb-6">
                 01 &nbsp;/&nbsp; INTEGRITY
               </span>
 
-              <h3 className="font-display font-bold text-4xl sm:text-5xl text-white tracking-tight leading-tight mb-6">
+              <h3 className="font-display font-bold text-3xl sm:text-5xl text-white tracking-tight leading-tight mb-4 sm:mb-6">
                 Trust &amp;{" "}
                 <span className="text-gold font-editorial italic font-normal">
                   Reliability.
@@ -72,14 +72,14 @@ export default function CoreValues() {
           {/* Core Value 02 */}
           <div
             ref={val2Ref}
-            className="flex flex-col justify-between p-8 sm:p-14 rounded-2xl bg-zinc-950/60 border border-white/10 hover:border-gold/40 transition-colors duration-300"
+            className="flex flex-col justify-between p-6 sm:p-14 rounded-2xl bg-zinc-950/60 border border-white/10 hover:border-gold/40 transition-colors duration-300"
           >
             <div>
-              <span className="font-display text-xs font-semibold tracking-widest text-gold block mb-6">
+              <span className="font-display text-xs font-semibold tracking-widest text-gold block mb-4 sm:mb-6">
                 02 &nbsp;/&nbsp; INDIVIDUALITY
               </span>
 
-              <h3 className="font-display font-bold text-4xl sm:text-5xl text-white tracking-tight leading-tight mb-6">
+              <h3 className="font-display font-bold text-3xl sm:text-5xl text-white tracking-tight leading-tight mb-4 sm:mb-6">
                 Personalized{" "}
                 <span className="text-gold font-editorial italic font-normal">
                   Experiences.

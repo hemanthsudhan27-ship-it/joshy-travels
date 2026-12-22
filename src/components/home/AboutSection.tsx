@@ -2,9 +2,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import homeData from "@/data/home.json";
+import { sanitizeHref } from "@/lib/validation";
 
 export default function AboutSection() {
   const { aboutSneak } = homeData;
+  const aboutHref = sanitizeHref(aboutSneak.buttonHref, "/about");
 
   return (
     <section className="relative z-10 bg-black py-20 sm:py-28 overflow-hidden">
@@ -28,8 +30,8 @@ export default function AboutSection() {
 
             <div>
               <Link
-                href={aboutSneak.buttonHref || "/about"}
-                className="inline-flex items-center gap-2.5 text-gold font-medium text-base hover:text-white transition-colors duration-200 group"
+                href={aboutHref}
+                className="min-h-[44px] py-2 inline-flex items-center gap-2.5 text-gold font-medium text-base hover:text-white transition-colors duration-200 group"
               >
                 <span>{aboutSneak.buttonText}</span>
                 <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1.5" />

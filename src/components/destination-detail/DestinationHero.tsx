@@ -28,13 +28,13 @@ export default function DestinationHero({ destination }: DestinationHeroProps) {
         {/* Breadcrumb */}
         <nav
           aria-label="Breadcrumb"
-          className="mb-6 flex items-center gap-2 text-xs text-white/60 font-medium"
+          className="mb-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-white/60 font-medium"
         >
-          <Link href="/" className="hover:text-gold transition-colors">
+          <Link href="/" className="py-2 sm:py-0 inline-flex items-center hover:text-gold transition-colors">
             Home
           </Link>
           <ChevronRight className="w-3.5 h-3.5 text-white/30" />
-          <Link href="/destinations" className="hover:text-gold transition-colors">
+          <Link href="/destinations" className="py-2 sm:py-0 inline-flex items-center hover:text-gold transition-colors">
             Destinations
           </Link>
           <ChevronRight className="w-3.5 h-3.5 text-white/30" />
@@ -56,7 +56,7 @@ export default function DestinationHero({ destination }: DestinationHeroProps) {
         </div>
 
         {/* Destination Title */}
-        <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white max-w-4xl leading-[1.08]">
+        <h1 className="font-heading text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white max-w-4xl leading-[1.08]">
           {destination.name}
         </h1>
 
@@ -68,7 +68,7 @@ export default function DestinationHero({ destination }: DestinationHeroProps) {
         {/* Subtle Editorial Metadata Strip */}
         <div className="mt-8 pt-6 border-t border-white/15 flex flex-wrap items-center gap-6 text-xs text-white/70">
           {destination.duration && (
-            <div className="pr-6 border-r border-white/15">
+            <div className="sm:pr-6 sm:border-r sm:border-white/15">
               <span className="text-[10px] uppercase tracking-widest text-gold block mb-0.5 font-semibold">
                 Suggested Duration
               </span>

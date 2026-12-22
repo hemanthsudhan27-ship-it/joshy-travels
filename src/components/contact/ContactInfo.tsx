@@ -69,7 +69,7 @@ export default function ContactInfo() {
           </span>
           <a
             href="tel:+919999999999"
-            className="text-white hover:text-gold text-base font-semibold block transition-colors"
+            className="text-white hover:text-gold text-base font-semibold min-h-[44px] inline-flex items-center transition-colors break-words"
           >
             +91 99999 99999
           </a>
@@ -86,7 +86,7 @@ export default function ContactInfo() {
           </span>
           <a
             href="mailto:enquiry@jjtravels.com"
-            className="text-white hover:text-gold text-base font-semibold block transition-colors"
+            className="text-white hover:text-gold text-base font-semibold min-h-[44px] inline-flex items-center transition-colors break-all"
           >
             enquiry@jjtravels.com
           </a>

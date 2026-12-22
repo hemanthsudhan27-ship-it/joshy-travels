@@ -207,7 +207,7 @@ export default function ContactForm() {
             onChange={handleChange}
             placeholder="e.g. Sindhu Jeevesh"
             required
-            className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/15 text-white placeholder-white/30 text-sm focus:outline-none focus:border-gold transition-colors"
+            className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/15 text-white placeholder-white/30 text-base sm:text-sm focus:outline-none focus:border-gold transition-colors"
           />
         </div>
 
@@ -224,7 +224,7 @@ export default function ContactForm() {
               onChange={handleChange}
               placeholder="+91 98470 00000"
               required
-              className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/15 text-white placeholder-white/30 text-sm focus:outline-none focus:border-gold transition-colors"
+              className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/15 text-white placeholder-white/30 text-base sm:text-sm focus:outline-none focus:border-gold transition-colors"
             />
           </div>
 
@@ -239,7 +239,7 @@ export default function ContactForm() {
               onChange={handleChange}
               placeholder="you@domain.com"
               required
-              className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/15 text-white placeholder-white/30 text-sm focus:outline-none focus:border-gold transition-colors"
+              className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/15 text-white placeholder-white/30 text-base sm:text-sm focus:outline-none focus:border-gold transition-colors"
             />
           </div>
         </div>
@@ -253,7 +253,7 @@ export default function ContactForm() {
             name="service"
             value={formData.service}
             onChange={handleChange}
-            className="w-full px-4 py-3 rounded-xl bg-[#0c0c0c] border border-white/15 text-white text-sm focus:outline-none focus:border-gold transition-colors cursor-pointer"
+            className="w-full px-4 py-3 rounded-xl bg-[#0c0c0c] border border-white/15 text-white text-base sm:text-sm focus:outline-none focus:border-gold transition-colors cursor-pointer"
           >
             {SERVICE_OPTIONS.map((option) => (
               <option key={option} value={option} className="bg-black text-white">
@@ -275,7 +275,7 @@ export default function ContactForm() {
               value={formData.travelDates}
               onChange={handleChange}
               placeholder="e.g. October 2026 or Dec 20–28"
-              className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/15 text-white placeholder-white/30 text-sm focus:outline-none focus:border-gold transition-colors"
+              className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/15 text-white placeholder-white/30 text-base sm:text-sm focus:outline-none focus:border-gold transition-colors"
             />
           </div>
 
@@ -289,7 +289,7 @@ export default function ContactForm() {
               value={formData.travelersCount}
               onChange={handleChange}
               placeholder="e.g. 2 Adults, 1 Child"
-              className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/15 text-white placeholder-white/30 text-sm focus:outline-none focus:border-gold transition-colors"
+              className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/15 text-white placeholder-white/30 text-base sm:text-sm focus:outline-none focus:border-gold transition-colors"
             />
           </div>
         </div>
@@ -305,7 +305,7 @@ export default function ContactForm() {
             value={formData.message}
             onChange={handleChange}
             placeholder="Tell us about the destinations you wish to explore, preferred hotel categories, activities, or special requirements..."
-            className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/15 text-white placeholder-white/30 text-sm focus:outline-none focus:border-gold transition-colors resize-none"
+            className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/15 text-white placeholder-white/30 text-base sm:text-sm focus:outline-none focus:border-gold transition-colors resize-none"
           />
         </div>
 

@@ -214,7 +214,7 @@ export default function EnquiriesTab() {
         </div>
 
         {/* Quick Counters */}
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <span className="px-3 py-1.5 rounded-md bg-[#FFD700]/15 border border-[#FFD700]/30 text-[#FFD700] text-xs font-bold">
             {pendingCount} Pending
           </span>
@@ -256,7 +256,7 @@ export default function EnquiriesTab() {
             <button
               key={tab.key}
               onClick={() => setStatusFilter(tab.key)}
-              className={`px-3 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all ${
+              className={`min-h-[44px] sm:min-h-0 px-3 py-2 sm:py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wider transition-all cursor-pointer ${
                 statusFilter === tab.key
                   ? "bg-[#FFD700] text-black shadow-[0_0_15px_rgba(255,215,0,0.25)]"
                   : "bg-white/5 text-[#A3A3A3] hover:text-white border border-white/5"
@@ -274,7 +274,7 @@ export default function EnquiriesTab() {
             placeholder="Search name, phone, package..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-[#111] text-xs text-white placeholder-[#737373] pl-9 pr-8 py-2.5 rounded-xl border border-white/10 focus:border-[#FFD700] focus:outline-none"
+            className="w-full bg-[#111] text-base sm:text-xs text-white placeholder-[#737373] pl-9 pr-8 py-2.5 rounded-xl border border-white/10 focus:border-[#FFD700] focus:outline-none"
           />
           {searchQuery && (
             <button
@@ -336,7 +336,7 @@ export default function EnquiriesTab() {
                     value={enquiry.status}
                     disabled={isSaving}
                     onChange={(e) => handleStatusChange(enquiry.id, e.target.value as EnquiryStatus)}
-                    className="bg-[#141414] text-white text-xs px-3 py-1.5 rounded-lg border border-white/15 focus:border-[#FFD700] focus:outline-none cursor-pointer font-semibold"
+                    className="min-h-[44px] sm:min-h-0 bg-[#141414] text-white text-base sm:text-xs px-3 py-1.5 rounded-lg border border-white/15 focus:border-[#FFD700] focus:outline-none cursor-pointer font-semibold"
                   >
                     <option value="pending" className="bg-[#141414]">Pending / New Lead</option>
                     <option value="followed_up" className="bg-[#141414]">Followed Up</option>
@@ -367,7 +367,7 @@ export default function EnquiriesTab() {
                   <div className="pt-2 flex items-center gap-2">
                     <a
                       href={`tel:${cleanPhoneForCall(enquiry.phone)}`}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500 text-emerald-400 hover:text-black font-bold text-[11px] uppercase tracking-wider transition-colors border border-emerald-500/30"
+                      className="min-h-[44px] sm:min-h-0 inline-flex items-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500 text-emerald-400 hover:text-black font-bold text-[11px] uppercase tracking-wider transition-colors border border-emerald-500/30"
                     >
                       <Phone className="w-3 h-3" />
                       <span>Click to Call</span>
@@ -386,7 +386,7 @@ export default function EnquiriesTab() {
                       href={buildClientWhatsAppUrl(enquiry)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#25D366]/20 hover:bg-[#25D366] text-[#25D366] hover:text-black font-bold text-[11px] uppercase tracking-wider transition-colors border border-[#25D366]/40"
+                      className="min-h-[44px] sm:min-h-0 inline-flex items-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-lg bg-[#25D366]/20 hover:bg-[#25D366] text-[#25D366] hover:text-black font-bold text-[11px] uppercase tracking-wider transition-colors border border-[#25D366]/40"
                     >
                       <MessageCircle className="w-3 h-3" />
                       <span>Chat on WhatsApp</span>
@@ -470,7 +470,7 @@ export default function EnquiriesTab() {
                         value={notesInput}
                         onChange={(e) => setNotesInput(e.target.value)}
                         placeholder="e.g. Spoke to client on phone, budget ₹3.5L, sending revised quote..."
-                        className="w-full bg-[#111] text-xs text-white p-2 rounded-lg border border-white/10 focus:border-[#FFD700] focus:outline-none"
+                        className="w-full bg-[#111] text-base sm:text-xs text-white p-2 rounded-lg border border-white/10 focus:border-[#FFD700] focus:outline-none"
                       />
                       <div className="flex items-center gap-2">
                         <button

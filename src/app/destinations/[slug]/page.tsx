@@ -42,7 +42,7 @@ export async function generateMetadata({
     dest = getDestinationBySlug(slug, all);
   }
 
-  if (!dest) {
+  if (!dest || dest.published === false) {
     return {
       title: "Destination Not Found | Joshy Travels",
     };
@@ -104,7 +104,7 @@ async function DestinationContent({
 
 export default function DestinationDetailPage({ params }: PageProps) {
   return (
-    <div className="min-h-screen bg-black text-white flex flex-col selection:bg-gold selection:text-black">
+    <div className="min-h-screen bg-black text-white flex flex-col selection:bg-gold selection:text-black pb-20 lg:pb-0">
       <Navbar />
 
       <main className="flex-1">

@@ -231,7 +231,7 @@ export default function ServicesTab() {
                   hero: { ...data.hero, overline: e.target.value },
                 })
               }
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-white text-sm focus:outline-none focus:border-gold"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-white text-base sm:text-sm focus:outline-none focus:border-gold"
             />
           </div>
 
@@ -248,7 +248,7 @@ export default function ServicesTab() {
                   hero: { ...data.hero, titlePrefix: e.target.value },
                 })
               }
-              className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-white text-sm focus:outline-none focus:border-gold"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-white text-base sm:text-sm focus:outline-none focus:border-gold"
             />
           </div>
 
@@ -358,7 +358,7 @@ export default function ServicesTab() {
                             updated[idx].title = e.target.value;
                             setData({ ...data, services: updated });
                           }}
-                          className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/15 text-white text-xs focus:outline-none focus:border-gold"
+                          className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/15 text-white text-base sm:text-xs focus:outline-none focus:border-gold"
                         />
                       </div>
 
@@ -374,7 +374,7 @@ export default function ServicesTab() {
                             updated[idx].category = e.target.value;
                             setData({ ...data, services: updated });
                           }}
-                          className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/15 text-white text-xs focus:outline-none focus:border-gold"
+                          className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/15 text-white text-base sm:text-xs focus:outline-none focus:border-gold"
                         />
                       </div>
                     </div>
@@ -391,7 +391,7 @@ export default function ServicesTab() {
                           updated[idx].description = e.target.value;
                           setData({ ...data, services: updated });
                         }}
-                        className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/15 text-white text-xs focus:outline-none focus:border-gold resize-none"
+                        className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/15 text-white text-base sm:text-xs focus:outline-none focus:border-gold resize-none"
                       />
                     </div>
 
@@ -408,7 +408,7 @@ export default function ServicesTab() {
                           setData({ ...data, services: updated });
                         }}
                         placeholder="Add 1 highlight per line..."
-                        className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/15 text-white text-xs focus:outline-none focus:border-gold resize-none"
+                        className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/15 text-white text-base sm:text-xs focus:outline-none focus:border-gold resize-none"
                       />
                     </div>
                   </div>
@@ -479,7 +479,7 @@ export default function ServicesTab() {
                     updated[idx].title = e.target.value;
                     setData({ ...data, coreValues: updated });
                   }}
-                  className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/15 text-white text-xs focus:outline-none focus:border-gold"
+                  className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/15 text-white text-base sm:text-xs focus:outline-none focus:border-gold"
                 />
               </div>
 
@@ -495,7 +495,7 @@ export default function ServicesTab() {
                     updated[idx].description = e.target.value;
                     setData({ ...data, coreValues: updated });
                   }}
-                  className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/15 text-white text-xs focus:outline-none focus:border-gold resize-none"
+                  className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/15 text-white text-base sm:text-xs focus:outline-none focus:border-gold resize-none"
                 />
               </div>
             </div>

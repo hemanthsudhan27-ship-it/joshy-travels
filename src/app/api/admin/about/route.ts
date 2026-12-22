@@ -1,19 +1,10 @@
 import { NextResponse } from 'next/server'
-import { createClient } from '@/utils/supabase/server'
+import { ADMIN_NO_STORE_HEADERS, getAuthenticatedAdmin, isSameOriginRequest } from '@/lib/auth'
 import { readJsonData, saveJsonData } from '@/lib/github'
+import { validateAboutData, ValidationError } from '@/lib/validation'
 import defaultAbout from '@/data/about.json'
 
 const FILE_PATH = 'src/data/about.json'
-
-async function isAuthenticated(): Promise<boolean> {
-  try {
-    const supabase = await createClient()
-    const { data: { user } } = await supabase.auth.getUser()
-    return !!user
-  } catch {
-    return false
-  }
-}
 
 export async function GET() {
   try {
@@ -21,28 +12,36 @@ export async function GET() {
     return NextResponse.json({ data })
   } catch (error) {
     console.error('Error fetching about data:', error)
-    return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Failed to fetch about data' },
-      { status: 500 }
-    )
+    return NextResponse.json({ error: 'Failed to fetch about data' }, { status: 500 })
   }
 }
 
 export async function PUT(req: Request) {
   try {
-    if (!(await isAuthenticated())) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    if (!isSameOriginRequest(req)) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403, headers: ADMIN_NO_STORE_HEADERS })
+    }
+    const admin = await getAuthenticatedAdmin()
+    if (!admin) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401, headers: ADMIN_NO_STORE_HEADERS })
     }
 
-    const body = await req.json()
-    await saveJsonData(FILE_PATH, body, 'admin(about): update about page narrative and milestones')
+    const rawBody = await req.json()
+    const validatedBody = validateAboutData(rawBody)
+    await saveJsonData(FILE_PATH, validatedBody, 'admin(about): update about page narrative and milestones')
 
-    return NextResponse.json({ success: true, message: 'About page content successfully updated' })
+    return NextResponse.json(
+      { success: true, message: 'About page content successfully updated' },
+      { headers: ADMIN_NO_STORE_HEADERS }
+    )
   } catch (error) {
+    if (error instanceof ValidationError) {
+      return NextResponse.json({ error: error.message }, { status: 400, headers: ADMIN_NO_STORE_HEADERS })
+    }
     console.error('Error updating about data:', error)
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Failed to update about content' },
-      { status: 500 }
+      { error: 'Failed to update about content' },
+      { status: 500, headers: ADMIN_NO_STORE_HEADERS }
     )
   }
 }

@@ -212,7 +212,7 @@ export default function HomeTab() {
                   hero: { ...data.hero, overline: e.target.value },
                 })
               }
-              className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/15 text-white text-sm focus:outline-none focus:border-gold"
+              className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/15 text-white text-base sm:text-sm focus:outline-none focus:border-gold"
             />
           </div>
 
@@ -283,7 +283,7 @@ export default function HomeTab() {
                     hero: { ...data.hero, buttonText: e.target.value },
                   })
                 }
-                className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/15 text-white text-sm focus:outline-none focus:border-gold"
+                className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/15 text-white text-base sm:text-sm focus:outline-none focus:border-gold"
               />
             </div>
 
@@ -300,7 +300,7 @@ export default function HomeTab() {
                     hero: { ...data.hero, buttonHref: e.target.value },
                   })
                 }
-                className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/15 text-white text-sm focus:outline-none focus:border-gold"
+                className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/15 text-white text-base sm:text-sm focus:outline-none focus:border-gold"
               />
             </div>
           </div>
@@ -328,7 +328,7 @@ export default function HomeTab() {
                       aboutSneak: { ...data.aboutSneak, overline: e.target.value },
                     })
                   }
-                  className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/15 text-white text-sm focus:outline-none focus:border-gold"
+                  className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/15 text-white text-base sm:text-sm focus:outline-none focus:border-gold"
                 />
               </div>
 
@@ -345,7 +345,7 @@ export default function HomeTab() {
                       aboutSneak: { ...data.aboutSneak, title: e.target.value },
                     })
                   }
-                  className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/15 text-white text-sm focus:outline-none focus:border-gold"
+                  className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/15 text-white text-base sm:text-sm focus:outline-none focus:border-gold"
                 />
               </div>
 
@@ -380,7 +380,7 @@ export default function HomeTab() {
                         aboutSneak: { ...data.aboutSneak, buttonText: e.target.value },
                       })
                     }
-                    className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/15 text-white text-sm focus:outline-none focus:border-gold"
+                    className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/15 text-white text-base sm:text-sm focus:outline-none focus:border-gold"
                   />
                 </div>
 
@@ -397,7 +397,7 @@ export default function HomeTab() {
                         aboutSneak: { ...data.aboutSneak, buttonHref: e.target.value },
                       })
                     }
-                    className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/15 text-white text-sm focus:outline-none focus:border-gold"
+                    className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/15 text-white text-base sm:text-sm focus:outline-none focus:border-gold"
                   />
                 </div>
               </div>
@@ -492,7 +492,7 @@ export default function HomeTab() {
                       updated[idx].title = e.target.value;
                       setData({ ...data, serviceShortcuts: updated });
                     }}
-                    className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/15 text-white text-xs focus:outline-none focus:border-gold"
+                    className="w-full px-3 py-2 rounded-lg bg-white/[0.04] border border-white/15 text-white text-base sm:text-xs focus:outline-none focus:border-gold"
                   />
                 </div>
 

@@ -1,8 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
-import { MapPin } from "lucide-react";
 import { galleryData, GalleryItem } from "@/data/galleryData";
 import GalleryLightbox from "./GalleryLightbox";
 
@@ -15,13 +14,31 @@ const CATEGORIES = [
 ];
 
 export default function GalleryGrid() {
+  const [items, setItems] = useState<GalleryItem[]>(galleryData);
   const [activeCategory, setActiveCategory] = useState("all");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
+  useEffect(() => {
+    async function loadFresh() {
+      try {
+        const res = await fetch("/api/admin/gallery");
+        if (res.ok) {
+          const json = await res.json();
+          if (json.items && Array.isArray(json.items) && json.items.length > 0) {
+            setItems(json.items);
+          }
+        }
+      } catch {
+        // Fallback to static galleryData
+      }
+    }
+    loadFresh();
+  }, []);
+
   const filteredItems =
     activeCategory === "all"
-      ? galleryData
-      : galleryData.filter((item) => item.category === activeCategory);
+      ? items
+      : items.filter((item) => item.category === activeCategory);
 
   const openLightbox = (index: number) => {
     setLightboxIndex(index);
@@ -32,10 +49,10 @@ export default function GalleryGrid() {
   };
 
   return (
-    <section className="pt-8 pb-12 sm:pt-10 sm:pb-16 bg-black text-white">
-      <div className="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16">
+    <section className="pt-8 pb-16 sm:pt-10 sm:pb-24 bg-black text-white">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12">
         {/* Category Filters Bar */}
-        <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-14">
+        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mb-10 sm:mb-12">
           {CATEGORIES.map((cat) => {
             const isActive = activeCategory === cat.key;
             return (
@@ -43,10 +60,10 @@ export default function GalleryGrid() {
                 key={cat.key}
                 type="button"
                 onClick={() => setActiveCategory(cat.key)}
-                className={`px-5 py-2.5 rounded-lg text-xs font-semibold tracking-wider uppercase transition-all duration-300 cursor-pointer ${
+                className={`min-h-[44px] px-4 py-2.5 inline-flex items-center rounded-full text-xs font-semibold tracking-wider uppercase transition-all duration-300 cursor-pointer ${
                   isActive
                     ? "bg-gold text-black shadow-lg shadow-gold/20"
-                    : "bg-white/[0.04] text-white/70 border border-white/10 hover:border-gold/40 hover:text-white"
+                    : "bg-white/[0.05] text-white/70 border border-white/10 hover:border-gold/40 hover:text-white"
                 }`}
               >
                 {cat.label}
@@ -55,51 +72,33 @@ export default function GalleryGrid() {
           })}
         </div>
 
-        {/* Gallery Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        {/* Pinterest-style Masonry Grid (pure visual cards, zero image text) */}
+        <div className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-4 sm:gap-5">
           {filteredItems.map((item: GalleryItem, idx: number) => {
-            // Determine aspect ratio class based on item specification
             const aspectClass =
               item.aspect === "tall"
                 ? "aspect-[3/4]"
                 : item.aspect === "wide"
                 ? "aspect-[16/10]"
-                : "aspect-[4/3]";
+                : "aspect-square";
 
             return (
-              <div
+              <button
                 key={item.id}
+                type="button"
                 onClick={() => openLightbox(idx)}
-                className={`group relative rounded-2xl overflow-hidden bg-zinc-950 border border-white/10 hover:border-gold/60 shadow-xl transition-all duration-500 cursor-pointer ${aspectClass} flex flex-col justify-end`}
+                aria-label={item.title || "View photograph"}
+                className={`group relative block w-full mb-4 sm:mb-5 break-inside-avoid rounded-2xl overflow-hidden bg-zinc-950 border border-white/10 hover:border-gold/50 shadow-xl transition-all duration-300 cursor-zoom-in ${aspectClass}`}
               >
-                {/* Image */}
                 <Image
                   src={item.image}
                   alt={item.title}
                   fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 420px"
+                  unoptimized
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, (max-width: 1280px) 33vw, 25vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
-
-                {/* Dark Scrim */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent transition-opacity duration-300 group-hover:opacity-95" />
-
-                {/* Bottom Caption Overlay */}
-                <div className="relative z-10 p-5 sm:p-6 transition-transform duration-300 group-hover:-translate-y-1">
-                  <div className="flex items-center gap-1.5 text-xs text-white/70 mb-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-gold" />
-                    <span>{item.location}</span>
-                    <span className="text-white/30">&middot;</span>
-                    <span className="text-gold/90 uppercase tracking-wider text-[10px] font-semibold">{item.categoryLabel}</span>
-                  </div>
-                  <h3 className="font-heading text-lg sm:text-xl font-bold text-white group-hover:text-gold transition-colors leading-snug">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs text-white/60 line-clamp-2 mt-2 font-light opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    {item.description}
-                  </p>
-                </div>
-              </div>
+              </button>
             );
           })}
         </div>
@@ -115,4 +114,3 @@ export default function GalleryGrid() {
     </section>
   );
 }
-

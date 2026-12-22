@@ -29,18 +29,20 @@ export default function ChatHeader({ onClose, onMinimize }: ChatHeaderProps) {
       {/* Controls */}
       <div className="flex items-center gap-1">
         <button
+          type="button"
           onClick={onMinimize}
           aria-label="Minimize chat window"
-          className="w-7 h-7 rounded-full flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 transition-colors duration-200"
+          className="w-10 h-10 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-white/60 hover:text-white hover:bg-white/10 transition-colors duration-200 cursor-pointer"
         >
-          <Minus className="w-3.5 h-3.5" />
+          <Minus className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
         </button>
         <button
+          type="button"
           onClick={onClose}
           aria-label="Close chat window"
-          className="w-7 h-7 rounded-full flex items-center justify-center text-white/50 hover:text-white hover:bg-white/10 transition-colors duration-200"
+          className="w-10 h-10 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-white/60 hover:text-white hover:bg-white/10 transition-colors duration-200 cursor-pointer"
         >
-          <X className="w-3.5 h-3.5" />
+          <X className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
         </button>
       </div>
     </div>

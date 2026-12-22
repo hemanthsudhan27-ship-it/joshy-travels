@@ -189,7 +189,7 @@ export default function ReviewsTab() {
       {/* 2-Column: Form (left) + Existing Reviews List (right) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         {/* REVIEW FORM (5 cols) */}
-        <div className="lg:col-span-5 p-6 sm:p-8 rounded-2xl bg-zinc-950/80 border border-white/15 sticky top-28 space-y-5">
+        <div className="lg:col-span-5 p-6 sm:p-8 rounded-2xl bg-zinc-950/80 border border-white/15 lg:sticky lg:top-28 space-y-5">
           <div className="flex items-center justify-between border-b border-white/10 pb-3">
             <h3 className="font-heading text-lg font-bold text-white">
               {editingId ? "Edit Review" : "Add New Review"}
@@ -217,7 +217,7 @@ export default function ReviewsTab() {
                 onChange={(e) => setAuthor(e.target.value)}
                 placeholder="e.g. Ashwin Babu"
                 required
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-white text-sm focus:outline-none focus:border-gold"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-white text-base sm:text-sm focus:outline-none focus:border-gold"
               />
             </div>
 
@@ -230,7 +230,7 @@ export default function ReviewsTab() {
                 value={journey}
                 onChange={(e) => setJourney(e.target.value)}
                 placeholder="e.g. Hyderabad Heritage Tour"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-white text-sm focus:outline-none focus:border-gold"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-white text-base sm:text-sm focus:outline-none focus:border-gold"
               />
             </div>
 
@@ -266,7 +266,7 @@ export default function ReviewsTab() {
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
                   placeholder="e.g. October 2026"
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-white text-sm focus:outline-none focus:border-gold"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-white text-base sm:text-sm focus:outline-none focus:border-gold"
                 />
               </div>
             </div>
@@ -280,7 +280,7 @@ export default function ReviewsTab() {
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
                 placeholder="e.g. Kerala, India"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-white text-sm focus:outline-none focus:border-gold"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-white text-base sm:text-sm focus:outline-none focus:border-gold"
               />
             </div>
 
@@ -294,7 +294,7 @@ export default function ReviewsTab() {
                 onChange={(e) => setQuote(e.target.value)}
                 placeholder="Paste verbatim client review here..."
                 required
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-white text-sm focus:outline-none focus:border-gold resize-none"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-white text-base sm:text-sm focus:outline-none focus:border-gold resize-none"
               />
             </div>
 

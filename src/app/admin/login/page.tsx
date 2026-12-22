@@ -7,15 +7,24 @@ import { useSearchParams } from "next/navigation";
 import { Lock, ArrowLeft, AlertCircle, Loader2 } from "lucide-react";
 import { createClient } from "@/utils/supabase/client";
 
+const LOGIN_ERROR_MESSAGES: Record<string, string> = {
+  invalid_credentials: "Invalid email or password.",
+  missing_fields: "Please provide both your email address and password.",
+  unauthorized: "Your account does not have administrator permissions.",
+  service_unavailable: "Authentication service is temporarily unavailable.",
+};
+
 function LoginForm() {
   const searchParams = useSearchParams();
-  const urlError = searchParams.get("error");
+  const urlErrorCode = searchParams.get("error");
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(
-    urlError ? decodeURIComponent(urlError) : null
+    urlErrorCode && LOGIN_ERROR_MESSAGES[urlErrorCode]
+      ? LOGIN_ERROR_MESSAGES[urlErrorCode]
+      : null
   );
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -36,7 +45,7 @@ function LoginForm() {
       });
 
       if (error) {
-        setErrorMsg(error.message || "Invalid email or password.");
+        setErrorMsg("Invalid email or password.");
         setLoading(false);
         return;
       }
@@ -112,7 +121,7 @@ function LoginForm() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="admin@oneworldtravels.com"
-            className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/15 text-white placeholder-white/30 text-sm focus:outline-none focus:border-gold transition-colors"
+            className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/15 text-white placeholder-white/30 text-base sm:text-sm focus:outline-none focus:border-gold transition-colors"
             autoFocus
           />
         </div>
@@ -129,7 +138,7 @@ function LoginForm() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="••••••••••••"
-            className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/15 text-white placeholder-white/30 text-sm focus:outline-none focus:border-gold transition-colors"
+            className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/15 text-white placeholder-white/30 text-base sm:text-sm focus:outline-none focus:border-gold transition-colors"
           />
         </div>
 
@@ -154,7 +163,7 @@ function LoginForm() {
       <div className="mt-8 pt-6 border-t border-white/10 flex items-center justify-between">
         <Link
           href="/"
-          className="text-xs font-medium text-white/50 hover:text-gold transition-colors flex items-center gap-1.5"
+          className="min-h-[44px] py-2 text-xs font-medium text-white/50 hover:text-gold transition-colors inline-flex items-center gap-1.5"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Return to Website</span>

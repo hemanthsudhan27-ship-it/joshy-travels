@@ -62,7 +62,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center gap-10">
+        <nav className="hidden lg:flex items-center lg:gap-7 xl:gap-10">
           {navItems.map((item) => {
             const isActive =
               item.href === "/"
@@ -85,7 +85,7 @@ export default function Navbar() {
         </nav>
 
         {/* WhatsApp Enquire Now CTA (Right) */}
-        <div className="hidden md:flex items-center">
+        <div className="hidden lg:flex items-center">
           <a
             href={whatsappUrl}
             target="_blank"
@@ -101,8 +101,9 @@ export default function Navbar() {
         <button
           type="button"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden text-white p-2 rounded-lg hover:text-gold transition-colors"
+          className="lg:hidden text-white min-w-[44px] min-h-[44px] p-2.5 rounded-lg hover:text-gold transition-colors inline-flex items-center justify-center cursor-pointer"
           aria-label="Toggle navigation menu"
+          aria-expanded={mobileMenuOpen}
         >
           {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
@@ -110,8 +111,8 @@ export default function Navbar() {
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-black/95 backdrop-blur-xl border-b border-white/10 px-6 py-8 animate-fadeIn">
-          <nav className="flex flex-col gap-5">
+        <div className="lg:hidden bg-black/95 backdrop-blur-xl border-b border-white/10 px-6 py-6 max-h-[calc(100dvh-5rem)] overflow-y-auto overscroll-contain animate-fadeIn">
+          <nav className="flex flex-col gap-1.5">
             {navItems.map((item) => {
               const isActive =
                 item.href === "/"
@@ -122,7 +123,7 @@ export default function Navbar() {
                   key={item.label}
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className={`text-lg font-medium py-1 transition-colors ${isActive ? "text-gold font-semibold" : "text-white/90 hover:text-gold"
+                  className={`text-lg font-medium min-h-[44px] py-2 flex items-center transition-colors ${isActive ? "text-gold font-semibold" : "text-white/90 hover:text-gold"
                     }`}
                 >
                   {item.label}
@@ -135,7 +136,7 @@ export default function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-gold text-gold text-sm font-semibold hover:bg-gold hover:text-black transition-all duration-300"
+                className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg border border-gold text-gold text-sm font-semibold hover:bg-gold hover:text-black transition-all duration-300"
               >
                 <MessageCircle className="w-4 h-4" />
                 <span>Enquire Now</span>

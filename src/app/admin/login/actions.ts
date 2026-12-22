@@ -1,31 +1,37 @@
 'use server'
 
 import { createClient } from '@/utils/supabase/server'
+import { isAuthorizedAdminUser } from '@/lib/auth'
 import { redirect } from 'next/navigation'
 
 export async function login(formData: FormData) {
-  let errorMessage: string | null = null
+  let errorCode: string | null = null
 
   try {
     const supabase = await createClient()
 
-    const email = formData.get('email') as string
-    const password = formData.get('password') as string
+    const rawEmail = formData.get('email')
+    const rawPassword = formData.get('password')
+    const email = typeof rawEmail === 'string' ? rawEmail.trim() : ''
+    const password = typeof rawPassword === 'string' ? rawPassword.trim() : ''
 
-    if (!email || !password) {
-      errorMessage = 'Please provide both your email address and password.'
+    if (!email || !password || email.length > 254 || password.length > 256) {
+      errorCode = 'missing_fields'
     } else {
-      const { error } = await supabase.auth.signInWithPassword({ email, password })
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password })
       if (error) {
-        errorMessage = error.message
+        errorCode = 'invalid_credentials'
+      } else if (!isAuthorizedAdminUser(data.user)) {
+        await supabase.auth.signOut()
+        errorCode = 'unauthorized'
       }
     }
-  } catch (err) {
-    errorMessage = err instanceof Error ? err.message : 'Authentication service error'
+  } catch {
+    errorCode = 'service_unavailable'
   }
 
-  if (errorMessage) {
-    redirect(`/admin/login?error=${encodeURIComponent(errorMessage)}`)
+  if (errorCode) {
+    redirect(`/admin/login?error=${errorCode}`)
   }
 
   redirect('/admin')
@@ -40,4 +46,3 @@ export async function logout() {
   }
   redirect('/admin/login')
 }
-

@@ -69,10 +69,10 @@ export default function OurPromise() {
             OUR PROMISE
           </span>
 
-          <h2 className="font-display font-bold text-5xl sm:text-6xl md:text-7xl text-white tracking-tight leading-[1.05] mb-6">
+          <h2 className="font-display font-bold text-3xl sm:text-6xl md:text-7xl text-white tracking-tight leading-[1.05] mb-6">
             TRAVEL BETTER.
             <br />
-            <span className="text-gold font-editorial italic font-normal text-6xl sm:text-7xl md:text-8xl">
+            <span className="text-gold font-editorial italic font-normal text-4xl sm:text-7xl md:text-8xl">
               Experience More.
             </span>
           </h2>

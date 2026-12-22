@@ -187,7 +187,7 @@ export default function EnquiryModal({
   return (
     /* 1. MODAL BACKDROP — Fixed to viewport, prevents background interaction */
     <div
-      className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-fadeIn"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-black/85 backdrop-blur-md animate-fadeIn"
       onClick={handleClose}
       role="dialog"
       aria-modal="true"
@@ -199,7 +199,7 @@ export default function EnquiryModal({
         data-lenis-prevent="true"
         className="
           relative w-full max-w-lg
-          h-[min(90vh,760px)] max-h-[calc(100dvh-2rem)]
+          h-[min(90dvh,760px)] max-h-[calc(100dvh-1.5rem)]
           flex flex-col
           rounded-2xl bg-[#0D0D0D]
           border border-[#FFD700]/30
@@ -229,7 +229,7 @@ export default function EnquiryModal({
           <button
             type="button"
             onClick={handleClose}
-            className="w-8 h-8 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/60 hover:text-white hover:border-[#FFD700] transition-colors flex-shrink-0"
+            className="w-11 h-11 sm:w-9 sm:h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/60 hover:text-white hover:border-[#FFD700] transition-colors flex-shrink-0 cursor-pointer"
             aria-label="Close modal"
           >
             <X className="w-4 h-4" />
@@ -279,7 +279,7 @@ export default function EnquiryModal({
                 overscroll-contain
                 px-6 py-5 sm:px-8 sm:py-6
                 space-y-4
-                font-sans text-xs
+                font-sans text-base sm:text-xs
               "
               style={{
                 WebkitOverflowScrolling: "touch",
@@ -299,7 +299,7 @@ export default function EnquiryModal({
                   placeholder="e.g. Vikramaditya Sharma"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className={`w-full bg-[#141414] text-white px-3.5 py-2.5 rounded-xl border transition-colors focus:outline-none ${
+                  className={`w-full bg-[#141414] text-white text-base sm:text-xs px-3.5 py-2.5 rounded-xl border transition-colors focus:outline-none ${
                     errors.name
                       ? "border-red-500/80 focus:border-red-500"
                       : "border-white/15 focus:border-[#FFD700]"
@@ -321,7 +321,7 @@ export default function EnquiryModal({
                     placeholder="+91 98451 23456"
                     value={formData.phone}
                     onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className={`w-full bg-[#141414] text-white px-3.5 py-2.5 rounded-xl border transition-colors focus:outline-none ${
+                    className={`w-full bg-[#141414] text-white text-base sm:text-xs px-3.5 py-2.5 rounded-xl border transition-colors focus:outline-none ${
                       errors.phone
                         ? "border-red-500/80 focus:border-red-500"
                         : "border-white/15 focus:border-[#FFD700]"
@@ -341,7 +341,7 @@ export default function EnquiryModal({
                     placeholder="vikram@example.com"
                     value={formData.email}
                     onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    className={`w-full bg-[#141414] text-white px-3.5 py-2.5 rounded-xl border transition-colors focus:outline-none ${
+                    className={`w-full bg-[#141414] text-white text-base sm:text-xs px-3.5 py-2.5 rounded-xl border transition-colors focus:outline-none ${
                       errors.email
                         ? "border-red-500/80 focus:border-red-500"
                         : "border-white/15 focus:border-[#FFD700]"
@@ -360,7 +360,7 @@ export default function EnquiryModal({
                 <select
                   value={formData.destination}
                   onChange={(e) => setFormData({ ...formData, destination: e.target.value })}
-                  className="w-full bg-[#141414] text-white px-3.5 py-2.5 rounded-xl border border-white/15 focus:border-[#FFD700] focus:outline-none cursor-pointer"
+                  className="w-full bg-[#141414] text-white text-base sm:text-xs px-3.5 py-2.5 rounded-xl border border-white/15 focus:border-[#FFD700] focus:outline-none cursor-pointer"
                 >
                   <optgroup label="Featured Destinations" className="bg-[#141414] text-white">
                     {destinations.map((d) => (
@@ -388,7 +388,7 @@ export default function EnquiryModal({
                   <select
                     value={formData.adults}
                     onChange={(e) => setFormData({ ...formData, adults: e.target.value })}
-                    className="w-full bg-[#141414] text-white px-3.5 py-2.5 rounded-xl border border-white/15 focus:border-[#FFD700] focus:outline-none cursor-pointer"
+                    className="w-full bg-[#141414] text-white text-base sm:text-xs px-3.5 py-2.5 rounded-xl border border-white/15 focus:border-[#FFD700] focus:outline-none cursor-pointer"
                   >
                     {["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "10+"].map((num) => (
                       <option key={num} value={num} className="bg-[#141414]">
@@ -407,7 +407,7 @@ export default function EnquiryModal({
                   <select
                     value={formData.children}
                     onChange={(e) => setFormData({ ...formData, children: e.target.value })}
-                    className="w-full bg-[#141414] text-white px-3.5 py-2.5 rounded-xl border border-white/15 focus:border-[#FFD700] focus:outline-none cursor-pointer"
+                    className="w-full bg-[#141414] text-white text-base sm:text-xs px-3.5 py-2.5 rounded-xl border border-white/15 focus:border-[#FFD700] focus:outline-none cursor-pointer"
                   >
                     {["0", "1", "2", "3", "4", "5", "5+"].map((num) => (
                       <option key={num} value={num} className="bg-[#141414]">
@@ -429,7 +429,7 @@ export default function EnquiryModal({
                   min={todayStr}
                   value={formData.preferredDate}
                   onChange={(e) => setFormData({ ...formData, preferredDate: e.target.value })}
-                  className={`w-full bg-[#141414] text-white px-3.5 py-2.5 rounded-xl border transition-colors focus:outline-none ${
+                  className={`w-full bg-[#141414] text-white text-base sm:text-xs px-3.5 py-2.5 rounded-xl border transition-colors focus:outline-none ${
                     errors.preferredDate
                       ? "border-red-500/80 focus:border-red-500"
                       : "border-white/15 focus:border-[#FFD700]"
@@ -450,7 +450,7 @@ export default function EnquiryModal({
                   placeholder="e.g. Honeymoon suite, helicopter charter, private guide..."
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="w-full bg-[#141414] text-white px-3.5 py-2 rounded-xl border border-white/15 focus:border-[#FFD700] focus:outline-none resize-none leading-relaxed"
+                  className="w-full bg-[#141414] text-white text-base sm:text-xs px-3.5 py-2 rounded-xl border border-white/15 focus:border-[#FFD700] focus:outline-none resize-none leading-relaxed"
                 />
               </div>
             </div>

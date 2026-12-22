@@ -32,7 +32,9 @@ export const metadata: Metadata = {
   description:
     "Explore the world with Joshy Travels. Custom-tailored international and domestic journeys, curated destination guides, flight ticketing, hotel stays, and visa assistance.",
   icons: {
-    icon: "/images/logo.png",
+    icon: [{ url: "/favicon.png", type: "image/png" }],
+    shortcut: "/favicon.png",
+    apple: "/favicon.png",
   },
 };
 

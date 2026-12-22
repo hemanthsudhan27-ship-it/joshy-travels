@@ -65,7 +65,7 @@ export default function DestinationsCatalog() {
                   key={tab.key}
                   type="button"
                   onClick={() => setActiveFilter(tab.key)}
-                  className={`px-6 py-2.5 rounded-lg text-xs sm:text-sm font-semibold tracking-wide whitespace-nowrap transition-all duration-300 cursor-pointer ${
+                  className={`min-h-[44px] px-5 py-2.5 inline-flex items-center rounded-lg text-xs sm:text-sm font-semibold tracking-wide whitespace-nowrap transition-all duration-300 cursor-pointer ${
                     isActive
                       ? "bg-gold text-black shadow-[0_0_20px_rgba(255,215,0,0.3)]"
                       : "bg-white/[0.04] text-white/75 border border-white/10 hover:border-gold/50 hover:text-white"
@@ -146,7 +146,7 @@ export default function DestinationsCatalog() {
                       <div className="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
                         <Link
                           href={`/destinations/${dest.slug}`}
-                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-white hover:text-gold transition-colors"
+                          className="min-h-[44px] py-2 inline-flex items-center gap-1.5 text-xs font-semibold text-white hover:text-gold transition-colors"
                         >
                           <span>Read Guide</span>
                           <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
@@ -155,7 +155,7 @@ export default function DestinationsCatalog() {
                         <button
                           type="button"
                           onClick={() => handleOpenEnquiry(dest)}
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-gold text-black text-xs font-bold hover:bg-white transition-colors cursor-pointer"
+                          className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-gold text-black text-xs font-bold hover:bg-white transition-colors cursor-pointer"
                         >
                           <span>Plan Custom Trip</span>
                         </button>

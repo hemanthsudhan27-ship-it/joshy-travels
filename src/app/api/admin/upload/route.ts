@@ -1,21 +1,16 @@
 import { NextResponse } from 'next/server'
-import { createClient } from '@/utils/supabase/server'
-import { saveUploadedImage } from '@/lib/github'
-
-async function isAuthenticated(): Promise<boolean> {
-  try {
-    const supabase = await createClient()
-    const { data: { user } } = await supabase.auth.getUser()
-    return !!user
-  } catch {
-    return false
-  }
-}
+import { ADMIN_NO_STORE_HEADERS, getAuthenticatedAdmin, isSameOriginRequest } from '@/lib/auth'
+import { normalizeUploadFolder, saveUploadedImage } from '@/lib/github'
+import { ValidationError } from '@/lib/validation'
 
 export async function POST(req: Request) {
   try {
-    if (!(await isAuthenticated())) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    if (!isSameOriginRequest(req)) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403, headers: ADMIN_NO_STORE_HEADERS })
+    }
+    const admin = await getAuthenticatedAdmin()
+    if (!admin) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401, headers: ADMIN_NO_STORE_HEADERS })
     }
 
     const formData = await req.formData()
@@ -26,30 +21,31 @@ export async function POST(req: Request) {
       'uploads'
 
     if (!file) {
-      return NextResponse.json({ error: 'No image file provided' }, { status: 400 })
+      return NextResponse.json({ error: 'No image file provided' }, { status: 400, headers: ADMIN_NO_STORE_HEADERS })
     }
 
-    // Ensure folder is within public/images/
-    let normalizedFolder = requestedFolder
-    if (!normalizedFolder.startsWith('public/images/')) {
-      const cleanSub = normalizedFolder.replace(/^public\//, '').replace(/^images\//, '')
-      normalizedFolder = `public/images/${cleanSub}`
-    }
+    const safeFolder = normalizeUploadFolder(requestedFolder)
+    const result = await saveUploadedImage(safeFolder, file, 'admin: upload media')
 
-    const result = await saveUploadedImage(normalizedFolder, file, 'admin: upload media')
-    return NextResponse.json({
-      success: true,
-      url: result.publicUrl,
-      publicUrl: result.publicUrl,
-      filePath: result.filePath,
-      dataUrl: result.dataUrl,
-      rawUrl: result.rawUrl,
-    })
+    return NextResponse.json(
+      {
+        success: true,
+        url: result.publicUrl,
+        publicUrl: result.publicUrl,
+        filePath: result.filePath,
+        dataUrl: result.dataUrl,
+        rawUrl: result.rawUrl,
+      },
+      { headers: ADMIN_NO_STORE_HEADERS }
+    )
   } catch (error) {
+    if (error instanceof ValidationError) {
+      return NextResponse.json({ error: error.message }, { status: 400, headers: ADMIN_NO_STORE_HEADERS })
+    }
     console.error('Error uploading image:', error)
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : 'Image upload failed' },
-      { status: 500 }
+      { error: 'Image upload failed' },
+      { status: 500, headers: ADMIN_NO_STORE_HEADERS }
     )
   }
 }

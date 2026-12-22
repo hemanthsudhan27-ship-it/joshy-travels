@@ -79,7 +79,7 @@ export default function DestinationEnquirySidebar({
       </aside>
 
       {/* Mobile Fixed Bottom Action Bar */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-black/95 backdrop-blur-xl border-t border-white/15 px-4 py-3 flex items-center justify-between gap-3">
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-black/95 backdrop-blur-xl border-t border-white/15 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] flex items-center justify-between gap-3">
         <div className="min-w-0">
           <span className="text-[10px] uppercase tracking-wider text-gold block font-semibold">
             Custom Trip
@@ -92,7 +92,7 @@ export default function DestinationEnquirySidebar({
         <button
           type="button"
           onClick={() => setModalOpen(true)}
-          className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-gold text-black text-xs font-bold hover:bg-white transition-colors cursor-pointer shrink-0"
+          className="min-h-[44px] inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-gold text-black text-xs font-bold hover:bg-white transition-colors cursor-pointer shrink-0"
         >
           <MessageCircle className="w-3.5 h-3.5" />
           <span>Enquire About This Place</span>
