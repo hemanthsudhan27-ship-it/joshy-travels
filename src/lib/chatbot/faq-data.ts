@@ -4,8 +4,9 @@
 // ============================================================
 
 import { FAQEntry } from "./chatbot-types";
+import { PRIMARY_WHATSAPP_NUMBER } from "@/lib/site-info";
 
-export const WHATSAPP_NUMBER = "917907318843";
+export const WHATSAPP_NUMBER = PRIMARY_WHATSAPP_NUMBER;
 
 export const faqData: FAQEntry[] = [
   // ── GENERAL ─────────────────────────────────────────────
@@ -343,7 +344,7 @@ export const faqData: FAQEntry[] = [
       "customer service", "help", "office"
     ],
     answer:
-      "You can reach Joshy Travels through:\n\n• **WhatsApp** — Send us a message for the fastest response (button below)\n• **Contact Page** — Visit our Contact Us page for all details\n• **Enquiry Form** — Submit a request through any package page\n\nOur team is ready to help with any travel question you have!",
+      "You can reach Joshy Travels through:\n\n• **WhatsApp (Primary)** — +91 7592 010 022 (button below for fastest response)\n• **Phone** — +91 9447 393 735 | +91 9895 945 003 | +91 7592 010 015 | +91 7592 010 022\n• **Head Office** — Ground Floor, Mass Tower, Behind Arya Samaj Mandir, Ram Mohan Road, Calicut – 04\n• **Branch** — Crown Plaza Building, Chungam, Thamarassery\n• **Contact Page / Enquiry Form** — Submit your requirements directly on our site",
     followUps: [
       "How can I book a trip?",
       "What travel packages do you offer?",

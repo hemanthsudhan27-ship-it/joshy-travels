@@ -1,11 +1,17 @@
 "use client";
 
 import { MessageCircle, Phone, Mail, Clock, MapPin, ArrowUpRight } from "lucide-react";
+import {
+  OFFICE_ADDRESSES,
+  CONTACT_NUMBERS,
+  PRIMARY_WHATSAPP_DISPLAY,
+  buildWhatsAppUrl,
+} from "@/lib/site-info";
 
 export default function ContactInfo() {
-  const whatsappUrl =
-    "https://wa.me/919999999999?text=" +
-    encodeURIComponent("Hello Joshy Travels! I'd like to consult with your travel coordinators for an upcoming trip.");
+  const whatsappUrl = buildWhatsAppUrl(
+    "Hello Joshy Travels! I'd like to consult with your travel coordinators for an upcoming trip."
+  );
 
   return (
     <div className="space-y-8">
@@ -33,7 +39,10 @@ export default function ContactInfo() {
                 </span>
               </div>
               <p className="text-white font-medium text-base mb-1">
-                Chat with Joby, Akhil & Team
+                Chat with Joby, Akhil &amp; Team
+              </p>
+              <p className="text-white/75 text-xs mb-1">
+                Primary WhatsApp: <span className="text-gold font-semibold">{PRIMARY_WHATSAPP_DISPLAY}</span>
               </p>
               <p className="text-white/70 text-xs">
                 Typical reply within 10–15 minutes during operating hours.
@@ -64,16 +73,27 @@ export default function ContactInfo() {
           <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gold mb-4">
             <Phone className="w-5 h-5" />
           </div>
-          <span className="text-xs uppercase tracking-wider text-white/50 block mb-1">
+          <span className="text-xs uppercase tracking-wider text-white/50 block mb-2">
             Telephone Concierge
           </span>
-          <a
-            href="tel:+919999999999"
-            className="text-white hover:text-gold text-base font-semibold min-h-[44px] inline-flex items-center transition-colors break-words"
-          >
-            +91 99999 99999
-          </a>
-          <span className="text-xs text-white/50 mt-1 block">Mon – Sat · 9 AM – 8 PM</span>
+          <div className="space-y-1">
+            {CONTACT_NUMBERS.map((num) => (
+              <div key={num.tel} className="flex flex-wrap items-center gap-2">
+                <a
+                  href={`tel:${num.tel}`}
+                  className="text-white hover:text-gold text-sm sm:text-base font-semibold min-h-[36px] py-1 inline-flex items-center transition-colors whitespace-nowrap"
+                >
+                  {num.display}
+                </a>
+                {num.isPrimaryWhatsApp && (
+                  <span className="text-[10px] uppercase tracking-wider font-semibold text-gold border border-gold/40 bg-gold/10 px-2 py-0.5 rounded-full">
+                    WhatsApp
+                  </span>
+                )}
+              </div>
+            ))}
+          </div>
+          <span className="text-xs text-white/50 mt-2 block">Mon – Sat · 9 AM – 8 PM</span>
         </div>
 
         {/* Email */}
@@ -93,32 +113,52 @@ export default function ContactInfo() {
           <span className="text-xs text-white/50 mt-1 block">Official itinerary requests</span>
         </div>
 
-        {/* Operating Base */}
-        <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-gold/40 transition-colors">
-          <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gold mb-4">
-            <MapPin className="w-5 h-5" />
+        {/* Offices / Addresses */}
+        <div className="sm:col-span-2 p-6 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-gold/40 transition-colors">
+          <div className="flex items-center gap-3 mb-4">
+            <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gold shrink-0">
+              <MapPin className="w-5 h-5" />
+            </div>
+            <div>
+              <span className="text-xs uppercase tracking-wider text-white/50 block">
+                Addresses
+              </span>
+              <span className="text-white text-base font-semibold block">
+                Calicut &amp; Thamarassery Offices
+              </span>
+            </div>
           </div>
-          <span className="text-xs uppercase tracking-wider text-white/50 block mb-1">
-            Hub Location
-          </span>
-          <span className="text-white text-base font-semibold block">
-            Kerala, India
-          </span>
-          <span className="text-xs text-white/50 mt-1 block">Serving travelers worldwide</span>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-white/10">
+            {OFFICE_ADDRESSES.map((office) => (
+              <div key={office.label} className="min-w-0">
+                <span className="text-[11px] uppercase tracking-[0.18em] text-gold font-semibold block mb-1.5">
+                  {office.label}
+                </span>
+                <address className="not-italic text-sm text-white/80 leading-relaxed break-words">
+                  {office.address}
+                </address>
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* Support */}
-        <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-gold/40 transition-colors">
-          <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gold mb-4">
+        <div className="sm:col-span-2 p-6 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-gold/40 transition-colors flex flex-col sm:flex-row sm:items-center gap-4">
+          <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gold shrink-0">
             <Clock className="w-5 h-5" />
           </div>
-          <span className="text-xs uppercase tracking-wider text-white/50 block mb-1">
-            On-Trip Travelers
-          </span>
-          <span className="text-white text-base font-semibold block">
-            24/7 Dedicated Care
-          </span>
-          <span className="text-xs text-white/50 mt-1 block">Round-the-clock emergency line</span>
+          <div>
+            <span className="text-xs uppercase tracking-wider text-white/50 block mb-0.5">
+              On-Trip Travelers
+            </span>
+            <span className="text-white text-base font-semibold inline-block mr-2">
+              24/7 Dedicated Care
+            </span>
+            <span className="text-xs text-white/50 inline-block">
+              Round-the-clock emergency line
+            </span>
+          </div>
         </div>
       </div>
     </div>

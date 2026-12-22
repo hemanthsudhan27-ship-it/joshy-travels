@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { X, ChevronLeft, ChevronRight, MessageCircle, ArrowRight } from "lucide-react";
 import { GalleryItem } from "@/data/galleryData";
+import { buildWhatsAppUrl } from "@/lib/site-info";
 
 interface GalleryLightboxProps {
   items: GalleryItem[];
@@ -62,10 +63,9 @@ export default function GalleryLightbox({
 
   if (!isOpen || !currentItem) return null;
 
-  const whatsappMessage = encodeURIComponent(
-    `Hello Joshy Travels! I saw a photo in your gallery and would like to enquire about planning a journey here.`
+  const whatsappUrl = buildWhatsAppUrl(
+    "Hello Joshy Travels! I saw a photo in your gallery and would like to enquire about planning a journey here."
   );
-  const whatsappUrl = `https://wa.me/919999999999?text=${whatsappMessage}`;
 
   return (
     <div

@@ -6,13 +6,18 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import aboutJson from "@/data/about.json";
+import { sanitizeHref } from "@/lib/validation";
 
 export default function OurPromise() {
+  const { promise } = aboutJson;
+  const ctaHref = sanitizeHref(promise.buttonHref, "/destinations");
   const sectionRef = useRef<HTMLElement | null>(null);
   const imageRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {
@@ -49,8 +54,8 @@ export default function OurPromise() {
         className="absolute -inset-10 z-0 will-change-transform"
       >
         <Image
-          src="/images/about/about-viaduct-hd.jpg"
-          alt="Joshy Travels - Scenic Alpine Train Crossing Historic Stone Viaduct"
+          src={promise.image || "/images/about/about-viaduct-hd.jpg"}
+          alt="Joshy Tours & Travels LLP - Scenic Alpine Train Crossing Historic Stone Viaduct"
           fill
           priority
           className="object-cover object-right md:object-center opacity-85"
@@ -66,27 +71,27 @@ export default function OurPromise() {
       <div className="relative z-20 max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16 w-full py-16 sm:py-24">
         <div className="max-w-xl">
           <span className="text-[11px] sm:text-[13px] tracking-[0.28em] uppercase font-semibold text-white/80 block mb-4">
-            OUR PROMISE
+            {promise.overline}
           </span>
 
           <h2 className="font-display font-bold text-3xl sm:text-6xl md:text-7xl text-white tracking-tight leading-[1.05] mb-6">
-            TRAVEL BETTER.
+            {promise.titlePrefix}
             <br />
             <span className="text-gold font-editorial italic font-normal text-4xl sm:text-7xl md:text-8xl">
-              Experience More.
+              {promise.titleAccent}
             </span>
           </h2>
 
           <p className="font-body text-base sm:text-lg text-white/85 leading-relaxed mb-10 font-normal max-w-lg">
-            To bring you closer to the world with curated trips, seamless planning and experiences you&apos;ll always cherish.
+            {promise.description}
           </p>
 
           <div>
             <Link
-              href="/destinations"
-              className="inline-flex items-center gap-3 px-8 py-4 rounded-lg bg-gold text-black font-semibold text-sm sm:text-base tracking-wide hover:bg-[#ffe033] hover:shadow-[0_0_30px_rgba(255,215,0,0.35)] transition-all duration-300 group"
+              href={ctaHref}
+              className="min-h-[44px] inline-flex items-center gap-3 px-8 py-4 rounded-lg bg-gold text-black font-semibold text-sm sm:text-base tracking-wide hover:bg-[#ffe033] hover:shadow-[0_0_30px_rgba(255,215,0,0.35)] transition-all duration-300 group"
             >
-              <span>Plan Custom Trip</span>
+              <span>{promise.buttonText || "Plan Custom Trip"}</span>
               <ArrowRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1.5" />
             </Link>
           </div>

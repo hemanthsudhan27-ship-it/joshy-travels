@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { MessageCircle, Menu, X } from "lucide-react";
+import { buildWhatsAppUrl } from "@/lib/site-info";
 
 interface NavItem {
   label: string;
@@ -34,10 +35,9 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const whatsappMessage = encodeURIComponent(
+  const whatsappUrl = buildWhatsAppUrl(
     "Hello Joshy Travels, I would like to enquire about planning a customized trip."
   );
-  const whatsappUrl = `https://wa.me/919999999999?text=${whatsappMessage}`;
 
   return (
     <header

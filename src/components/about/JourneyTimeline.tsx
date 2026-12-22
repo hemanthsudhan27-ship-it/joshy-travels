@@ -58,6 +58,7 @@ export default function JourneyTimeline({
   useEffect(() => {
     if (!milestones || milestones.length === 0) return;
     if (typeof window === "undefined") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {
@@ -128,12 +129,12 @@ export default function JourneyTimeline({
         {/* Timeline Container */}
         <div className="relative max-w-4xl mx-auto">
           {/* Vertical Track (Background) */}
-          <div className="absolute left-6 md:left-1/2 top-0 bottom-0 w-[1.5px] bg-white/10 -translate-x-1/2" />
+          <div className="absolute left-3 sm:left-6 md:left-1/2 top-0 bottom-0 w-[1.5px] bg-white/10 -translate-x-1/2" />
 
           {/* Active Gold Progress Fill Bar */}
           <div
             ref={progressBarRef}
-            className="absolute left-6 md:left-1/2 top-0 bottom-0 w-[2px] bg-gold -translate-x-1/2 origin-top scale-y-0 will-change-transform"
+            className="absolute left-3 sm:left-6 md:left-1/2 top-0 bottom-0 w-[2px] bg-gold -translate-x-1/2 origin-top scale-y-0 will-change-transform"
           />
 
           {/* Milestone Rows */}
@@ -151,7 +152,7 @@ export default function JourneyTimeline({
                 >
                   {/* Central Timeline Dot */}
                   <div
-                    className={`absolute left-6 md:left-1/2 -translate-x-1/2 w-4 h-4 rounded-full border-2 transition-all duration-300 z-10 top-1.5 ${
+                    className={`absolute left-3 sm:left-6 md:left-1/2 -translate-x-1/2 w-4 h-4 rounded-full border-2 transition-all duration-300 z-10 top-1.5 ${
                       isActive
                         ? "bg-gold border-gold scale-125 shadow-[0_0_15px_rgba(255,215,0,0.6)]"
                         : "bg-black border-white/40"
@@ -159,23 +160,23 @@ export default function JourneyTimeline({
                   />
 
                   {/* Content Card (Left or Right on desktop) */}
-                  <div className="ml-14 md:ml-0 md:w-1/2 md:px-12">
+                  <div className="ml-9 sm:ml-14 md:ml-0 md:w-1/2 md:px-12 min-w-0 max-w-full">
                     <div
-                      className={`p-6 sm:p-8 rounded-2xl border transition-all duration-300 ${
+                      className={`p-5 sm:p-8 rounded-2xl border transition-all duration-300 ${
                         isActive
                           ? "bg-zinc-950/80 border-gold/40 shadow-[0_0_30px_rgba(255,215,0,0.06)]"
                           : "bg-black/60 border-white/10"
                       } ${isEven ? "md:text-left" : "md:text-right"}`}
                     >
                       <span
-                        className={`font-display font-extrabold text-2xl sm:text-3xl tracking-tight block mb-2 transition-colors duration-200 ${
+                        className={`font-display font-extrabold text-xl sm:text-3xl tracking-tight block mb-2 transition-colors duration-200 break-words ${
                           isActive ? "text-gold" : "text-white/40"
                         }`}
                       >
                         {m.year}
                       </span>
 
-                      <h3 className="font-display font-bold text-xl sm:text-2xl text-white mb-3">
+                      <h3 className="font-display font-bold text-lg sm:text-2xl text-white mb-3 break-words">
                         {m.title}
                       </h3>
 

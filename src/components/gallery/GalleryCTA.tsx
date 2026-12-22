@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { MessageCircle, ArrowRight } from "lucide-react";
+import { buildWhatsAppUrl } from "@/lib/site-info";
 
 export default function GalleryCTA() {
-  const whatsappMessage = encodeURIComponent(
+  const whatsappUrl = buildWhatsAppUrl(
     "Hello Joshy Travels! I was exploring your photo gallery and would like to plan a bespoke journey inspired by these destinations."
   );
-  const whatsappUrl = `https://wa.me/919999999999?text=${whatsappMessage}`;
 
   return (
     <section className="relative py-20 sm:py-28 bg-black text-white border-t border-white/10 overflow-hidden">

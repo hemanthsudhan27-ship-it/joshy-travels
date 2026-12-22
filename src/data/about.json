@@ -1,74 +1,62 @@
 {
   "hero": {
-    "overline": "ABOUT JJ TRAVELS",
-    "titlePrefix": "THE PEOPLE BEHIND YOUR",
-    "titleAccent": "NEXT JOURNEY",
-    "description": "A travel company passionate about creating meaningful journeys, unforgettable experiences and stories that stay with you forever.",
+    "overline": "ABOUT JOSHY TOURS & TRAVELS LLP · CALICUT",
+    "titlePrefix": "TURNING TRAVEL DREAMS INTO",
+    "titleAccent": "Unforgettable Journeys.",
+    "description": "Based in Calicut, we specialize in leisure family vacations, adventurous getaways, corporate tours, and custom-planned holidays — crafted to be seamless, safe, and memorable.",
     "image": "/images/about/about-hero-hd.jpg"
   },
   "story": {
-    "overline": "OUR STORY",
-    "titlePrefix": "Driven by a Love for",
-    "titleAccent": "Travel",
-    "paragraph1": "Joshy Travels was founded with a simple belief — travel changes the way we see the world. What began as a passion for exploration has grown into a trusted travel partner for individuals, families and groups across destinations worldwide.",
-    "paragraph2": "We believe luxury is not just five-star accommodations; it is the feeling of absolute freedom, effortless coordination, and arriving as welcome guests rather than mere tourists.",
+    "overline": "WHO WE ARE · BASED IN CALICUT",
+    "titlePrefix": "Joshy Tours &",
+    "titleAccent": "Travels LLP",
+    "paragraph1": "At Joshy Tours & Travels LLP, we turn travel dreams into unforgettable journeys. Based in Calicut, we specialize in all types of travel from leisurely family vacations and adventurous getaways to corporate tours and custom-planned holidays. With years of experience and a deep passion for exploration, we offer personalized travel solutions that cater to every traveler’s needs.",
+    "paragraph2": "Whether you're seeking a serene retreat, a thrilling adventure, or a cultural deep-dive, our team is committed to making your trip seamless, safe, and memorable.",
     "image": "/images/about/about-story-hd.jpg"
   },
   "journeyMilestones": [
     {
-      "year": "2018",
-      "title": "The Founding Vision",
-      "description": "Established with a dedicated mission to craft authentic, transparent travel experiences that bypass mass-tourism clichés."
+      "year": "Rooted in Calicut",
+      "title": "Founded on Passion & Local Trust",
+      "description": "Established in Calicut with a mission to turn travel dreams into personalized, worry-free journeys for families, solo explorers, and groups."
     },
     {
-      "year": "2020",
-      "title": "24/7 Concierge Pioneer",
-      "description": "Introduced direct WhatsApp-linked on-ground coordination with coordinators Joby & Akhil, ensuring every traveler has immediate real-time support."
+      "year": "Every Travel Style",
+      "title": "Leisure, Adventure & Corporate Specialists",
+      "description": "Expanded across family vacations, thrilling alpine and highland getaways, cultural immersions, student tours, and end-to-end corporate travel."
     },
     {
-      "year": "2023",
-      "title": "Global Alpine & Mediterranean Expansion",
-      "description": "Partnered with premier chalets and private yacht fleets across Switzerland, Italy, Greece, and the UAE for exclusive client privileges."
+      "year": "Seamless Care",
+      "title": "Dedicated Personal Coordination",
+      "description": "Integrated direct WhatsApp concierge support, vetted hotels, reliable local transport, flights, and visa assistance from start to safe return."
     },
     {
-      "year": "2026",
-      "title": "Excellence in Bespoke Travel",
-      "description": "Recognized for uncompromising integrity and personalized travel curation, serving discerning individuals, families, and private groups worldwide."
+      "year": "Worldwide Reach",
+      "title": "Custom-Planned Domestic & Global Holidays",
+      "description": "Curating tailor-made itineraries across India and international destinations — built around your dates, comfort, and travel rhythm."
     }
   ],
   "coreValues": [
     {
       "number": "01",
-      "title": "Authentic Experiences",
-      "subtitle": "Integrity",
-      "description": "Real places, real people and real stories. We curate journeys that reveal the true culture, heritage, and atmosphere of each destination."
+      "title": "Personalized Travel Solutions",
+      "subtitle": "Tailored to You",
+      "description": "From serene retreats and cultural deep-dives to high-energy adventures, every itinerary is shaped around your pace, interests, and comfort."
     },
     {
       "number": "02",
-      "title": "Trust & Reliability",
-      "subtitle": "Transparency",
-      "description": "Transparent planning built on dependable assistance and meticulous attention to every single flight, transfer, and hotel booking."
-    },
-    {
-      "number": "03",
-      "title": "Personalized Plans",
-      "subtitle": "Individuality",
-      "description": "Every traveler is unique. We craft each itinerary around your individual pace, aesthetic tastes, and dream experiences."
-    },
-    {
-      "number": "04",
-      "title": "Quality Support",
-      "subtitle": "Dedication",
-      "description": "With you at every step of the journey. 24/7 proactive concierge care from departure through to your safe homecoming."
+      "title": "Seamless, Safe & Memorable",
+      "subtitle": "End-to-End Care",
+      "description": "Dependable stays, vetted transport, flight ticketing, and visa guidance handled with transparency — so you can focus purely on the experience."
     }
   ],
   "promise": {
-    "overline": "OUR PROMISE",
-    "titlePrefix": "Travel",
-    "titleAccent": "Better",
-    "description": "To bring you closer to the world with curated trips, seamless planning and experiences you'll always cherish.",
-    "buttonText": "Plan Your Trip",
-    "buttonHref": "/packages",
+    "overline": "AT JOSHY TOURS & TRAVELS",
+    "titlePrefix": "YOUR JOURNEY",
+    "titleAccent": "Is Our Priority.",
+    "description": "At Joshy Tours & Travels, your journey is our priority. Let us take care of the details so you can focus on the experience.",
+    "buttonText": "Plan Custom Trip",
+    "buttonHref": "/destinations",
     "image": "/images/about/about-viaduct-hd.jpg"
   }
 }

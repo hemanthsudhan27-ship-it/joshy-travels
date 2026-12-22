@@ -14,8 +14,7 @@ import {
   Loader2,
 } from "lucide-react";
 import type { DestinationGuide } from "@/data/destinationsData";
-
-const WHATSAPP_NUMBER = "917907318843";
+import { buildWhatsAppUrl } from "@/lib/site-info";
 
 interface DestinationEnquiryFormProps {
   destination: DestinationGuide;
@@ -86,9 +85,7 @@ export default function DestinationEnquiryForm({
         formData.message ? `\n*Travel Preferences / Notes*: ${formData.message}` : ""
       }`;
 
-      const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-        messageText
-      )}`;
+      const whatsappUrl = buildWhatsAppUrl(messageText);
       window.open(whatsappUrl, "_blank", "noopener,noreferrer");
       setIsSubmitted(true);
     } catch (err) {

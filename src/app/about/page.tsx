@@ -7,14 +7,22 @@ import JourneyTimeline from "@/components/about/JourneyTimeline";
 import CoreValues from "@/components/about/CoreValues";
 import OurPromise from "@/components/about/OurPromise";
 import AboutCTA from "@/components/about/AboutCTA";
+import defaultAbout from "@/data/about.json";
 
 export const metadata: Metadata = {
-  title: "About Us | Joshy Travels - The People Behind Your Next Journey",
+  title: "About Us | Joshy Tours & Travels LLP — Calicut",
   description:
-    "A travel company passionate about creating meaningful journeys, unforgettable experiences and stories that stay with you forever.",
+    "At Joshy Tours & Travels LLP in Calicut, we turn travel dreams into unforgettable journeys — from leisurely family vacations and adventurous getaways to corporate tours and custom-planned holidays.",
 };
 
 export default function AboutPage() {
+  const milestones = defaultAbout.journeyMilestones.map((m, idx) => ({
+    id: `m-${idx + 1}`,
+    year: m.year,
+    title: m.title,
+    description: m.description,
+  }));
+
   return (
     <div className="min-h-screen bg-black text-white flex flex-col selection:bg-gold selection:text-black">
       {/* 1. Global Navigation */}
@@ -25,11 +33,11 @@ export default function AboutPage() {
         {/* SECTION 01 — CINEMATIC OPENING */}
         <AboutHero />
 
-        {/* SECTION 02 — OUR STORY */}
+        {/* SECTION 02 — MAIN ABOUT STORY & TRAVEL SPECIALTIES */}
         <OurStory />
 
         {/* SECTION 03 — OUR JOURNEY (INTERACTIVE TIMELINE) */}
-        <JourneyTimeline />
+        <JourneyTimeline milestones={milestones} />
 
         {/* SECTION 04 — OUR CORE VALUES */}
         <CoreValues />

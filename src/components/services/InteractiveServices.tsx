@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ArrowRight, MessageCircle, CheckCircle2, Calendar } from "lucide-react";
 import servicesJson from "@/data/services.json";
 import EnquiryModal from "@/components/common/EnquiryModal";
+import { buildWhatsAppUrl } from "@/lib/site-info";
 
 export interface ServiceItem {
   id: string;
@@ -59,12 +60,10 @@ export default function InteractiveServices() {
 
   const activeService = services[activeIndex] || services[0];
 
-  const getWhatsappUrl = (title: string) => {
-    const msg = encodeURIComponent(
+  const getWhatsappUrl = (title: string) =>
+    buildWhatsAppUrl(
       `Hello Joshy Travels, I would like to enquire about your ${title} service.`
     );
-    return `https://wa.me/917907318843?text=${msg}`;
-  };
 
   return (
     <>

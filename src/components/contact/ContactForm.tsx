@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Send, MessageCircle, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
+import { buildWhatsAppUrl } from "@/lib/site-info";
 
 const SERVICE_OPTIONS = [
   "Customized Tour Packages",
@@ -53,7 +54,7 @@ export default function ContactForm() {
       formData.message ? `*Notes:* ${formData.message}` : null,
     ].filter(Boolean);
 
-    return encodeURIComponent(parts.join("\n"));
+    return parts.join("\n");
   };
 
   const handleWhatsAppDirect = (e: React.MouseEvent) => {
@@ -63,7 +64,7 @@ export default function ContactForm() {
       return;
     }
     setErrorMessage("");
-    const url = `https://wa.me/919999999999?text=${buildWhatsAppText()}`;
+    const url = buildWhatsAppUrl(buildWhatsAppText());
     window.open(url, "_blank", "noopener,noreferrer");
   };
 
@@ -142,7 +143,7 @@ export default function ContactForm() {
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
           <a
-            href={`https://wa.me/919999999999?text=${buildWhatsAppText()}%0A*Reference:*%20${referenceId}`}
+            href={buildWhatsAppUrl(`${buildWhatsAppText()}\n*Reference:* ${referenceId}`)}
             target="_blank"
             rel="noopener noreferrer"
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-gold text-black font-semibold text-sm hover:bg-white transition-colors"

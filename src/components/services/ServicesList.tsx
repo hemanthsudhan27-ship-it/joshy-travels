@@ -1,15 +1,14 @@
 import { ArrowRight } from "lucide-react";
 import servicesJson from "@/data/services.json";
+import { buildWhatsAppUrl } from "@/lib/site-info";
 
 export default function ServicesList() {
   const servicesList = servicesJson.services;
 
-  const whatsappUrl = (title: string) => {
-    const msg = encodeURIComponent(
+  const whatsappUrl = (title: string) =>
+    buildWhatsAppUrl(
       `Hello Joshy Travels, I would like to enquire about your ${title} service.`
     );
-    return `https://wa.me/917907318843?text=${msg}`;
-  };
 
   return (
     <section className="relative z-10 bg-black py-20 sm:py-28">

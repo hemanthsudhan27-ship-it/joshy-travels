@@ -3,14 +3,14 @@
 import { useState } from "react";
 import { ArrowRight, Compass, MessageCircle } from "lucide-react";
 import EnquiryModal from "@/components/common/EnquiryModal";
+import { buildWhatsAppUrl } from "@/lib/site-info";
 
 export default function CustomTripBanner() {
   const [modalOpen, setModalOpen] = useState(false);
 
-  const whatsappMessage = encodeURIComponent(
+  const whatsappUrl = buildWhatsAppUrl(
     "Hello Joshy Travels, I would like to plan a custom-tailored trip."
   );
-  const whatsappUrl = `https://wa.me/917907318843?text=${whatsappMessage}`;
 
   return (
     <>

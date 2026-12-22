@@ -21,8 +21,7 @@ import {
   type DestinationGuide,
 } from "@/data/destinationsData";
 import { useScrollLock } from "@/lib/scroll-lock";
-
-const WHATSAPP_TEST_NUMBER = "917907318843";
+import { buildWhatsAppUrl, PRIMARY_WHATSAPP_DISPLAY } from "@/lib/site-info";
 
 interface EnquiryModalProps {
   isOpen: boolean;
@@ -166,9 +165,7 @@ export default function EnquiryModal({
         formData.message ? `\n*Custom Preferences / Notes*: ${formData.message}` : ""
       }`;
 
-      const whatsappUrl = `https://wa.me/${WHATSAPP_TEST_NUMBER}?text=${encodeURIComponent(
-        messageText
-      )}`;
+      const whatsappUrl = buildWhatsAppUrl(messageText);
 
       // 3. Open WhatsApp in a new tab
       window.open(whatsappUrl, "_blank", "noopener,noreferrer");
@@ -475,7 +472,7 @@ export default function EnquiryModal({
                 )}
               </button>
               <p className="text-[10px] text-center text-[#737373] mt-2">
-                🔒 Your enquiry will be securely logged in our concierge desk and opened in WhatsApp.
+                🔒 Your enquiry will be securely logged in our concierge desk and opened in WhatsApp ({PRIMARY_WHATSAPP_DISPLAY}).
               </p>
             </div>
           </form>

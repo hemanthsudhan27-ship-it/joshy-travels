@@ -3,13 +3,14 @@
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
+import aboutJson from "@/data/about.json";
 
 export default function AboutHero() {
+  const { hero } = aboutJson;
   const containerRef = useRef<HTMLElement | null>(null);
   const imageRef = useRef<HTMLDivElement | null>(null);
   const line1Ref = useRef<HTMLSpanElement | null>(null);
   const line2Ref = useRef<HTMLSpanElement | null>(null);
-  const line3Ref = useRef<HTMLSpanElement | null>(null);
   const descRef = useRef<HTMLParagraphElement | null>(null);
   const overlineRef = useRef<HTMLSpanElement | null>(null);
 
@@ -18,7 +19,6 @@ export default function AboutHero() {
       return;
     }
     const ctx = gsap.context(() => {
-      // Background Image Scale-In
       if (imageRef.current) {
         gsap.from(imageRef.current, {
           scale: 1.12,
@@ -27,21 +27,20 @@ export default function AboutHero() {
         });
       }
 
-      // Staggered Headline & Content Reveal
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
       tl.from(overlineRef.current, {
         opacity: 0,
         y: 20,
         duration: 0.8,
-        delay: 0.2,
+        delay: 0.15,
       })
         .from(
-          [line1Ref.current, line2Ref.current, line3Ref.current],
+          [line1Ref.current, line2Ref.current],
           {
             opacity: 0,
-            y: 40,
-            duration: 1,
+            y: 36,
+            duration: 0.9,
             stagger: 0.18,
           },
           "-=0.4"
@@ -50,8 +49,8 @@ export default function AboutHero() {
           descRef.current,
           {
             opacity: 0,
-            y: 25,
-            duration: 0.9,
+            y: 22,
+            duration: 0.85,
           },
           "-=0.5"
         );
@@ -63,13 +62,13 @@ export default function AboutHero() {
   return (
     <section
       ref={containerRef}
-      className="relative min-h-[88vh] lg:min-h-screen flex items-center justify-between overflow-hidden bg-black pt-32 pb-20"
+      className="relative min-h-[82vh] lg:min-h-[92vh] flex items-center justify-between overflow-hidden bg-black pt-32 pb-20"
     >
       {/* Background Photography with Golden Mountain Peak */}
       <div ref={imageRef} className="absolute inset-0 z-0 will-change-transform">
         <Image
-          src="/images/about/about-hero-hd.jpg"
-          alt="About Joshy Travels - Mountain Ridge at Sunset"
+          src={hero.image || "/images/about/about-hero-hd.jpg"}
+          alt="About Joshy Tours & Travels LLP - Mountain Ridge at Sunset"
           fill
           priority
           className="object-cover object-right md:object-center opacity-85"
@@ -87,33 +86,31 @@ export default function AboutHero() {
           {/* Overline */}
           <span
             ref={overlineRef}
-            className="text-[11px] sm:text-[13px] tracking-[0.28em] uppercase font-semibold text-white/80 block mb-6"
+            className="text-[11px] sm:text-[13px] tracking-[0.24em] uppercase font-semibold text-gold block mb-5"
           >
-            ABOUT &nbsp;JJ &nbsp;TRAVELS
+            {hero.overline}
           </span>
 
           {/* Large Editorial Headline */}
-          <h1 className="font-display font-extrabold text-[34px] sm:text-6xl md:text-7xl lg:text-8xl tracking-tight leading-[1.05] uppercase text-white mb-6 sm:mb-8">
+          <h1 className="font-display font-extrabold text-[32px] sm:text-5xl md:text-6xl lg:text-7xl tracking-tight leading-[1.06] uppercase text-white mb-6 sm:mb-8">
             <span ref={line1Ref} className="block overflow-hidden">
-              THE PEOPLE
-            </span>
-            <span ref={line2Ref} className="block overflow-hidden">
-              BEHIND YOUR
+              {hero.titlePrefix}
             </span>
             <span
-              ref={line3Ref}
-              className="block overflow-hidden text-gold font-editorial italic lowercase tracking-normal text-[40px] sm:text-7xl md:text-8xl lg:text-9xl font-semibold mt-1"
+              ref={line2Ref}
+              className="block overflow-hidden text-gold font-editorial italic lowercase tracking-normal text-[40px] sm:text-6xl md:text-7xl lg:text-8xl font-semibold mt-1"
             >
-              <span className="capitalize">Next</span> Journey.
+              <span className="capitalize">{hero.titleAccent.split(" ")[0]}</span>{" "}
+              {hero.titleAccent.split(" ").slice(1).join(" ")}
             </span>
           </h1>
 
-          {/* Narrative Paragraph */}
+          {/* Narrative Summary */}
           <p
             ref={descRef}
-            className="font-body text-base sm:text-lg md:text-xl text-white/80 max-w-xl leading-relaxed font-normal"
+            className="font-body text-base sm:text-lg md:text-xl text-white/80 max-w-2xl leading-relaxed font-normal"
           >
-            A travel company passionate about creating meaningful journeys, unforgettable experiences and stories that stay with you forever.
+            {hero.description}
           </p>
         </div>
       </div>

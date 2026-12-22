@@ -1,10 +1,10 @@
 import { MessageCircle } from "lucide-react";
+import { buildWhatsAppUrl } from "@/lib/site-info";
 
 export default function ReviewsCTA() {
-  const whatsappMessage = encodeURIComponent(
+  const whatsappUrl = buildWhatsAppUrl(
     "Hello Joshy Travels, I read your client reviews and would like to plan a trip with your team."
   );
-  const whatsappUrl = `https://wa.me/919999999999?text=${whatsappMessage}`;
 
   return (
     <section className="relative z-10 bg-black py-20 sm:py-32 border-t border-white/10 text-center">
