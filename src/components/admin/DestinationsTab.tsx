@@ -18,7 +18,6 @@ import {
   Eye,
   ExternalLink,
 } from "lucide-react";
-import SeoSnippetPreview from "@/components/admin/SeoSnippetPreview";
 import {
   DEFAULT_WHY_TRAVEL_WITH_US,
   type DestinationGuide,
@@ -893,21 +892,6 @@ export default function DestinationsTab() {
                   className="w-full px-3.5 py-2 rounded-lg bg-white/[0.04] border border-white/15 text-white text-xs font-mono focus:outline-none focus:border-gold"
                 />
               </div>
-
-              {/* Destination SEO Overrides & Snippet Preview */}
-              <SeoSnippetPreview
-                seo={editingDest.seo || {}}
-                onChange={(nextSeo) =>
-                  setEditingDest({ ...editingDest, seo: nextSeo })
-                }
-                fallbackTitle={`${editingDest.name || "Destination"} Tour Packages & Guide | Joshy Travels`}
-                fallbackDescription={
-                  editingDest.introSummary ||
-                  editingDest.tagline ||
-                  "Explore custom tour packages by Joshy Tours & Travels LLP."
-                }
-                urlPath={`/destinations/${editingDest.slug || "destination"}`}
-              />
 
               {/* Featured & Published Toggles */}
               <div className="flex flex-wrap items-center gap-6 p-4 rounded-xl bg-white/[0.02] border border-white/10">

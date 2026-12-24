@@ -623,11 +623,13 @@ export function validateRedirectInput(
   const sourcePath = normalizeRoutePath(rawSource);
   if (
     sourcePath === "/" ||
+    sourcePath === "/seo" ||
+    sourcePath.startsWith("/seo/") ||
     sourcePath.startsWith("/admin") ||
     sourcePath.startsWith("/api") ||
     sourcePath.startsWith("/_next")
   ) {
-    throw new ValidationError("Redirect source cannot override /, /admin, /api, or /_next.");
+    throw new ValidationError("Redirect source cannot override /, /admin, /seo, /api, or /_next.");
   }
 
   const safeDest = sanitizeHref(rawDestination, "");

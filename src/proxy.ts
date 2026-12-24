@@ -10,6 +10,7 @@ async function resolvePublicRedirect(pathname: string): Promise<RedirectRule | n
   if (
     pathname === '/' ||
     pathname.startsWith('/admin') ||
+    pathname.startsWith('/seo') ||
     pathname.startsWith('/api') ||
     pathname === '/sitemap.xml' ||
     pathname === '/robots.txt'
@@ -19,7 +20,7 @@ async function resolvePublicRedirect(pathname: string): Promise<RedirectRule | n
   const normalized = normalizeRoutePath(pathname)
 
   try {
-    const filePath = path.resolve(process.cwd(), 'src/data/redirects.json')
+    const filePath = path.resolve(/*turbopackIgnore: true*/ process.cwd(), 'src/data', 'redirects.json')
     const raw = await fs.readFile(filePath, 'utf-8')
     const rules = JSON.parse(raw) as RedirectRule[]
     if (Array.isArray(rules) && rules.length > 0) {
@@ -99,10 +100,12 @@ export async function proxy(request: NextRequest) {
 
   const { pathname } = request.nextUrl
   const isAdminRoute = pathname === '/admin' || pathname.startsWith('/admin/')
+  const isSeoRoute = pathname === '/seo' || pathname.startsWith('/seo/')
+  const isProtectedConsole = isAdminRoute || isSeoRoute
   const isLoginPage = pathname === '/admin/login'
 
   // Apply active SEO redirects and enforce true HTTP 404 on unpublished drafts
-  if (!isAdminRoute && !pathname.startsWith('/api')) {
+  if (!isProtectedConsole && !pathname.startsWith('/api')) {
     const redirectRule = await resolvePublicRedirect(pathname)
     if (redirectRule && redirectRule.destinationPath !== normalizeRoutePath(pathname)) {
       const targetUrl = request.nextUrl.clone()
@@ -121,11 +124,14 @@ export async function proxy(request: NextRequest) {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
   const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
 
-  // If Supabase environment variables are missing on the host, protect admin route safely
+  // If Supabase environment variables are missing on the host, protect console routes safely
   if (!supabaseUrl || !supabaseAnonKey) {
-    if (isAdminRoute && !isLoginPage) {
+    if (isProtectedConsole && !isLoginPage) {
       const loginUrl = request.nextUrl.clone()
       loginUrl.pathname = '/admin/login'
+      if (isSeoRoute) {
+        loginUrl.searchParams.set('next', '/seo')
+      }
       return NextResponse.redirect(loginUrl)
     }
     return supabaseResponse
@@ -156,10 +162,13 @@ export async function proxy(request: NextRequest) {
 
     const authorizedAdmin = isAuthorizedAdminUser(user)
 
-    // Redirect unauthenticated or unauthorized users away from protected /admin routes
-    if (!authorizedAdmin && isAdminRoute && !isLoginPage) {
+    // Redirect unauthenticated or unauthorized users away from protected /admin and /seo routes
+    if (!authorizedAdmin && isProtectedConsole && !isLoginPage) {
       const loginUrl = request.nextUrl.clone()
       loginUrl.pathname = '/admin/login'
+      if (isSeoRoute) {
+        loginUrl.searchParams.set('next', '/seo')
+      }
       if (user) {
         loginUrl.searchParams.set('error', 'unauthorized')
       }
@@ -168,12 +177,14 @@ export async function proxy(request: NextRequest) {
 
     // Redirect authorized admins away from the login page
     if (authorizedAdmin && isLoginPage) {
+      const nextParam = request.nextUrl.searchParams.get('next')
       const adminUrl = request.nextUrl.clone()
-      adminUrl.pathname = '/admin'
+      adminUrl.pathname = nextParam === '/seo' ? '/seo' : '/admin'
+      adminUrl.search = ''
       return NextResponse.redirect(adminUrl)
     }
 
-    if (isAdminRoute) {
+    if (isProtectedConsole) {
       supabaseResponse.headers.set('Cache-Control', ADMIN_NO_STORE_HEADERS['Cache-Control'])
       supabaseResponse.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive')
     }

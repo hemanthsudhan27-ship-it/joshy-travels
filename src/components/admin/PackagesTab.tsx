@@ -18,7 +18,6 @@ import {
   Clock,
   Search,
 } from "lucide-react";
-import SeoSnippetPreview from "@/components/admin/SeoSnippetPreview";
 import type { PackageCategory, PackagePriceType, TourPackage } from "@/types/seo";
 
 const CATEGORIES: PackageCategory[] = [
@@ -666,17 +665,6 @@ export default function PackagesTab() {
             </label>
           </div>
         </div>
-
-        <SeoSnippetPreview
-          seo={editing.seo || {}}
-          onChange={(nextSeo) => setEditing({ ...editing, seo: nextSeo })}
-          fallbackTitle={`${editing.name || "Tour Package"} | Joshy Travels`}
-          fallbackDescription={
-            editing.description ||
-            "Custom-tailored tour package by Joshy Tours & Travels LLP in Kozhikode (Calicut)."
-          }
-          urlPath={`/packages/${editing.slug || "new-package"}`}
-        />
       </form>
     );
   }

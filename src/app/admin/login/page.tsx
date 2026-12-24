@@ -17,6 +17,7 @@ const LOGIN_ERROR_MESSAGES: Record<string, string> = {
 function LoginForm() {
   const searchParams = useSearchParams();
   const urlErrorCode = searchParams.get("error");
+  const nextTarget = searchParams.get("next") === "/seo" ? "/seo" : "/admin";
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -51,8 +52,8 @@ function LoginForm() {
       }
 
       if (data?.user) {
-        // Authenticated successfully! Redirect to admin dashboard
-        window.location.href = "/admin";
+        // Authenticated successfully! Redirect to requested protected console (/seo or /admin)
+        window.location.href = nextTarget;
       } else {
         setErrorMsg("Unable to start session. Please try again.");
         setLoading(false);
@@ -85,7 +86,7 @@ function LoginForm() {
             Joshy Travels Admin
           </h1>
           <span className="text-[11px] uppercase tracking-wider text-gold font-semibold block">
-            Content Management Console
+            {nextTarget === "/seo" ? "Developer SEO Console" : "Content Management Console"}
           </span>
         </div>
       </div>

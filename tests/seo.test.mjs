@@ -143,6 +143,14 @@ test('validateRedirectInput rejects admin overrides, self-redirects, and loops',
   assert.throws(
     () =>
       seoValMod.validateRedirectInput(
+        { sourcePath: '/seo', destinationPath: '/' },
+        []
+      ),
+    /cannot override/i
+  )
+  assert.throws(
+    () =>
+      seoValMod.validateRedirectInput(
         { sourcePath: '/old-slug', destinationPath: '/old-slug' },
         []
       ),
