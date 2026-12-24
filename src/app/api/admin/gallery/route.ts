@@ -7,6 +7,7 @@ import {
   validateGalleryInput,
   ValidationError,
 } from '@/lib/validation'
+import { revalidateCmsContent } from '@/lib/cms/revalidate'
 import defaultGallery from '@/data/gallery.json'
 import type { GalleryItem } from '@/data/galleryData'
 
@@ -68,6 +69,7 @@ export async function POST(req: Request) {
       updatedList,
       sanitizeCommitMessage(`admin(gallery): add photograph ${newItem.id}`)
     )
+    revalidateCmsContent(['gallery'], ['/gallery', '/'])
     return NextResponse.json({ success: true, item: newItem }, { headers: ADMIN_NO_STORE_HEADERS })
   } catch (error) {
     if (error instanceof ValidationError) {
@@ -112,6 +114,7 @@ export async function PUT(req: Request) {
       currentList,
       sanitizeCommitMessage(`admin(gallery): update photograph ${updatedItem.id}`)
     )
+    revalidateCmsContent(['gallery'], ['/gallery', '/'])
 
     return NextResponse.json({ success: true, item: updatedItem }, { headers: ADMIN_NO_STORE_HEADERS })
   } catch (error) {
@@ -156,6 +159,7 @@ export async function DELETE(req: Request) {
       filteredList,
       sanitizeCommitMessage(`admin(gallery): delete photograph ${id}`)
     )
+    revalidateCmsContent(['gallery'], ['/gallery', '/'])
     return NextResponse.json(
       { success: true, message: 'Gallery item deleted successfully' },
       { headers: ADMIN_NO_STORE_HEADERS }

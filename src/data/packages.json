@@ -1,0 +1,261 @@
+[
+  {
+    "id": "pkg-kerala-family-5d",
+    "slug": "kerala-family-tour-package-munnar-thekkady-alleppey",
+    "name": "Kerala Family Tour Package: Munnar, Thekkady & Alleppey",
+    "destinationSlug": "kerala",
+    "departureCity": "Kozhikode (Calicut) / Cochin",
+    "category": "Family",
+    "durationDays": 5,
+    "durationNights": 4,
+    "durationLabel": "4 Nights / 5 Days",
+    "priceType": "on_request",
+    "description": "A balanced Kerala family holiday connecting misty Munnar tea estates, Thekkady wildlife and spice plantations, and calm Alleppey backwater cruises — planned around comfortable driving hours, family-friendly resorts, and private vehicle transfers from Calicut or Cochin.",
+    "highlights": [
+      "Tea plantation viewpoints, Eravikulam slopes, and Mattupetty in Munnar",
+      "Thekkady spice garden walk and Periyar boating window",
+      "Alleppey backwater houseboat or lakeside resort stay",
+      "Private chauffeur-driven sedan, SUV, or Tempo Traveller for your group",
+      "Flexible pacing tailored for children and senior travellers"
+    ],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Pickup & Scenic Ascent to Munnar",
+        "description": "Meet our driver at Kozhikode, Cochin Airport/Railway Station, or your chosen pickup point and travel up through Cheeyappara and Valara waterfalls to check into your Munnar hillside stay."
+      },
+      {
+        "day": 2,
+        "title": "Munnar Tea Gardens & High-Range Sights",
+        "description": "Explore Munnar's rolling tea estates, Photo Point, Mattupetty Dam, Echo Point, and Tea Museum at an unhurried family pace."
+      },
+      {
+        "day": 3,
+        "title": "Munnar to Thekkady Spice Country",
+        "description": "Drive past cardamom hills into Thekkady with an afternoon aromatic spice plantation walk and optional cultural performance."
+      },
+      {
+        "day": 4,
+        "title": "Alleppey Backwaters & Houseboat Experience",
+        "description": "Descend toward Vembanad and Alleppey backwaters for an overnight private houseboat cruise or waterfront resort relaxation."
+      },
+      {
+        "day": 5,
+        "title": "Kochi Fort Visit & Return Drop",
+        "description": "Disembark after breakfast for optional Fort Kochi heritage sightseeing and timely drop-off at Cochin Airport/Station or return transfer toward Kozhikode."
+      }
+    ],
+    "inclusions": [
+      "Private air-conditioned vehicle with experienced Kerala driver",
+      "Verified family-friendly hotel & resort accommodation",
+      "Daily breakfast (and traditional Kerala meals on houseboat days)",
+      "Driver allowance, fuel, tolls, and parking fees",
+      "Direct coordinator support via WhatsApp throughout the trip"
+    ],
+    "exclusions": [
+      "Train or flight tickets unless added by request",
+      "National park or monument entry fees",
+      "Personal expenses and optional adventure activities"
+    ],
+    "pickupAndDrop": "Pickup & drop arranged from Kozhikode (Calicut), Thamarassery, Calicut Airport (CCJ), Ernakulam / Cochin Airport (COK), or Trivandrum.",
+    "accommodationSummary": "Handpicked 3-star, 4-star, or 5-star family rooms and vetted backwater houseboats selected to match your budget.",
+    "heroImage": "/images/packages/bali-hd.jpg",
+    "imageAlt": "Kerala Family Tour Package covering Munnar hills and Alleppey backwaters by Joshy Tours & Travels",
+    "galleryImages": [
+      "/images/packages/bali-hd.jpg",
+      "/images/services/hotel-hd.jpg"
+    ],
+    "faqs": [
+      {
+        "question": "Can this Kerala family package start directly from Kozhikode (Calicut)?",
+        "answer": "Yes. We arrange direct sedan, Innova, or Tempo Traveller departures from Kozhikode (Calicut) and Thamarassery, or pair rail/air transfers into Cochin."
+      },
+      {
+        "question": "Can we customize the hotel category or add Wayanad or Athirappilly?",
+        "answer": "Yes, every package is customizable — you can adjust nights, choose resort tiers, or add stops such as Athirappilly Waterfalls, Kumarakom, or Wayanad."
+      }
+    ],
+    "relatedPackageSlugs": [
+      "munnar-wayanad-honeymoon-escape",
+      "alleppey-kumarakom-houseboat-retreat"
+    ],
+    "seo": {
+      "title": "Kerala Family Tour Package (5 Days) from Calicut | Joshy Travels",
+      "description": "Book a customized 4 Nights / 5 Days Kerala family tour covering Munnar, Thekkady, and Alleppey backwaters with private vehicle transfers from Kozhikode (Calicut).",
+      "primaryKeyword": "Kerala family tour packages",
+      "secondaryKeywords": [
+        "Kerala tour packages",
+        "Munnar tour packages",
+        "Tour packages from Calicut"
+      ],
+      "noIndex": false,
+      "noFollow": false
+    },
+    "featured": true,
+    "published": true,
+    "createdAt": "2026-12-24T06:30:00.000Z",
+    "updatedAt": "2026-12-24T06:30:00.000Z"
+  },
+  {
+    "id": "pkg-kerala-honeymoon-4d",
+    "slug": "munnar-wayanad-honeymoon-escape",
+    "name": "Wayanad & Munnar Honeymoon Tour Package",
+    "destinationSlug": "kerala",
+    "departureCity": "Kozhikode (Calicut)",
+    "category": "Honeymoon",
+    "durationDays": 4,
+    "durationNights": 3,
+    "durationLabel": "3 Nights / 4 Days",
+    "priceType": "on_request",
+    "description": "Designed for couples seeking privacy, misty plantation mornings, and tranquil forest resorts — starting conveniently from Kozhikode or Thamarassery with romantic hilltop or lakeside stays across Wayanad and Kerala's high ranges.",
+    "highlights": [
+      "Curated honeymoon resorts with scenic valley or lake views",
+      "Short, scenic drive up the Thamarassery Ghat into Wayanad",
+      "Private sightseeing around Banasura Sagar, Pookode Lake, and viewpoint trails",
+      "Dedicated private cab with flexible morning start times"
+    ],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Kozhikode Departure to Wayanad Misty Hills",
+        "description": "Enjoy a private scenic drive via Thamarassery Churam viewpoint into Wayanad, arriving at your secluded plantation or forest resort."
+      },
+      {
+        "day": 2,
+        "title": "Lakes, Caves & Tea Estate Views",
+        "description": "Leisurely morning followed by visits to Pookode Lake, Lakkidi Viewpoint, and serene plantation trails."
+      },
+      {
+        "day": 3,
+        "title": "Banasura Hills & Resort Leisure",
+        "description": "Visit Banasura Sagar Dam's lakeside vistas and spend the afternoon relaxing at your resort."
+      },
+      {
+        "day": 4,
+        "title": "Unhurried Checkout & Drop at Calicut",
+        "description": "Relaxed breakfast before your private transfer back to Kozhikode Railway Station or Calicut International Airport."
+      }
+    ],
+    "inclusions": [
+      "Private chauffeur-driven car from Kozhikode / Calicut Airport",
+      "Honeymoon-friendly boutique resort stays with breakfast",
+      "All tolls, parking, and driver allowances",
+      "Custom decor or candlelight dinner requests coordinated on availability"
+    ],
+    "exclusions": [
+      "Airfare or train tickets unless requested",
+      "Entry tickets and personal leisure add-ons"
+    ],
+    "pickupAndDrop": "Direct pickup from Calicut International Airport (CCJ), Kozhikode city, or Thamarassery.",
+    "accommodationSummary": "Handpicked couple-friendly boutique resorts, cottages, or private pool villas subject to dates.",
+    "heroImage": "/images/services/hotel-hd.jpg",
+    "imageAlt": "Scenic Kerala honeymoon resort getaway booked from Kozhikode by Joshy Travels",
+    "galleryImages": [
+      "/images/services/hotel-hd.jpg",
+      "/images/packages/bali-hd.jpg"
+    ],
+    "faqs": [
+      {
+        "question": "Can we combine Munnar and Alleppey into a longer Kerala honeymoon package?",
+        "answer": "Yes. We customize 5 to 7 night Kerala honeymoon packages combining Munnar, Thekkady, Alleppey houseboats, and Kovalam or Varkala beaches."
+      }
+    ],
+    "relatedPackageSlugs": [
+      "kerala-family-tour-package-munnar-thekkady-alleppey",
+      "alleppey-kumarakom-houseboat-retreat"
+    ],
+    "seo": {
+      "title": "Wayanad & Kerala Honeymoon Packages from Kozhikode | Joshy Travels",
+      "description": "Custom Wayanad and Kerala honeymoon tour packages starting from Kozhikode (Calicut) and Thamarassery with boutique hillside resorts and private transfers.",
+      "primaryKeyword": "Kerala honeymoon packages",
+      "secondaryKeywords": [
+        "Wayanad tour packages",
+        "Kerala holiday packages"
+      ],
+      "noIndex": false,
+      "noFollow": false
+    },
+    "featured": true,
+    "published": true,
+    "createdAt": "2026-12-24T06:30:00.000Z",
+    "updatedAt": "2026-12-24T06:30:00.000Z"
+  },
+  {
+    "id": "pkg-kerala-houseboat-3d",
+    "slug": "alleppey-kumarakom-houseboat-retreat",
+    "name": "Alleppey & Kumarakom Backwater Houseboat Package",
+    "destinationSlug": "kerala",
+    "departureCity": "Kozhikode (Calicut) / Cochin",
+    "category": "Weekend",
+    "durationDays": 3,
+    "durationNights": 2,
+    "durationLabel": "2 Nights / 3 Days",
+    "priceType": "on_request",
+    "description": "Experience Kerala's serene backwater canals aboard a vetted private houseboat paired with a restful lakeside stay in Kumarakom or coastal Fort Kochi exploration.",
+    "highlights": [
+      "Overnight private houseboat cruise in Alleppey backwaters",
+      "Kumarakom lakeside views and quiet village canal routes",
+      "Freshly prepared traditional Kerala backwater cuisine on board",
+      "Smooth rail/airport/road transfers coordinated from Calicut or Cochin"
+    ],
+    "itinerary": [
+      {
+        "day": 1,
+        "title": "Arrival & Kumarakom Backwater Check-In",
+        "description": "Transfer from Cochin or overnight rail from Kozhikode to Kumarakom along Vembanad Lake for a tranquil lakeside evening."
+      },
+      {
+        "day": 2,
+        "title": "Private Alleppey Houseboat Cruise",
+        "description": "Board your private houseboat around noon to cruise palm-lined canals, paddy fields, and Punnamada backwaters with onboard meals."
+      },
+      {
+        "day": 3,
+        "title": "Disembark & Cochin Departure",
+        "description": "Enjoy morning backwater breezes before disembarking for Fort Kochi sightseeing and return transfer."
+      }
+    ],
+    "inclusions": [
+      "1 Night lakeside resort + 1 Night private Alleppey houseboat",
+      "Private vehicle transfers during the tour",
+      "Full-board meals on houseboat and breakfast at hotel"
+    ],
+    "exclusions": [
+      "Air or train tickets unless requested",
+      "Personal expenses"
+    ],
+    "pickupAndDrop": "Arranged from Kozhikode (by road or rail/flight pairing) or Ernakulam / Cochin.",
+    "accommodationSummary": "Verified deluxe or premium private AC houseboats and Vembanad lakeside resorts.",
+    "heroImage": "/images/destinations/goa.jpg",
+    "imageAlt": "Alleppey and Kumarakom Kerala houseboat package coordinated by Joshy Tours & Travels",
+    "galleryImages": [
+      "/images/destinations/goa.jpg",
+      "/images/services/hotel-hd.jpg"
+    ],
+    "faqs": [
+      {
+        "question": "Are the Alleppey houseboats private for our family or couple?",
+        "answer": "Yes, we book private bedrooms/whole houseboats tailored to your group size, ensuring clean cabins, licensed crew, and quality onboard meals."
+      }
+    ],
+    "relatedPackageSlugs": [
+      "kerala-family-tour-package-munnar-thekkady-alleppey",
+      "munnar-wayanad-honeymoon-escape"
+    ],
+    "seo": {
+      "title": "Kerala Houseboat Packages — Alleppey & Kumarakom | Joshy Travels",
+      "description": "Plan an authentic Alleppey and Kumarakom Kerala houseboat tour package with vetted private houseboats and smooth transfers from Calicut or Cochin.",
+      "primaryKeyword": "Kerala houseboat packages",
+      "secondaryKeywords": [
+        "Kerala tour packages",
+        "Kerala family tour packages"
+      ],
+      "noIndex": false,
+      "noFollow": false
+    },
+    "featured": false,
+    "published": true,
+    "createdAt": "2026-12-24T06:30:00.000Z",
+    "updatedAt": "2026-12-24T06:30:00.000Z"
+  }
+]

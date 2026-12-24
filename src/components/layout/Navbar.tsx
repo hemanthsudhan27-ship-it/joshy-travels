@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -15,14 +15,16 @@ interface NavItem {
 const navItems: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Destinations", href: "/destinations" },
-  { label: "Reviews", href: "/reviews" },
+  { label: "Packages", href: "/packages" },
   { label: "Services", href: "/services" },
+  { label: "Guides", href: "/guides" },
+  { label: "Reviews", href: "/reviews" },
   { label: "Gallery", href: "/gallery" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
 
-export default function Navbar() {
+function NavbarInner() {
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -62,7 +64,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Navigation Links */}
-        <nav className="hidden lg:flex items-center lg:gap-7 xl:gap-10">
+        <nav className="hidden lg:flex items-center lg:gap-4 xl:gap-6">
           {navItems.map((item) => {
             const isActive =
               item.href === "/"
@@ -146,6 +148,18 @@ export default function Navbar() {
         </div>
       )}
     </header>
+  );
+}
+
+export default function Navbar() {
+  return (
+    <Suspense
+      fallback={
+        <header className="fixed top-0 left-0 right-0 z-50 bg-gradient-to-b from-black/80 via-black/40 to-transparent py-6 h-24" />
+      }
+    >
+      <NavbarInner />
+    </Suspense>
   );
 }
 

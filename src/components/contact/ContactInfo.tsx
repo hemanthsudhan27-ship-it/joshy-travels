@@ -1,17 +1,33 @@
 "use client";
 
-import { MessageCircle, Phone, Mail, Clock, MapPin, ArrowUpRight } from "lucide-react";
 import {
-  OFFICE_ADDRESSES,
-  CONTACT_NUMBERS,
-  PRIMARY_WHATSAPP_DISPLAY,
+  MessageCircle,
+  Phone,
+  Mail,
+  Clock,
+  MapPin,
+  ArrowUpRight,
+} from "lucide-react";
+import defaultBusinessProfile from "@/data/business-profile.json";
+import {
+  buildContactNumbersDisplay,
   buildWhatsAppUrl,
 } from "@/lib/site-info";
+import type { BusinessProfileData } from "@/types/seo";
 
-export default function ContactInfo() {
+interface ContactInfoProps {
+  profile?: BusinessProfileData;
+}
+
+export default function ContactInfo({
+  profile = defaultBusinessProfile as BusinessProfileData,
+}: ContactInfoProps) {
   const whatsappUrl = buildWhatsAppUrl(
-    "Hello Joshy Travels! I'd like to consult with your travel coordinators for an upcoming trip."
+    "Hello Joshy Travels! I'd like to consult with your travel coordinators for an upcoming trip.",
+    profile.whatsappNumber
   );
+  const contactNumbers = buildContactNumbersDisplay(profile);
+  const activeBranches = profile.branches.filter((b) => b.active);
 
   return (
     <div className="space-y-8">
@@ -22,10 +38,12 @@ export default function ContactInfo() {
         </span>
         <h2 className="font-heading text-2xl sm:text-3xl font-bold text-white mb-4">
           Speak With Our <br className="hidden sm:inline" />
-          <span className="text-gold font-serif italic font-normal">Travel Coordinators</span>
+          <span className="text-gold font-serif italic font-normal">
+            Travel Coordinators
+          </span>
         </h2>
         <p className="text-white/60 text-sm leading-relaxed mb-8">
-          At Joshy Travels, you won&apos;t deal with impersonal call centers. You connect directly with experienced travel specialists dedicated to your itinerary from departure to safe return.
+          At {profile.legalName}, you deal directly with experienced travel specialists in Kozhikode (Calicut) and Thamarassery — dedicated to your trip from departure to safe return.
         </p>
 
         {/* WhatsApp Highlight Box */}
@@ -39,10 +57,13 @@ export default function ContactInfo() {
                 </span>
               </div>
               <p className="text-white font-medium text-base mb-1">
-                Chat with Joby, Akhil &amp; Team
+                Chat with Our Calicut &amp; Thamarassery Team
               </p>
               <p className="text-white/75 text-xs mb-1">
-                Primary WhatsApp: <span className="text-gold font-semibold">{PRIMARY_WHATSAPP_DISPLAY}</span>
+                Primary WhatsApp:{" "}
+                <span className="text-gold font-semibold">
+                  {profile.whatsappDisplay}
+                </span>
               </p>
               <p className="text-white/70 text-xs">
                 Typical reply within 10–15 minutes during operating hours.
@@ -57,7 +78,7 @@ export default function ContactInfo() {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-5 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gold text-black font-semibold text-sm hover:bg-white transition-colors duration-200"
+            className="mt-5 w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gold text-black font-semibold text-sm hover:bg-white transition-colors duration-200"
           >
             <MessageCircle className="w-4 h-4" />
             <span>Open WhatsApp Chat</span>
@@ -77,7 +98,7 @@ export default function ContactInfo() {
             Telephone Concierge
           </span>
           <div className="space-y-1">
-            {CONTACT_NUMBERS.map((num) => (
+            {contactNumbers.map((num) => (
               <div key={num.tel} className="flex flex-wrap items-center gap-2">
                 <a
                   href={`tel:${num.tel}`}
@@ -93,7 +114,9 @@ export default function ContactInfo() {
               </div>
             ))}
           </div>
-          <span className="text-xs text-white/50 mt-2 block">Mon – Sat · 9 AM – 8 PM</span>
+          <span className="text-xs text-white/50 mt-2 block">
+            {activeBranches[0]?.openingHours || "Mon – Sat · 9 AM – 8 PM"}
+          </span>
         </div>
 
         {/* Email */}
@@ -105,15 +128,17 @@ export default function ContactInfo() {
             Direct Email
           </span>
           <a
-            href="mailto:enquiry@jjtravels.com"
+            href={`mailto:${profile.email}`}
             className="text-white hover:text-gold text-base font-semibold min-h-[44px] inline-flex items-center transition-colors break-all"
           >
-            enquiry@jjtravels.com
+            {profile.email}
           </a>
-          <span className="text-xs text-white/50 mt-1 block">Official itinerary requests</span>
+          <span className="text-xs text-white/50 mt-1 block">
+            Official itinerary requests
+          </span>
         </div>
 
-        {/* Offices / Addresses */}
+        {/* Offices / Branches */}
         <div className="sm:col-span-2 p-6 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-gold/40 transition-colors">
           <div className="flex items-center gap-3 mb-4">
             <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gold shrink-0">
@@ -121,25 +146,52 @@ export default function ContactInfo() {
             </div>
             <div>
               <span className="text-xs uppercase tracking-wider text-white/50 block">
-                Addresses
+                Our Offices
               </span>
               <span className="text-white text-base font-semibold block">
-                Calicut &amp; Thamarassery Offices
+                {profile.legalName} Branches
               </span>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4 border-t border-white/10">
-            {OFFICE_ADDRESSES.map((office) => (
-              <div key={office.label} className="min-w-0">
-                <span className="text-[11px] uppercase tracking-[0.18em] text-gold font-semibold block mb-1.5">
-                  {office.label}
-                </span>
-                <address className="not-italic text-sm text-white/80 leading-relaxed break-words">
-                  {office.address}
-                </address>
-              </div>
-            ))}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-4 border-t border-white/10">
+            {activeBranches.map((branch) => {
+              const fullAddress = [
+                branch.addressLine,
+                branch.locality,
+                branch.region,
+                branch.postalCode,
+              ]
+                .filter(Boolean)
+                .join(", ");
+
+              return (
+                <div key={branch.id} className="min-w-0 space-y-2">
+                  <span className="text-[11px] uppercase tracking-[0.18em] text-gold font-semibold block">
+                    {branch.name}
+                  </span>
+                  <address className="not-italic text-sm text-white/80 leading-relaxed break-words">
+                    {fullAddress}
+                  </address>
+                  {branch.openingHours && (
+                    <p className="text-xs text-white/55">
+                      Hours: {branch.openingHours}
+                    </p>
+                  )}
+                  {branch.googleMapsUrl && (
+                    <a
+                      href={branch.googleMapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-gold hover:text-white transition-colors pt-1"
+                    >
+                      <span>Get Directions</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                </div>
+              );
+            })}
           </div>
         </div>
 
@@ -156,7 +208,7 @@ export default function ContactInfo() {
               24/7 Dedicated Care
             </span>
             <span className="text-xs text-white/50 inline-block">
-              Round-the-clock emergency line
+              Personal trip coordinator assistance before and during travel
             </span>
           </div>
         </div>
@@ -164,4 +216,3 @@ export default function ContactInfo() {
     </div>
   );
 }
-

@@ -119,7 +119,10 @@ function detectImageFormat(buffer: Buffer): DetectedImageFormat | null {
 /**
  * Fetch a file from the GitHub repository including its base64 content and SHA
  */
-export async function getGitHubFile(filePath: string): Promise<GitHubFileResponse | null> {
+export async function getGitHubFile(
+  filePath: string,
+  options?: { fetchCache?: RequestCache; tags?: string[] }
+): Promise<GitHubFileResponse | null> {
   if (!TOKEN) return null
   try {
     const encodedPath = filePath.split('/').map(encodeURIComponent).join('/')
@@ -130,7 +133,9 @@ export async function getGitHubFile(filePath: string): Promise<GitHubFileRespons
         Accept: 'application/vnd.github.v3+json',
         'User-Agent': 'JJTravels-Admin',
       },
-      cache: 'no-store',
+      ...(options?.tags
+        ? { next: { tags: options.tags } }
+        : { cache: options?.fetchCache ?? 'no-store' }),
     })
 
     if (!res.ok) {
@@ -198,16 +203,21 @@ export async function putGitHubFile(
 /**
  * Read JSON data: attempts GitHub fetch first if TOKEN exists, falls back to local filesystem
  */
-export async function readJsonData<T>(relativePath: string, defaultData: T): Promise<T> {
+export async function readJsonData<T>(
+  relativePath: string,
+  defaultData: T,
+  options?: { fetchCache?: RequestCache; tags?: string[] }
+): Promise<T> {
   if (!relativePath.endsWith('.json')) {
     throw new ValidationError('Only JSON data files may be accessed.')
   }
   const localPath = resolveContainedPath(relativePath, 'src/data')
 
-  // 1. Try reading from GitHub repository on production / if token configured
-  if (TOKEN) {
+  // 1. At runtime on production, try reading latest committed content from GitHub repository
+  //    During `next build` (phase-production-build), read the workspace JSON files directly
+  if (TOKEN && process.env.NEXT_PHASE !== 'phase-production-build') {
     try {
-      const ghFile = await getGitHubFile(relativePath)
+      const ghFile = await getGitHubFile(relativePath, options)
       if (ghFile && ghFile.content) {
         const decoded = Buffer.from(ghFile.content, 'base64').toString('utf-8')
         return JSON.parse(decoded) as T

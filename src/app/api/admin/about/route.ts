@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { ADMIN_NO_STORE_HEADERS, getAuthenticatedAdmin, isSameOriginRequest } from '@/lib/auth'
 import { readJsonData, saveJsonData } from '@/lib/github'
 import { validateAboutData, ValidationError } from '@/lib/validation'
+import { revalidateCmsContent } from '@/lib/cms/revalidate'
 import defaultAbout from '@/data/about.json'
 
 const FILE_PATH = 'src/data/about.json'
@@ -29,6 +30,7 @@ export async function PUT(req: Request) {
     const rawBody = await req.json()
     const validatedBody = validateAboutData(rawBody)
     await saveJsonData(FILE_PATH, validatedBody, 'admin(about): update about page narrative and milestones')
+    revalidateCmsContent(['about'], ['/about'])
 
     return NextResponse.json(
       { success: true, message: 'About page content successfully updated' },

@@ -10,11 +10,15 @@ import ServicesTab from '@/components/admin/ServicesTab'
 import GalleryTab from '@/components/admin/GalleryTab'
 import AboutTab from '@/components/admin/AboutTab'
 import EnquiriesTab from '@/components/admin/EnquiriesTab'
+import PackagesTab from '@/components/admin/PackagesTab'
+import SeoManagerTab from '@/components/admin/SeoManagerTab'
 
 const VALID_TABS: AdminTab[] = [
   'enquiries',
   'home',
   'destinations',
+  'packages',
+  'seo',
   'reviews',
   'services',
   'gallery',
@@ -45,6 +49,8 @@ export default function AdminDashboardClient() {
         {activeTab === 'enquiries' && <EnquiriesTab />}
         {activeTab === 'home' && <HomeTab />}
         {activeTab === 'destinations' && <DestinationsTab />}
+        {activeTab === 'packages' && <PackagesTab />}
+        {activeTab === 'seo' && <SeoManagerTab />}
         {activeTab === 'reviews' && <ReviewsTab />}
         {activeTab === 'services' && <ServicesTab />}
         {activeTab === 'gallery' && <GalleryTab />}

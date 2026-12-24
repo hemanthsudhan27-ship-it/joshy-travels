@@ -7,49 +7,68 @@ import JourneyTimeline from "@/components/about/JourneyTimeline";
 import CoreValues from "@/components/about/CoreValues";
 import OurPromise from "@/components/about/OurPromise";
 import AboutCTA from "@/components/about/AboutCTA";
-import defaultAbout from "@/data/about.json";
+import JsonLd from "@/components/seo/JsonLd";
+import {
+  getAboutContent,
+  getPageSeoEntry,
+  getSeoSettings,
+} from "@/lib/cms/store";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { buildBreadcrumbJsonLd } from "@/lib/seo/breadcrumbs";
 
-export const metadata: Metadata = {
-  title: "About Us | Joshy Tours & Travels LLP — Calicut",
-  description:
-    "At Joshy Tours & Travels LLP in Calicut, we turn travel dreams into unforgettable journeys — from leisurely family vacations and adventurous getaways to corporate tours and custom-planned holidays.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const [settings, pageSeo] = await Promise.all([
+    getSeoSettings(),
+    getPageSeoEntry("about"),
+  ]);
 
-export default function AboutPage() {
-  const milestones = defaultAbout.journeyMilestones.map((m, idx) => ({
+  return buildPageMetadata({
+    routePath: "/about",
+    defaultTitle:
+      "About Us | Joshy Tours & Travels LLP — Best Travel Agency in Calicut (Kozhikode)",
+    defaultDescription:
+      "Based in Calicut with a branch in Thamarassery, Joshy Tours & Travels LLP specializes in family vacations, corporate tours, retreats, and custom domestic & international holidays.",
+    defaultImage: "/images/about/about-hero-hd.jpg",
+    overrides: pageSeo?.seo,
+    settings,
+  });
+}
+
+export default async function AboutPage() {
+  const [settings, aboutContent] = await Promise.all([
+    getSeoSettings(),
+    getAboutContent(),
+  ]);
+
+  const milestones = aboutContent.journeyMilestones.map((m, idx) => ({
     id: `m-${idx + 1}`,
     year: m.year,
     title: m.title,
     description: m.description,
   }));
 
+  const breadcrumbSchema = buildBreadcrumbJsonLd(
+    [
+      { name: "Home", path: "/" },
+      { name: "About Us", path: "/about" },
+    ],
+    settings.siteUrl
+  );
+
   return (
     <div className="min-h-screen bg-black text-white flex flex-col selection:bg-gold selection:text-black">
-      {/* 1. Global Navigation */}
+      <JsonLd data={breadcrumbSchema} />
       <Navbar />
 
-      {/* 2. Main Landmark */}
       <main className="flex-1">
-        {/* SECTION 01 — CINEMATIC OPENING */}
         <AboutHero />
-
-        {/* SECTION 02 — MAIN ABOUT STORY & TRAVEL SPECIALTIES */}
         <OurStory />
-
-        {/* SECTION 03 — OUR JOURNEY (INTERACTIVE TIMELINE) */}
         <JourneyTimeline milestones={milestones} />
-
-        {/* SECTION 04 — OUR CORE VALUES */}
         <CoreValues />
-
-        {/* SECTION 05 — OUR PROMISE */}
         <OurPromise />
-
-        {/* SECTION 06 — FINAL CTA */}
         <AboutCTA />
       </main>
 
-      {/* SHARED FOOTER */}
       <Footer variant="editorial" />
     </div>
   );

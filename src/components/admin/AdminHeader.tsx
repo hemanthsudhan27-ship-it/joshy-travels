@@ -2,10 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { LogOut, ExternalLink, Home, MapPin, Star, Briefcase, Image as ImageIcon, Info, Inbox } from "lucide-react";
+import { LogOut, ExternalLink, Home, MapPin, Star, Briefcase, Image as ImageIcon, Info, Inbox, Package, Search } from "lucide-react";
 import { createClient } from "@/utils/supabase/client";
 
-export type AdminTab = "home" | "destinations" | "reviews" | "services" | "gallery" | "about" | "enquiries";
+export type AdminTab = "home" | "destinations" | "packages" | "seo" | "reviews" | "services" | "gallery" | "about" | "enquiries";
 
 interface AdminHeaderProps {
   activeTab: AdminTab;
@@ -16,6 +16,8 @@ const TABS: Array<{ id: AdminTab; label: string; icon: React.ElementType }> = [
   { id: "enquiries", label: "Client Enquiries", icon: Inbox },
   { id: "home", label: "Home Page", icon: Home },
   { id: "destinations", label: "Destinations", icon: MapPin },
+  { id: "packages", label: "Tour Packages", icon: Package },
+  { id: "seo", label: "SEO Manager", icon: Search },
   { id: "reviews", label: "Client Reviews", icon: Star },
   { id: "services", label: "Services", icon: Briefcase },
   { id: "gallery", label: "Visual Gallery", icon: ImageIcon },

@@ -1,6 +1,6 @@
 import Image from "next/image";
-import Link from "next/link";
-import { MapPin, Calendar, ChevronRight } from "lucide-react";
+import { MapPin, Calendar } from "lucide-react";
+import Breadcrumbs from "@/components/seo/Breadcrumbs";
 import type { DestinationGuide } from "@/data/destinationsData";
 
 interface DestinationHeroProps {
@@ -14,7 +14,7 @@ export default function DestinationHero({ destination }: DestinationHeroProps) {
       <div className="absolute inset-0 z-0">
         <Image
           src={destination.coverImage || "/images/packages/switzerland-hd.jpg"}
-          alt={destination.name}
+          alt={destination.imageAlt || destination.name}
           fill
           priority
           sizes="100vw"
@@ -25,23 +25,14 @@ export default function DestinationHero({ destination }: DestinationHeroProps) {
       </div>
 
       <div className="relative z-10 max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16">
-        {/* Breadcrumb */}
-        <nav
-          aria-label="Breadcrumb"
-          className="mb-6 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-white/60 font-medium"
-        >
-          <Link href="/" className="py-2 sm:py-0 inline-flex items-center hover:text-gold transition-colors">
-            Home
-          </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-white/30" />
-          <Link href="/destinations" className="py-2 sm:py-0 inline-flex items-center hover:text-gold transition-colors">
-            Destinations
-          </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-white/30" />
-          <span className="text-gold truncate max-w-[200px] sm:max-w-none">
-            {destination.name}
-          </span>
-        </nav>
+        <Breadcrumbs
+          className="mb-6"
+          items={[
+            { name: "Home", path: "/" },
+            { name: "Destinations", path: "/destinations" },
+            { name: destination.name, path: `/destinations/${destination.slug}` },
+          ]}
+        />
 
         {/* Region & Category Eyebrow */}
         <div className="flex flex-wrap items-center gap-3 mb-4 text-xs">

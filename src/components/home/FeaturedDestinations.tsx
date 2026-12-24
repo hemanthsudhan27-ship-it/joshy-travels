@@ -10,9 +10,17 @@ import {
   type DestinationGuide,
 } from "@/data/destinationsData";
 
-export default function FeaturedDestinations() {
+interface FeaturedDestinationsProps {
+  initialDestinations?: DestinationGuide[];
+}
+
+export default function FeaturedDestinations({
+  initialDestinations,
+}: FeaturedDestinationsProps) {
   const [destinations, setDestinations] = useState<DestinationGuide[]>(
-    getFeaturedDestinations(destinationsData).slice(0, 3)
+    initialDestinations && initialDestinations.length > 0
+      ? initialDestinations.slice(0, 3)
+      : getFeaturedDestinations(destinationsData).slice(0, 3)
   );
 
   useEffect(() => {

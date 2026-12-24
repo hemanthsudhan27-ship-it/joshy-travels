@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { ADMIN_NO_STORE_HEADERS, getAuthenticatedAdmin, isSameOriginRequest } from '@/lib/auth'
 import { readJsonData, saveJsonData } from '@/lib/github'
 import { validateHomeData, ValidationError } from '@/lib/validation'
+import { revalidateCmsContent } from '@/lib/cms/revalidate'
 import defaultHome from '@/data/home.json'
 
 const FILE_PATH = 'src/data/home.json'
@@ -29,6 +30,7 @@ export async function PUT(req: Request) {
     const rawBody = await req.json()
     const validatedBody = validateHomeData(rawBody)
     await saveJsonData(FILE_PATH, validatedBody, 'admin(home): update homepage titles and content')
+    revalidateCmsContent(['home'], ['/'])
 
     return NextResponse.json(
       { success: true, message: 'Homepage content successfully updated' },

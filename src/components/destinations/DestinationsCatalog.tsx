@@ -17,9 +17,17 @@ const filterCategories = [
   { key: "domestic", label: "Domestic India Tours" },
 ];
 
-export default function DestinationsCatalog() {
+interface DestinationsCatalogProps {
+  initialDestinations?: DestinationGuide[];
+}
+
+export default function DestinationsCatalog({
+  initialDestinations,
+}: DestinationsCatalogProps) {
   const [destinations, setDestinations] = useState<DestinationGuide[]>(
-    getPublishedDestinations(destinationsData)
+    initialDestinations && initialDestinations.length > 0
+      ? initialDestinations
+      : getPublishedDestinations(destinationsData)
   );
   const [activeFilter, setActiveFilter] = useState<string>("all");
   const [selectedDestination, setSelectedDestination] = useState<DestinationGuide | null>(null);

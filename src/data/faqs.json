@@ -1,0 +1,56 @@
+[
+  {
+    "id": "faq-contact-1",
+    "question": "How does Joshy Travels customize private itineraries?",
+    "answer": "Every custom trip begins with a 1-on-1 consultation where we learn your travel pace, preferred hotel categories, dining preferences, and highlights. We then curate a personalized day-by-day itinerary with verified local partners, comfortable transfers, and curated excursions before finalizing bookings.",
+    "pageTarget": "contact",
+    "order": 1,
+    "active": true,
+    "updatedAt": "2026-12-24T06:30:00.000Z"
+  },
+  {
+    "id": "faq-contact-2",
+    "question": "Where are Joshy Tours & Travels LLP offices located in Kozhikode (Calicut)?",
+    "answer": "Our Head Office is located at Ground Floor, Mass Tower, Behind Arya Samaj Mandir, Ram Mohan Road, Kozhikode (Calicut) – 673004, and our Branch Office is at Crown Plaza Building, Chungam, Thamarassery. You can also reach our coordinators directly on WhatsApp (+91 7592 010 022).",
+    "pageTarget": "contact",
+    "order": 2,
+    "active": true,
+    "updatedAt": "2026-12-24T06:30:00.000Z"
+  },
+  {
+    "id": "faq-contact-3",
+    "question": "Do you handle visa documentation and flight ticket bookings?",
+    "answer": "Yes. Our services include domestic and international flight ticketing alongside visa assistance such as document checklists, appointment scheduling, and application guidance.",
+    "pageTarget": "contact",
+    "order": 3,
+    "active": true,
+    "updatedAt": "2026-12-24T06:30:00.000Z"
+  },
+  {
+    "id": "faq-contact-4",
+    "question": "Can you organize group tours, student excursions, or corporate retreats?",
+    "answer": "Yes. We plan student tour packages, family group departures, pilgrim tours, and corporate retreats with dedicated tour coordinators, safe vehicle rentals, verified stays, and coordinated meal arrangements.",
+    "pageTarget": "contact",
+    "order": 4,
+    "active": true,
+    "updatedAt": "2026-12-24T06:30:00.000Z"
+  },
+  {
+    "id": "faq-home-1",
+    "question": "Do you organize Kerala tour packages directly from Kozhikode (Calicut) and Thamarassery?",
+    "answer": "Yes. From our Calicut Head Office and Thamarassery Branch, we organize custom Kerala family, honeymoon, houseboat, Wayanad, and Munnar tour packages with convenient pickup from Kozhikode Railway Station, Calicut International Airport (CCJ), or your doorstep.",
+    "pageTarget": "home",
+    "order": 1,
+    "active": true,
+    "updatedAt": "2026-12-24T06:30:00.000Z"
+  },
+  {
+    "id": "faq-home-2",
+    "question": "What services are available at Joshy Tours & Travels LLP?",
+    "answer": "We provide Customized Tour Packages, Domestic & International Tours, All Types of Vehicle Rentals, Flights to Anywhere, Hotel & Resort Bookings, Students Tour Packages, Pilgrim Packages, and Honeymoon Packages.",
+    "pageTarget": "home",
+    "order": 2,
+    "active": true,
+    "updatedAt": "2026-12-24T06:30:00.000Z"
+  }
+]

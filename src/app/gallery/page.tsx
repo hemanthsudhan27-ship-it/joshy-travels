@@ -4,39 +4,50 @@ import Footer from "@/components/layout/Footer";
 import GalleryHero from "@/components/gallery/GalleryHero";
 import GalleryGrid from "@/components/gallery/GalleryGrid";
 import GalleryCTA from "@/components/gallery/GalleryCTA";
+import JsonLd from "@/components/seo/JsonLd";
+import { getPageSeoEntry, getSeoSettings } from "@/lib/cms/store";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { buildBreadcrumbJsonLd } from "@/lib/seo/breadcrumbs";
 
-export const metadata: Metadata = {
-  title: "Visual Archive & Travel Moments | Joshy Travels — Luxury Journeys",
-  description:
-    "Explore the visual archive of Joshy Travels. Handpicked photography from the Swiss Alps, Amalfi Coast, Santorini caldera, Dubai horizons, and luxury private villas worldwide.",
-  openGraph: {
-    title: "Visual Archive & Travel Moments | Joshy Travels",
-    description:
-      "A curated photographic window into the destinations, bespoke journeys, and 5-star handpicked stays curated by Joshy Travels.",
-    images: [{ url: "/images/packages/switzerland-hd.jpg" }],
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const [settings, pageSeo] = await Promise.all([
+    getSeoSettings(),
+    getPageSeoEntry("gallery"),
+  ]);
 
-export default function GalleryPage() {
+  return buildPageMetadata({
+    routePath: "/gallery",
+    defaultTitle: "Visual Archive & Travel Gallery | Joshy Tours & Travels LLP",
+    defaultDescription:
+      "Explore curated travel photography and visual highlights across domestic and international holidays organized by Joshy Tours & Travels LLP.",
+    defaultImage: "/images/packages/switzerland-hd.jpg",
+    overrides: pageSeo?.seo,
+    settings,
+  });
+}
+
+export default async function GalleryPage() {
+  const settings = await getSeoSettings();
+  const breadcrumbSchema = buildBreadcrumbJsonLd(
+    [
+      { name: "Home", path: "/" },
+      { name: "Gallery", path: "/gallery" },
+    ],
+    settings.siteUrl
+  );
+
   return (
     <div className="min-h-screen bg-black text-white flex flex-col selection:bg-gold selection:text-black">
-      {/* Navigation */}
+      <JsonLd data={breadcrumbSchema} />
       <Navbar />
 
       <main className="flex-1">
-        {/* Editorial Hero */}
         <GalleryHero />
-
-        {/* Interactive Filterable Masonry Grid with Fullscreen Lightbox */}
         <GalleryGrid />
-
-        {/* Bottom Banner */}
         <GalleryCTA />
       </main>
 
-      {/* Editorial Footer */}
       <Footer variant="editorial" />
     </div>
   );
 }
-

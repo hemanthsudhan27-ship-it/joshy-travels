@@ -8,6 +8,7 @@ import {
   validateServicesData,
   ValidationError,
 } from '@/lib/validation'
+import { revalidateCmsContent } from '@/lib/cms/revalidate'
 import defaultServices from '@/data/services.json'
 
 const FILE_PATH = 'src/data/services.json'
@@ -63,6 +64,7 @@ export async function PUT(req: Request) {
     const updatedData = validateServicesData(rawBody, currentData)
 
     await saveJsonData(FILE_PATH, updatedData, 'admin(services): update services and core values')
+    revalidateCmsContent(['services'], ['/services', '/'])
     return NextResponse.json({ success: true, data: updatedData }, { headers: ADMIN_NO_STORE_HEADERS })
   } catch (error) {
     if (error instanceof ValidationError) {
@@ -98,6 +100,7 @@ export async function POST(req: Request) {
       currentData,
       sanitizeCommitMessage(`admin(services): add service ${newService.id}`)
     )
+    revalidateCmsContent(['services'], ['/services', '/'])
 
     return NextResponse.json({ success: true, item: newService }, { headers: ADMIN_NO_STORE_HEADERS })
   } catch (error) {
@@ -143,6 +146,7 @@ export async function DELETE(req: Request) {
       currentData,
       sanitizeCommitMessage(`admin(services): delete service ${id}`)
     )
+    revalidateCmsContent(['services'], ['/services', '/'])
 
     return NextResponse.json(
       { success: true, message: 'Service deleted successfully' },

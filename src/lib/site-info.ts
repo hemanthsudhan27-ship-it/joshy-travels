@@ -1,6 +1,13 @@
+import defaultBusinessProfile from "@/data/business-profile.json";
+import type { BusinessProfileData } from "@/types/seo";
+
+const profile = defaultBusinessProfile as BusinessProfileData;
+
 export interface OfficeAddress {
   label: string;
   address: string;
+  mapsUrl?: string;
+  openingHours?: string;
 }
 
 export interface ContactNumber {
@@ -9,34 +16,49 @@ export interface ContactNumber {
   isPrimaryWhatsApp?: boolean;
 }
 
-export const OFFICE_ADDRESSES: OfficeAddress[] = [
-  {
-    label: "Head Office",
-    address:
-      "Ground Floor, Mass Tower, Behind Arya Samaj Mandir, Ram Mohan Road, Calicut – 04",
-  },
-  {
-    label: "Branch",
-    address: "Crown Plaza Building, Chungam, Thamarassery",
-  },
-];
+export function buildBranchesDisplay(
+  bp: BusinessProfileData = profile
+): OfficeAddress[] {
+  return bp.branches
+    .filter((b) => b.active)
+    .map((b) => ({
+      label: b.name,
+      address: [b.addressLine, b.locality, b.region, b.postalCode]
+        .filter(Boolean)
+        .join(", "),
+      mapsUrl: b.googleMapsUrl,
+      openingHours: b.openingHours,
+    }));
+}
 
-export const PRIMARY_WHATSAPP_NUMBER = "917592010022";
-export const PRIMARY_WHATSAPP_DISPLAY = "+91 7592 010 022";
+export function buildContactNumbersDisplay(
+  bp: BusinessProfileData = profile
+): ContactNumber[] {
+  const all = [bp.primaryPhone, ...bp.additionalPhones].filter(Boolean);
+  const seen = new Set<string>();
+  const ordered: ContactNumber[] = [];
+  for (const num of all) {
+    const digits = num.replace(/[^\d]/g, "");
+    if (!digits || seen.has(digits)) continue;
+    seen.add(digits);
+    ordered.push({
+      display: num,
+      tel: `+${digits}`,
+      isPrimaryWhatsApp: digits === bp.whatsappNumber,
+    });
+  }
+  return ordered;
+}
 
-export const CONTACT_NUMBERS: ContactNumber[] = [
-  { display: "+91 9447 393 735", tel: "+919447393735" },
-  { display: "+91 9895 945 003", tel: "+919895945003" },
-  { display: "+91 7592 010 015", tel: "+917592010015" },
-  {
-    display: "+91 7592 010 022",
-    tel: "+917592010022",
-    isPrimaryWhatsApp: true,
-  },
-];
+export const OFFICE_ADDRESSES: OfficeAddress[] = buildBranchesDisplay(profile);
+export const PRIMARY_WHATSAPP_NUMBER = profile.whatsappNumber;
+export const PRIMARY_WHATSAPP_DISPLAY = profile.whatsappDisplay;
+export const CONTACT_NUMBERS: ContactNumber[] = buildContactNumbersDisplay(profile);
 
-export function buildWhatsAppUrl(message: string): string {
-  return `https://wa.me/${PRIMARY_WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    message
-  )}`;
+export function buildWhatsAppUrl(
+  message: string,
+  whatsappNumber = PRIMARY_WHATSAPP_NUMBER
+): string {
+  const digits = whatsappNumber.replace(/[^\d]/g, "") || PRIMARY_WHATSAPP_NUMBER;
+  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }

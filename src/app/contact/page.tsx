@@ -5,33 +5,66 @@ import ContactHero from "@/components/contact/ContactHero";
 import ContactInfo from "@/components/contact/ContactInfo";
 import ContactForm from "@/components/contact/ContactForm";
 import ContactFAQ from "@/components/contact/ContactFAQ";
+import JsonLd from "@/components/seo/JsonLd";
+import {
+  getBusinessProfile,
+  getFaqsForPage,
+  getPageSeoEntry,
+  getSeoSettings,
+} from "@/lib/cms/store";
+import { buildPageMetadata } from "@/lib/seo/metadata";
+import { buildBreadcrumbJsonLd } from "@/lib/seo/breadcrumbs";
+import { buildFaqPageJsonLd } from "@/lib/seo/structured-data";
 
-export const metadata: Metadata = {
-  title: "Contact Us | Joshy Travels — Bespoke Journeys & Concierge Coordination",
-  description:
-    "Get in touch with Joshy Travels (Joshy Tours & Travels). Direct WhatsApp concierge with our coordinators Joby, Akhil, and team for custom-tailored trips, flights, hotels, and visa assistance.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const [settings, pageSeo] = await Promise.all([
+    getSeoSettings(),
+    getPageSeoEntry("contact"),
+  ]);
 
-export default function ContactPage() {
+  return buildPageMetadata({
+    routePath: "/contact",
+    defaultTitle:
+      "Contact Joshy Tours & Travels LLP | Kozhikode (Calicut) & Thamarassery",
+    defaultDescription:
+      "Visit our Head Office at Mass Tower, Ram Mohan Road, Kozhikode (Calicut – 04) or Branch at Chungam, Thamarassery. Call or WhatsApp +91 7592 010 022 for custom tours.",
+    overrides: pageSeo?.seo,
+    settings,
+  });
+}
+
+export default async function ContactPage() {
+  const [settings, profile, contactFaqs] = await Promise.all([
+    getSeoSettings(),
+    getBusinessProfile(),
+    getFaqsForPage("contact"),
+  ]);
+
+  const breadcrumbSchema = buildBreadcrumbJsonLd(
+    [
+      { name: "Home", path: "/" },
+      { name: "Contact Us", path: "/contact" },
+    ],
+    settings.siteUrl
+  );
+  const faqSchema = buildFaqPageJsonLd(contactFaqs);
+
   return (
     <div className="min-h-screen bg-black text-white flex flex-col selection:bg-gold selection:text-black">
-      {/* Navigation */}
+      <JsonLd data={faqSchema ? [breadcrumbSchema, faqSchema] : [breadcrumbSchema]} />
+
       <Navbar />
 
       <main className="flex-1">
-        {/* Hero Section */}
         <ContactHero />
 
-        {/* 2-Column Contact Info + Bespoke Inquiry Form */}
         <section className="py-12 sm:py-16 bg-black">
           <div className="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-              {/* Left Column: Direct Channels & Coordinators (5 cols) */}
               <div className="lg:col-span-5">
-                <ContactInfo />
+                <ContactInfo profile={profile} />
               </div>
 
-              {/* Right Column: Interactive Bespoke Inquiry Form (7 cols) */}
               <div className="lg:col-span-7">
                 <ContactForm />
               </div>
@@ -39,13 +72,10 @@ export default function ContactPage() {
           </div>
         </section>
 
-        {/* FAQ Accordion */}
-        <ContactFAQ />
+        <ContactFAQ faqs={contactFaqs} />
       </main>
 
-      {/* Editorial Footer */}
       <Footer variant="editorial" />
     </div>
   );
 }
-

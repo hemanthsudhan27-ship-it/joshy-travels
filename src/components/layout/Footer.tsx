@@ -1,28 +1,44 @@
+import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { MessageCircle, MapPin, Phone } from "lucide-react";
+import defaultBusinessProfile from "@/data/business-profile.json";
+import { getBusinessProfile } from "@/lib/cms/store";
 import {
-  OFFICE_ADDRESSES,
-  CONTACT_NUMBERS,
+  buildBranchesDisplay,
+  buildContactNumbersDisplay,
   buildWhatsAppUrl,
 } from "@/lib/site-info";
+import type { BusinessProfileData } from "@/types/seo";
 
 interface FooterProps {
   variant?: "default" | "editorial";
 }
 
-function FooterContactDetails({ compact = false }: { compact?: boolean }) {
+function FooterContactDetails({
+  profile,
+  compact = false,
+}: {
+  profile: BusinessProfileData;
+  compact?: boolean;
+}) {
+  const branches = buildBranchesDisplay(profile);
+  const contactNumbers = buildContactNumbersDisplay(profile);
+
   return (
     <div
       className={`grid grid-cols-1 lg:grid-cols-12 gap-6 ${
         compact ? "text-xs" : "text-xs sm:text-sm"
       }`}
     >
-      {/* Addresses */}
+      {/* Active Branches */}
       <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
-        {OFFICE_ADDRESSES.map((office) => (
+        {branches.map((office) => (
           <div key={office.label} className="flex items-start gap-2.5 min-w-0">
-            <MapPin className="w-4 h-4 text-gold shrink-0 mt-0.5" aria-hidden="true" />
+            <MapPin
+              className="w-4 h-4 text-gold shrink-0 mt-0.5"
+              aria-hidden="true"
+            />
             <div className="min-w-0">
               <span className="text-[11px] uppercase tracking-[0.18em] text-gold font-semibold block mb-1">
                 {office.label}
@@ -37,13 +53,16 @@ function FooterContactDetails({ compact = false }: { compact?: boolean }) {
 
       {/* Contact Numbers */}
       <div className="lg:col-span-5 flex items-start gap-2.5 min-w-0">
-        <Phone className="w-4 h-4 text-gold shrink-0 mt-0.5" aria-hidden="true" />
+        <Phone
+          className="w-4 h-4 text-gold shrink-0 mt-0.5"
+          aria-hidden="true"
+        />
         <div className="min-w-0">
           <span className="text-[11px] uppercase tracking-[0.18em] text-gold font-semibold block mb-1.5">
             Contact Numbers
           </span>
           <div className="flex flex-wrap gap-x-4 gap-y-1.5">
-            {CONTACT_NUMBERS.map((num) => (
+            {contactNumbers.map((num) => (
               <a
                 key={num.tel}
                 href={`tel:${num.tel}`}
@@ -64,18 +83,27 @@ function FooterContactDetails({ compact = false }: { compact?: boolean }) {
   );
 }
 
-export default function Footer({ variant = "default" }: FooterProps) {
+function FooterMarkup({
+  variant,
+  profile,
+}: {
+  variant: "default" | "editorial";
+  profile: BusinessProfileData;
+}) {
   const whatsappUrl = buildWhatsAppUrl(
-    "Hello Joshy Travels, I would like to plan my next journey with you."
+    "Hello Joshy Travels, I would like to plan my next journey with you.",
+    profile.whatsappNumber
   );
 
   const navLinks = [
     { label: "Home", href: "/" },
     { label: "Destinations", href: "/destinations" },
-    { label: "Reviews", href: "/reviews" },
+    { label: "Packages", href: "/packages" },
     { label: "Services", href: "/services" },
-    { label: "Gallery", href: "/gallery" },
+    { label: "Guides", href: "/guides" },
     { label: "About", href: "/about" },
+    { label: "Reviews", href: "/reviews" },
+    { label: "Gallery", href: "/gallery" },
     { label: "Contact", href: "/contact" },
   ];
 
@@ -84,12 +112,14 @@ export default function Footer({ variant = "default" }: FooterProps) {
       <footer className="relative z-10 bg-black border-t border-white/10">
         <div className="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16 py-10 sm:py-12">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6 sm:gap-8">
-            {/* Left: Brand Monogram + Tagline */}
             <div className="flex items-center gap-5">
-              <Link href="/" className="relative w-12 h-12 rounded-full overflow-hidden shrink-0">
+              <Link
+                href="/"
+                className="relative w-12 h-12 rounded-full overflow-hidden shrink-0"
+              >
                 <Image
-                  src="/images/logo.png"
-                  alt="Joshy Travels Monogram"
+                  src={profile.logo || "/images/logo.png"}
+                  alt={`${profile.displayName} Monogram`}
                   width={48}
                   height={48}
                   className="object-contain"
@@ -100,7 +130,7 @@ export default function Footer({ variant = "default" }: FooterProps) {
 
               <div>
                 <span className="text-white text-base font-semibold tracking-wide block">
-                  Joshy Travels
+                  {profile.legalName}
                 </span>
                 <span className="text-white/60 text-xs tracking-wider">
                   Explore &nbsp;·&nbsp; Discover &nbsp;·&nbsp; Experience
@@ -108,8 +138,7 @@ export default function Footer({ variant = "default" }: FooterProps) {
               </div>
             </div>
 
-            {/* Right: Essential Navigation Links */}
-            <nav className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 sm:gap-8 text-sm text-white/80">
+            <nav className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 sm:gap-6 text-sm text-white/80">
               {navLinks.map((link) => (
                 <Link
                   key={link.label}
@@ -123,11 +152,10 @@ export default function Footer({ variant = "default" }: FooterProps) {
           </div>
 
           <div className="mt-8 pt-8 border-t border-white/5 space-y-6">
-            <FooterContactDetails compact />
-            <div className="pt-6 border-t border-white/5 flex justify-between items-center">
-              <p className="text-xs text-white/50">
-                &copy; 2026 Joshy Travels. All rights reserved.
-              </p>
+            <FooterContactDetails profile={profile} compact />
+            <div className="pt-6 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs text-white/50">
+              <p>&copy; 2026 {profile.legalName}. All rights reserved.</p>
+              <p>Kozhikode (Calicut) &amp; Thamarassery, Kerala</p>
             </div>
           </div>
         </div>
@@ -137,15 +165,16 @@ export default function Footer({ variant = "default" }: FooterProps) {
 
   return (
     <footer className="relative z-10 bg-black border-t border-white/10">
-      {/* Signature Split Final CTA Bar (Direct Reference Replication) */}
       <div className="max-w-[1400px] mx-auto px-6 sm:px-10 lg:px-16 py-10 sm:py-14">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6 sm:gap-8 text-center sm:text-left">
-          {/* Left: Brand Monogram + Statement */}
           <div className="flex items-center gap-5">
-            <Link href="/" className="relative w-12 h-12 rounded-full overflow-hidden shrink-0">
+            <Link
+              href="/"
+              className="relative w-12 h-12 rounded-full overflow-hidden shrink-0"
+            >
               <Image
-                src="/images/logo.png"
-                alt="Joshy Travels Monogram"
+                src={profile.logo || "/images/logo.png"}
+                alt={`${profile.displayName} Monogram`}
                 width={48}
                 height={48}
                 className="object-contain"
@@ -161,7 +190,6 @@ export default function Footer({ variant = "default" }: FooterProps) {
             </div>
           </div>
 
-          {/* Right: Solid Gold WhatsApp CTA Button */}
           <div className="w-full sm:w-auto">
             <a
               href={whatsappUrl}
@@ -175,12 +203,10 @@ export default function Footer({ variant = "default" }: FooterProps) {
           </div>
         </div>
 
-        {/* Office Addresses & Contact Numbers */}
         <div className="mt-10 sm:mt-12 pt-8 border-t border-white/10">
-          <FooterContactDetails />
+          <FooterContactDetails profile={profile} />
         </div>
 
-        {/* Minimal Editorial Footer Sub-Bar */}
         <div className="mt-8 pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-white/50">
           <nav className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 sm:gap-6">
             {navLinks.map((link) => (
@@ -195,10 +221,30 @@ export default function Footer({ variant = "default" }: FooterProps) {
           </nav>
 
           <div>
-            <p>&copy; 2026 Joshy Travels. All rights reserved.</p>
+            <p>&copy; 2026 {profile.legalName}. All rights reserved.</p>
           </div>
         </div>
       </div>
     </footer>
+  );
+}
+
+async function LiveFooter({ variant }: { variant: "default" | "editorial" }) {
+  const profile = await getBusinessProfile();
+  return <FooterMarkup variant={variant} profile={profile} />;
+}
+
+export default function Footer({ variant = "default" }: FooterProps) {
+  return (
+    <Suspense
+      fallback={
+        <FooterMarkup
+          variant={variant}
+          profile={defaultBusinessProfile as BusinessProfileData}
+        />
+      }
+    >
+      <LiveFooter variant={variant} />
+    </Suspense>
   );
 }

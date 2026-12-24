@@ -9,14 +9,28 @@ import {
 
 interface SimilarDestinationsProps {
   currentSlug: string;
+  allDestinations?: DestinationGuide[];
+  preferredSlugs?: string[];
 }
 
 export default function SimilarDestinations({
   currentSlug,
+  allDestinations = destinationsData,
+  preferredSlugs = [],
 }: SimilarDestinationsProps) {
-  const others = getPublishedDestinations(destinationsData)
-    .filter((d) => d.slug !== currentSlug)
-    .slice(0, 3);
+  const published = getPublishedDestinations(allDestinations).filter(
+    (d) => d.slug !== currentSlug
+  );
+
+  const preferred = preferredSlugs
+    .map((slug) => published.find((d) => d.slug === slug))
+    .filter((d): d is DestinationGuide => Boolean(d));
+
+  const remaining = published.filter(
+    (d) => !preferred.some((p) => p.slug === d.slug)
+  );
+
+  const others = [...preferred, ...remaining].slice(0, 3);
 
   if (others.length === 0) return null;
 
@@ -52,7 +66,7 @@ export default function SimilarDestinations({
               <div className="relative aspect-[16/10] w-full overflow-hidden">
                 <Image
                   src={item.coverImage}
-                  alt={item.name}
+                  alt={item.imageAlt || item.name}
                   fill
                   sizes="(max-width: 768px) 100vw, 420px"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"

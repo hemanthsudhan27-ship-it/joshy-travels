@@ -1,5 +1,117 @@
 [
   {
+    "id": "kerala",
+    "slug": "kerala",
+    "name": "Kerala",
+    "countryOrRegion": "Munnar, Wayanad, Alleppey & Kochi, Kerala, India",
+    "stateOrRegion": "Kerala",
+    "duration": "2 to 7 Nights (Custom)",
+    "tagline": "Misty tea hills, tranquil backwater houseboats, Malabar highlands, and lush coastal retreats tailored from Kozhikode.",
+    "category": "domestic",
+    "categoryLabel": "Domestic India Tours",
+    "coverImage": "/images/packages/bali-hd.jpg",
+    "imageAlt": "Lush Kerala hills, palms, and serene resorts featured in Joshy Travels Kerala tour packages",
+    "galleryImages": [
+      "/images/packages/bali-hd.jpg",
+      "/images/services/hotel-hd.jpg",
+      "/images/destinations/goa.jpg"
+    ],
+    "introSummary": "From misty Western Ghats tea estates and Wayanad forests to serene Alleppey houseboat canals and palm-fringed beaches — explore Kerala seamlessly with our Calicut & Thamarassery team.",
+    "overviewParagraphs": [
+      "As a Kozhikode-based travel agency with deep local roots across Kerala, Joshy Tours & Travels LLP curates custom Kerala tour packages built around unhurried driving routes, vetted resorts, private chauffeur-driven vehicles, and reliable ground support.",
+      "Whether you are planning a relaxing Kerala family holiday, a romantic Kerala honeymoon package, an Alleppey backwater houseboat stay, a student excursion, or a weekend corporate retreat into Wayanad, every route is tailored around your departure dates and travel comfort."
+    ],
+    "whyVisitIntro": "Kerala packs misty mountain stations, spice forests, backwater lagoons, heritage ports, and Arabian Sea beaches into easy scenic drives — ideal for families, couples, and group tours year-round.",
+    "highlights": [
+      "Munnar & Wayanad misty tea plantations, valleys, and cool mountain resorts",
+      "Private Alleppey & Kumarakom houseboat cruises along peaceful backwater canals",
+      "Thekkady wildlife reserves, spice gardens, and Athirappilly rainforest waterfalls",
+      "Fort Kochi coastal heritage trails, Varkala cliffside views, and Kovalam beaches",
+      "Family holidays, honeymoon retreats, student tours, and corporate offsites with private cabs"
+    ],
+    "attractions": [
+      {
+        "name": "Munnar",
+        "description": "High-altitude tea estates, Eravikulam slopes, Mattupetty Dam, and misty mountain viewpoints ideal for families and honeymooners."
+      },
+      {
+        "name": "Wayanad",
+        "description": "Minutes up the Thamarassery Ghat from Kozhikode — coffee plantations, Banasura Sagar Dam, Pookode Lake, and tranquil forest stays."
+      },
+      {
+        "name": "Alleppey & Kumarakom",
+        "description": "Traditional private houseboats, Vembanad Lake resorts, and serene village canal cruises with authentic Kerala cuisine."
+      },
+      {
+        "name": "Thekkady",
+        "description": "Cardamom hills, fragrant spice plantations, and Periyar boat safaris surrounded by evergreen Western Ghats forest."
+      },
+      {
+        "name": "Kochi, Athirappilly, Varkala & Kovalam",
+        "description": "From Athirappilly's thundering cascades and Fort Kochi's historic streets to dramatic red cliffs in Varkala and calm bays in Kovalam."
+      }
+    ],
+    "sampleItineraries": [
+      {
+        "title": "Wayanad Refreshing Escape",
+        "duration": "2 Nights / 3 Days",
+        "summary": "Direct pickup from Kozhikode or Thamarassery via Thamarassery Churam covering Pookode Lake, Banasura Sagar, tea trails, and plantation resort stay."
+      },
+      {
+        "title": "Classic Kerala Hills & Backwaters",
+        "duration": "4 Nights / 5 Days",
+        "summary": "Two nights in Munnar tea gardens, one night in Thekkady spice country, and one night aboard a private Alleppey houseboat before Kochi drop."
+      },
+      {
+        "title": "Grand Kerala Coast-to-Hills Circuit",
+        "duration": "6 Nights / 7 Days",
+        "summary": "Athirappilly waterfalls, Munnar, Thekkady, Alleppey houseboat or Kumarakom resort, plus relaxing beach days in Varkala or Kovalam."
+      }
+    ],
+    "pickupAndDeparture": "Flexible pickups from Kozhikode (Calicut), Thamarassery, Calicut International Airport (CCJ), Cochin International Airport (COK), Ernakulam Junction, or Trivandrum via sedan, Innova, Tempo Traveller, or tourist coach.",
+    "travelTips": [
+      "Book Alleppey houseboats and Munnar valley-view stays early during October–January and school holiday weeks.",
+      "Pack a light sweater or jacket for cool evenings in Munnar and Wayanad, even during warmer coastal months.",
+      "Choose private day-cruising shikaras or Kumarakom lakeside resorts if guests prefer sleeping on solid ground instead of an anchored boat."
+    ],
+    "bestTimeToVisit": "October to March offers crisp cool weather across hills and backwaters; April–May brings pleasant family vacations in Munnar and Wayanad; June–September showcases lush monsoon waterfalls and quiet wellness retreats.",
+    "whyTravelWithUs": "Headquartered on Ram Mohan Road in Calicut (Kozhikode) with our branch in Thamarassery, our team knows Kerala's roads, drivers, resorts, and houseboat operators firsthand — ensuring smooth logistics and personal WhatsApp support throughout your journey.",
+    "faqs": [
+      {
+        "question": "Can we start a Kerala tour package from Kozhikode (Calicut) or Thamarassery?",
+        "answer": "Yes. We arrange private pickups from Kozhikode city, Calicut International Airport (CCJ), Thamarassery, Cochin, or Trivandrum depending on your preferred route."
+      },
+      {
+        "question": "Do you offer both Kerala family tour packages and honeymoon packages?",
+        "answer": "Yes. We customize pacing, resort choices, and vehicle sizes separately for families with children/seniors, honeymoon couples, student groups, and corporate teams."
+      }
+    ],
+    "relatedDestinationSlugs": ["goa", "kashmir", "bali"],
+    "relatedPackageSlugs": [
+      "kerala-family-tour-package-munnar-thekkady-alleppey",
+      "munnar-wayanad-honeymoon-escape",
+      "alleppey-kumarakom-houseboat-retreat"
+    ],
+    "seo": {
+      "title": "Kerala Tour Packages from Calicut & Kozhikode | Joshy Travels",
+      "description": "Custom Kerala tour packages, Wayanad & Munnar trips, Kerala honeymoon & family holidays, and Alleppey houseboats arranged by Joshy Tours & Travels LLP in Kozhikode (Calicut).",
+      "primaryKeyword": "Kerala tour packages",
+      "secondaryKeywords": [
+        "Kerala family tour packages",
+        "Kerala honeymoon packages",
+        "Wayanad tour packages",
+        "Munnar tour packages",
+        "Kerala houseboat packages"
+      ],
+      "noIndex": false,
+      "noFollow": false
+    },
+    "featured": true,
+    "published": true,
+    "createdAt": "2026-12-24T06:30:00.000Z",
+    "updatedAt": "2026-12-24T06:30:00.000Z"
+  },
+  {
     "id": "malaysia",
     "slug": "malaysia",
     "name": "Malaysia",

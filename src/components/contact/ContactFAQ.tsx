@@ -3,40 +3,37 @@
 import { useState } from "react";
 import { Plus, Minus } from "lucide-react";
 
-interface FAQItem {
+export interface SimpleFaqItem {
+  id?: string;
   question: string;
   answer: string;
 }
 
-const FAQS: FAQItem[] = [
+const DEFAULT_FAQS: SimpleFaqItem[] = [
   {
+    id: "default-1",
     question: "How does Joshy Travels customize private itineraries?",
     answer:
-      "Every custom trip begins with a 1-on-1 consultation where we learn your travel pace, preferred hotel categories, dining preferences, and specific bucket-list highlights. We then curate a personalized day-by-day itinerary with verified local partners, luxury transfers, and curated excursions before finalizing reservations.",
-  },
-  {
-    question: "What is your booking timeline and payment structure?",
-    answer:
-      "For international departures and peak-season vacations, we recommend starting consultations 6–12 weeks prior to travel to secure optimal flight connections and preferred room categories. We offer transparent payment milestones: an initial deposit upon itinerary confirmation, followed by balanced stage payments as flight tickets and hotel bookings are issued.",
-  },
-  {
-    question: "Do you handle visa documentation and flight ticket bookings?",
-    answer:
-      "Yes. Our end-to-end service covers international and domestic flight ticketing (including seat selection, meal requests, and baggage allowances) alongside meticulous visa assistance — including document checklists, appointment scheduling, and application guidance for Schengen, UK, US, UAE, and Asian destinations.",
-  },
-  {
-    question: "What assistance do we receive while we are actively traveling?",
-    answer:
-      "You receive 24/7 dedicated concierge coordination. Our travel coordinators (including Joby, Akhil, and team) remain directly accessible via WhatsApp and telephone to manage schedule adjustments, flight notifications, hotel check-in coordination, or any on-ground requirement that may arise.",
-  },
-  {
-    question: "Can you organize group tours, school excursions, or corporate retreats?",
-    answer:
-      "Yes. We specialize in group logistics with dedicated tour coordinators on-ground, safe charter transportation, verified stays, and customized group meal arrangements — maintaining the same rigorous standards of safety, quality, and hospitality experienced on our private tours.",
+      "Every custom trip begins with a 1-on-1 consultation where we learn your travel pace, preferred hotel categories, dining preferences, and highlights. We then curate a personalized day-by-day itinerary with verified local partners and comfortable transfers.",
   },
 ];
 
-export default function ContactFAQ() {
+interface ContactFAQProps {
+  faqs?: SimpleFaqItem[];
+  eyebrow?: string;
+  headingPrefix?: string;
+  headingAccent?: string;
+  subtitle?: string;
+}
+
+export default function ContactFAQ({
+  faqs = DEFAULT_FAQS,
+  eyebrow = "Common Inquiries",
+  headingPrefix = "Frequently Asked",
+  headingAccent = "Questions",
+  subtitle = "Everything you need to know about planning, booking, and traveling with Joshy Tours & Travels LLP.",
+}: ContactFAQProps) {
+  const items = faqs.length > 0 ? faqs : DEFAULT_FAQS;
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const toggleFAQ = (index: number) => {
@@ -50,23 +47,25 @@ export default function ContactFAQ() {
           <div className="flex items-center gap-3 mb-4">
             <span className="h-px w-8 bg-gold" />
             <span className="text-xs uppercase tracking-[0.25em] text-gold font-medium">
-              Common Inquiries
+              {eyebrow}
             </span>
           </div>
           <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
-            Frequently Asked{" "}
-            <span className="text-gold font-serif italic font-normal">Questions</span>
+            {headingPrefix}{" "}
+            <span className="text-gold font-serif italic font-normal">
+              {headingAccent}
+            </span>
           </h2>
           <p className="mt-4 text-white/60 text-sm sm:text-base font-light">
-            Everything you need to know about planning, booking, and traveling with Joshy Travels.
+            {subtitle}
           </p>
         </div>
 
         <div className="divide-y divide-white/10 border-y border-white/10">
-          {FAQS.map((faq, index) => {
+          {items.map((faq, index) => {
             const isOpen = openIndex === index;
             return (
-              <div key={index} className="transition-colors duration-200">
+              <div key={faq.id || index} className="transition-colors duration-200">
                 <button
                   type="button"
                   onClick={() => toggleFAQ(index)}
@@ -83,7 +82,11 @@ export default function ContactFAQ() {
                         : "border-white/20 text-white/60 group-hover:border-gold group-hover:text-gold"
                     }`}
                   >
-                    {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+                    {isOpen ? (
+                      <Minus className="w-4 h-4" />
+                    ) : (
+                      <Plus className="w-4 h-4" />
+                    )}
                   </div>
                 </button>
 
@@ -100,4 +103,3 @@ export default function ContactFAQ() {
     </section>
   );
 }
-

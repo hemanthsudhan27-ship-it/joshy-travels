@@ -2,6 +2,8 @@ import { NextResponse } from 'next/server'
 import { ADMIN_NO_STORE_HEADERS, getAuthenticatedAdmin, isSameOriginRequest } from '@/lib/auth'
 import { readJsonData, saveJsonData } from '@/lib/github'
 import { sanitizeCommitMessage, sanitizeString, validateDestinationInput, ValidationError } from '@/lib/validation'
+import { revalidateCmsContent } from '@/lib/cms/revalidate'
+import { recordSlugChangeRedirect } from '@/lib/seo/redirects'
 import defaultDestinations from '@/data/destinations.json'
 import type { DestinationGuide } from '@/data/destinationsData'
 
@@ -62,6 +64,11 @@ export async function POST(req: Request) {
       sanitizeCommitMessage(`admin(destinations): add destination guide ${newDest.slug}`)
     )
 
+    revalidateCmsContent(
+      ['destinations', 'seo'],
+      ['/', '/destinations', '/packages', `/destinations/${newDest.slug}`]
+    )
+
     return NextResponse.json({ success: true, item: newDest }, { headers: ADMIN_NO_STORE_HEADERS })
   } catch (error) {
     if (error instanceof ValidationError) {
@@ -108,7 +115,20 @@ export async function PUT(req: Request) {
       return NextResponse.json({ error: 'Destination not found' }, { status: 404, headers: ADMIN_NO_STORE_HEADERS })
     }
 
-    const updatedItem = validateDestinationInput(rawBody, currentList[index])
+    const prevItem = currentList[index]
+    const updatedItem = validateDestinationInput(rawBody, prevItem)
+
+    // Ensure updated slug doesn't collide with another destination
+    if (
+      updatedItem.slug !== prevItem.slug &&
+      currentList.some((d, idx) => idx !== index && d.slug === updatedItem.slug)
+    ) {
+      return NextResponse.json(
+        { error: 'Another destination already uses this slug.' },
+        { status: 400, headers: ADMIN_NO_STORE_HEADERS }
+      )
+    }
+
     currentList[index] = updatedItem
     await saveJsonData(
       FILE_PATH,
@@ -116,7 +136,30 @@ export async function PUT(req: Request) {
       sanitizeCommitMessage(`admin(destinations): update destination guide ${updatedItem.slug}`)
     )
 
-    return NextResponse.json({ success: true, item: updatedItem }, { headers: ADMIN_NO_STORE_HEADERS })
+    let createdRedirect = false
+    if (prevItem.published !== false && prevItem.slug !== updatedItem.slug) {
+      createdRedirect = await recordSlugChangeRedirect(
+        `/destinations/${prevItem.slug}`,
+        `/destinations/${updatedItem.slug}`,
+        `Destination slug renamed (${prevItem.slug} -> ${updatedItem.slug})`
+      )
+    }
+
+    revalidateCmsContent(
+      ['destinations', 'redirects', 'seo'],
+      [
+        '/',
+        '/destinations',
+        '/packages',
+        `/destinations/${prevItem.slug}`,
+        `/destinations/${updatedItem.slug}`,
+      ]
+    )
+
+    return NextResponse.json(
+      { success: true, item: updatedItem, createdRedirect },
+      { headers: ADMIN_NO_STORE_HEADERS }
+    )
   } catch (error) {
     if (error instanceof ValidationError) {
       return NextResponse.json({ error: error.message }, { status: 400, headers: ADMIN_NO_STORE_HEADERS })
@@ -155,6 +198,9 @@ export async function DELETE(req: Request) {
       FILE_PATH,
       defaultDestinations as DestinationGuide[]
     )
+    const deleted = currentList.find(
+      (d) => (id && d.id === id) || (slug && d.slug === slug)
+    )
     const filteredList = currentList.filter(
       (d) => (id ? d.id !== id : true) && (slug ? d.slug !== slug : true)
     )
@@ -168,6 +214,17 @@ export async function DELETE(req: Request) {
       filteredList,
       sanitizeCommitMessage(`admin(destinations): delete destination ${id || slug}`)
     )
+
+    revalidateCmsContent(
+      ['destinations', 'seo'],
+      [
+        '/',
+        '/destinations',
+        '/packages',
+        deleted ? `/destinations/${deleted.slug}` : '',
+      ]
+    )
+
     return NextResponse.json(
       { success: true, message: 'Destination deleted successfully' },
       { headers: ADMIN_NO_STORE_HEADERS }

@@ -1,0 +1,82 @@
+{
+  "legalName": "Joshy Tours & Travels LLP",
+  "displayName": "Joshy Travels",
+  "alternateName": "Joshy Tours & Travels",
+  "description": "Based in Kozhikode (Calicut) with a branch in Thamarassery, Joshy Tours & Travels LLP specializes in Kerala tour packages, family vacations, honeymoon holidays, corporate tours, student excursions, vehicle rentals, flight booking, and international custom itineraries.",
+  "logo": "/images/logo.png",
+  "primaryPhone": "+91 7592 010 022",
+  "additionalPhones": [
+    "+91 9447 393 735",
+    "+91 9895 945 003",
+    "+91 7592 010 015"
+  ],
+  "whatsappNumber": "917592010022",
+  "whatsappDisplay": "+91 7592 010 022",
+  "email": "enquiry@jjtravels.com",
+  "websiteUrl": "https://joshytravels.com",
+  "servicesOffered": [
+    "Customized Tour Packages",
+    "Domestic and International Tours",
+    "All Types of Vehicle Rentals",
+    "Flights to Anywhere",
+    "Hotel and Resort Bookings",
+    "Students Tour Packages",
+    "Pilgrim Packages",
+    "Honeymoon Packages"
+  ],
+  "socialProfiles": {
+    "facebook": "",
+    "instagram": "",
+    "youtube": "",
+    "linkedin": ""
+  },
+  "branches": [
+    {
+      "id": "branch-calicut-ho",
+      "name": "Head Office — Kozhikode (Calicut)",
+      "isHeadOffice": true,
+      "addressLine": "Ground Floor, Mass Tower, Behind Arya Samaj Mandir, Ram Mohan Road",
+      "locality": "Kozhikode (Calicut)",
+      "region": "Kerala",
+      "postalCode": "673004",
+      "country": "India",
+      "phones": [
+        "+91 7592 010 022",
+        "+91 9447 393 735",
+        "+91 9895 945 003",
+        "+91 7592 010 015"
+      ],
+      "whatsapp": "+91 7592 010 022",
+      "email": "enquiry@jjtravels.com",
+      "openingHours": "Mo-Sa 09:00-20:00",
+      "holidayHours": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Mass+Tower+Ram+Mohan+Road+Kozhikode+673004",
+      "googleBusinessProfileUrl": "",
+      "active": true,
+      "updatedAt": "2026-12-24T06:30:00.000Z"
+    },
+    {
+      "id": "branch-thamarassery",
+      "name": "Branch — Thamarassery",
+      "isHeadOffice": false,
+      "addressLine": "Crown Plaza Building, Chungam",
+      "locality": "Thamarassery, Kozhikode",
+      "region": "Kerala",
+      "postalCode": "673573",
+      "country": "India",
+      "phones": [
+        "+91 7592 010 022",
+        "+91 7592 010 015"
+      ],
+      "whatsapp": "+91 7592 010 022",
+      "email": "enquiry@jjtravels.com",
+      "openingHours": "Mo-Sa 09:00-20:00",
+      "holidayHours": "",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Crown+Plaza+Building+Chungam+Thamarassery+Kozhikode",
+      "googleBusinessProfileUrl": "",
+      "active": true,
+      "updatedAt": "2026-12-24T06:30:00.000Z"
+    }
+  ],
+  "updatedAt": "2026-12-24T06:30:00.000Z"
+}

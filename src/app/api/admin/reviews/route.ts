@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server'
 import { ADMIN_NO_STORE_HEADERS, getAuthenticatedAdmin, isSameOriginRequest } from '@/lib/auth'
 import { readJsonData, saveJsonData } from '@/lib/github'
 import { sanitizeCommitMessage, sanitizeString, validateReviewInput, ValidationError } from '@/lib/validation'
+import { revalidateCmsContent } from '@/lib/cms/revalidate'
 import defaultReviews from '@/data/reviews.json'
 
 const FILE_PATH = 'src/data/reviews.json'
@@ -49,6 +50,7 @@ export async function POST(req: Request) {
       updatedList,
       sanitizeCommitMessage(`admin(reviews): add review ${newReview.id}`)
     )
+    revalidateCmsContent(['reviews'], ['/reviews'])
 
     return NextResponse.json({ success: true, item: newReview }, { headers: ADMIN_NO_STORE_HEADERS })
   } catch (error) {
@@ -97,6 +99,7 @@ export async function PUT(req: Request) {
       currentList,
       sanitizeCommitMessage(`admin(reviews): update review ${updatedItem.id}`)
     )
+    revalidateCmsContent(['reviews'], ['/reviews'])
 
     return NextResponse.json({ success: true, item: updatedItem }, { headers: ADMIN_NO_STORE_HEADERS })
   } catch (error) {
@@ -141,6 +144,7 @@ export async function DELETE(req: Request) {
       filteredList,
       sanitizeCommitMessage(`admin(reviews): delete review ${id}`)
     )
+    revalidateCmsContent(['reviews'], ['/reviews'])
     return NextResponse.json(
       { success: true, message: 'Review deleted successfully' },
       { headers: ADMIN_NO_STORE_HEADERS }

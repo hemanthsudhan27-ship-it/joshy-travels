@@ -1,0 +1,211 @@
+{
+  "siteUrl": "https://joshytravels.com",
+  "siteName": "Joshy Tours & Travels LLP",
+  "defaultOgImage": "/images/hero/hero-hd.jpg",
+  "googleSiteVerification": "",
+  "gaMeasurementId": "",
+  "updatedAt": "2026-12-24T06:30:00.000Z",
+  "pages": [
+    {
+      "pageKey": "home",
+      "pageName": "Homepage",
+      "path": "/",
+      "updatedAt": "2026-12-24T06:30:00.000Z",
+      "seo": {
+        "title": "Joshy Tours & Travels LLP | Travel Agency in Kozhikode (Calicut) & Kerala Tour Packages",
+        "description": "Trusted travel agency in Kozhikode (Calicut) and Thamarassery. Book custom Kerala tour packages, family holidays, honeymoon trips, group & student tours, vehicle rentals, and flights.",
+        "primaryKeyword": "Kozhikode travel agency",
+        "secondaryKeywords": [
+          "Calicut travel agency",
+          "Best travel agency in Kozhikode",
+          "Kerala tour packages",
+          "Tour operators in Kozhikode"
+        ],
+        "ogTitle": "Joshy Tours & Travels LLP — Travel Agency in Kozhikode (Calicut)",
+        "ogDescription": "Curated Kerala and international tour packages, custom family holidays, corporate tours, vehicle rentals, and flight ticketing from Calicut and Thamarassery.",
+        "ogImage": "/images/hero/hero-hd.jpg",
+        "noIndex": false,
+        "noFollow": false
+      }
+    },
+    {
+      "pageKey": "destinations",
+      "pageName": "Destinations Listing",
+      "path": "/destinations",
+      "updatedAt": "2026-12-24T06:30:00.000Z",
+      "seo": {
+        "title": "Domestic & International Tour Destinations from Calicut | Joshy Travels",
+        "description": "Explore Kerala tour packages, Kashmir, Leh Ladakh, Goa, Malaysia, Thailand, Bali, and Nepal trips tailored from Kozhikode (Calicut) by Joshy Tours & Travels LLP.",
+        "primaryKeyword": "Tour packages from Calicut",
+        "secondaryKeywords": [
+          "Kerala tour packages",
+          "International tour packages from Kozhikode"
+        ],
+        "ogImage": "/images/destinations/malaysia.jpg",
+        "noIndex": false,
+        "noFollow": false
+      }
+    },
+    {
+      "pageKey": "packages",
+      "pageName": "Tour Packages Catalog",
+      "path": "/packages",
+      "updatedAt": "2026-12-24T06:30:00.000Z",
+      "seo": {
+        "title": "Kerala & International Tour Packages from Kozhikode (Calicut) | Joshy Travels",
+        "description": "Browse Kerala family tour packages, Munnar & Wayanad trips, honeymoon packages, Kerala houseboat stays, student tours, and international holidays from Calicut.",
+        "primaryKeyword": "Kerala tour packages",
+        "secondaryKeywords": [
+          "Kerala holiday packages",
+          "Kerala family tour packages",
+          "Kerala honeymoon packages",
+          "Student tour packages from Calicut"
+        ],
+        "ogImage": "/images/packages/bali-hd.jpg",
+        "noIndex": false,
+        "noFollow": false
+      }
+    },
+    {
+      "pageKey": "services",
+      "pageName": "Services",
+      "path": "/services",
+      "updatedAt": "2026-12-24T06:30:00.000Z",
+      "seo": {
+        "title": "Travel Services, Vehicle Rentals & Flight Booking in Kozhikode | Joshy Travels",
+        "description": "Complete travel services in Calicut (Kozhikode): customized tour packages, vehicle rentals, domestic & international flight booking, hotel stays, student, pilgrim & honeymoon tours.",
+        "primaryKeyword": "Vehicle rental services in Calicut",
+        "secondaryKeywords": [
+          "Flight booking services in Kozhikode",
+          "Corporate tours from Kozhikode",
+          "Student tour packages from Calicut"
+        ],
+        "ogImage": "/images/services/flight-hd.jpg",
+        "noIndex": false,
+        "noFollow": false
+      }
+    },
+    {
+      "pageKey": "guides",
+      "pageName": "Travel Guides & Blog",
+      "path": "/guides",
+      "updatedAt": "2026-12-24T06:30:00.000Z",
+      "seo": {
+        "title": "Kerala & Travel Planning Guides from Calicut | Joshy Tours & Travels LLP",
+        "description": "Practical travel planning guides on Kerala family itineraries, Wayanad weekend trips from Kozhikode, Munnar seasons, houseboat stays, and international departures from Calicut Airport.",
+        "primaryKeyword": "Wayanad tour packages",
+        "secondaryKeywords": [
+          "Munnar tour packages",
+          "Kerala houseboat packages"
+        ],
+        "ogImage": "/images/about/about-hero-hd.jpg",
+        "noIndex": false,
+        "noFollow": false
+      }
+    },
+    {
+      "pageKey": "about",
+      "pageName": "About Us",
+      "path": "/about",
+      "updatedAt": "2026-12-24T06:30:00.000Z",
+      "seo": {
+        "title": "About Joshy Tours & Travels LLP | Best Travel Agency in Calicut (Kozhikode)",
+        "description": "Based in Calicut with a branch in Thamarassery, Joshy Tours & Travels LLP plans family vacations, corporate tours, retreats, and custom domestic & international holidays.",
+        "primaryKeyword": "Best travel agency in Calicut",
+        "secondaryKeywords": [
+          "Calicut travel agency",
+          "Travel agency in Thamarassery"
+        ],
+        "ogImage": "/images/about/about-hero-hd.jpg",
+        "noIndex": false,
+        "noFollow": false
+      }
+    },
+    {
+      "pageKey": "contact",
+      "pageName": "Contact Us",
+      "path": "/contact",
+      "updatedAt": "2026-12-24T06:30:00.000Z",
+      "seo": {
+        "title": "Contact Joshy Tours & Travels LLP | Kozhikode & Thamarassery Offices",
+        "description": "Visit our Head Office at Mass Tower, Ram Mohan Road, Kozhikode (Calicut – 04) or our Branch at Chungam, Thamarassery. Call or WhatsApp +91 7592 010 022.",
+        "primaryKeyword": "Travel agency in Thamarassery",
+        "secondaryKeywords": [
+          "Kozhikode travel agency contact",
+          "Calicut travel agency phone number"
+        ],
+        "ogImage": "/images/hero/hero-hd.jpg",
+        "noIndex": false,
+        "noFollow": false
+      }
+    },
+    {
+      "pageKey": "reviews",
+      "pageName": "Client Reviews",
+      "path": "/reviews",
+      "updatedAt": "2026-12-24T06:30:00.000Z",
+      "seo": {
+        "title": "Traveller Reviews & Testimonials | Joshy Tours & Travels LLP Calicut",
+        "description": "Read guest feedback and journey stories from families, honeymooners, and groups traveling with Joshy Tours & Travels LLP.",
+        "primaryKeyword": "Best travel agency in Kozhikode",
+        "secondaryKeywords": [],
+        "ogImage": "/images/hero/hero-hd.jpg",
+        "noIndex": false,
+        "noFollow": false
+      }
+    },
+    {
+      "pageKey": "gallery",
+      "pageName": "Visual Gallery",
+      "path": "/gallery",
+      "updatedAt": "2026-12-24T06:30:00.000Z",
+      "seo": {
+        "title": "Travel Photo Gallery | Joshy Tours & Travels LLP",
+        "description": "Browse visual travel moments across destinations, resorts, and memorable holidays curated by Joshy Tours & Travels LLP.",
+        "primaryKeyword": "Kerala holiday packages",
+        "secondaryKeywords": [],
+        "ogImage": "/images/packages/switzerland-hd.jpg",
+        "noIndex": false,
+        "noFollow": false
+      }
+    }
+  ],
+  "media": [
+    {
+      "url": "/images/hero/hero-hd.jpg",
+      "alt": "Mountain sunset panorama inspiring curated travel from Kozhikode with Joshy Tours & Travels LLP",
+      "caption": "Homepage desktop hero photograph",
+      "width": 1376,
+      "height": 768,
+      "usedIn": ["/", "/contact"],
+      "updatedAt": "2026-12-24T06:30:00.000Z"
+    },
+    {
+      "url": "/images/hero/hero-hd-mobile.png",
+      "alt": "Traveller overlooking alpine valley portrait hero for mobile visitors",
+      "caption": "Homepage mobile portrait hero photograph",
+      "width": 941,
+      "height": 1672,
+      "usedIn": ["/"],
+      "updatedAt": "2026-12-24T06:30:00.000Z"
+    },
+    {
+      "url": "/images/packages/bali-hd.jpg",
+      "alt": "Lush tropical resort landscape representing curated holiday packages from Calicut",
+      "caption": "Packages & Kerala getaway highlight image",
+      "width": 1600,
+      "height": 1067,
+      "usedIn": ["/packages", "/destinations/kerala", "/destinations/bali"],
+      "updatedAt": "2026-12-24T06:30:00.000Z"
+    },
+    {
+      "url": "/images/services/hotel-hd.jpg",
+      "alt": "Handpicked luxury resort stay booked by Joshy Tours & Travels in Kerala and worldwide",
+      "caption": "Hotel and resort stays showcase",
+      "width": 1600,
+      "height": 1067,
+      "usedIn": ["/services", "/packages"],
+      "updatedAt": "2026-12-24T06:30:00.000Z"
+    }
+  ]
+}

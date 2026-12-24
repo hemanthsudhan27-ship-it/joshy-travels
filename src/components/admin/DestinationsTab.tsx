@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   Plus,
   Pencil,
@@ -15,7 +16,9 @@ import {
   MapPin,
   Star,
   Eye,
+  ExternalLink,
 } from "lucide-react";
+import SeoSnippetPreview from "@/components/admin/SeoSnippetPreview";
 import {
   DEFAULT_WHY_TRAVEL_WITH_US,
   type DestinationGuide,
@@ -43,12 +46,7 @@ export default function DestinationsTab() {
   const [newHighlight, setNewHighlight] = useState("");
   const [newGalleryUrl, setNewGalleryUrl] = useState("");
 
-  useEffect(() => {
-    fetchDestinations();
-  }, []);
-
   const fetchDestinations = async () => {
-    setLoading(true);
     try {
       const res = await fetch("/api/admin/destinations");
       const json = await res.json();
@@ -59,6 +57,24 @@ export default function DestinationsTab() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/admin/destinations")
+      .then((res) => res.json())
+      .then((json) => {
+        if (active && json.items) setDestinations(json.items);
+      })
+      .catch(() => {
+        if (active) setStatus({ type: "error", text: "Failed to load destinations" });
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const handleStartCreate = () => {
     setIsNew(true);
@@ -386,9 +402,15 @@ export default function DestinationsTab() {
               </div>
 
               <div className="pt-4 border-t border-white/10 flex items-center justify-between gap-2">
-                <span className="text-[10px] text-white/40 font-mono truncate">
-                  /destinations/{dest.slug}
-                </span>
+                <Link
+                  href={`/admin/preview/destinations/${dest.slug}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[10px] text-white/60 hover:text-gold font-mono truncate inline-flex items-center gap-1"
+                >
+                  <ExternalLink className="w-3 h-3 shrink-0" />
+                  <span className="truncate">/destinations/{dest.slug}</span>
+                </Link>
 
                 <div className="flex items-center gap-2 shrink-0">
                   <button
@@ -611,6 +633,18 @@ export default function DestinationsTab() {
                       placeholder="/images/packages/..."
                       className="w-full px-3.5 py-2 rounded-lg bg-white/[0.04] border border-white/15 text-white text-xs font-mono focus:outline-none focus:border-gold"
                     />
+                    <input
+                      type="text"
+                      value={editingDest.imageAlt || ""}
+                      onChange={(e) =>
+                        setEditingDest({
+                          ...editingDest,
+                          imageAlt: e.target.value,
+                        })
+                      }
+                      placeholder="Cover image descriptive alt text (SEO)"
+                      className="w-full px-3.5 py-2 rounded-lg bg-white/[0.04] border border-white/15 text-white text-xs focus:outline-none focus:border-gold"
+                    />
                     <label className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs text-white cursor-pointer transition-colors">
                       {uploadingImage ? (
                         <Loader2 className="w-3.5 h-3.5 animate-spin text-gold" />
@@ -796,6 +830,84 @@ export default function DestinationsTab() {
                   className="w-full px-3.5 py-2.5 rounded-lg bg-white/[0.04] border border-white/15 text-white text-base sm:text-sm focus:outline-none focus:border-gold"
                 />
               </div>
+
+              {/* Pickup, Travel Tips & Linked Packages */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-[11px] uppercase tracking-wider text-white/70 mb-1.5 font-medium">
+                    Pickup &amp; Departure Logistics (Optional)
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={editingDest.pickupAndDeparture || ""}
+                    onChange={(e) =>
+                      setEditingDest({
+                        ...editingDest,
+                        pickupAndDeparture: e.target.value,
+                      })
+                    }
+                    placeholder="e.g. Pickup from Kozhikode (Calicut), Calicut Airport (CCJ), or Cochin."
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-white/[0.04] border border-white/15 text-white text-xs focus:outline-none focus:border-gold"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-[11px] uppercase tracking-wider text-white/70 mb-1.5 font-medium">
+                    Travel Tips (One per line)
+                  </label>
+                  <textarea
+                    rows={2}
+                    value={(editingDest.travelTips || []).join("\n")}
+                    onChange={(e) =>
+                      setEditingDest({
+                        ...editingDest,
+                        travelTips: e.target.value
+                          .split("\n")
+                          .map((s) => s.trim())
+                          .filter(Boolean),
+                      })
+                    }
+                    placeholder="Book early during holiday seasons..."
+                    className="w-full px-3.5 py-2.5 rounded-lg bg-white/[0.04] border border-white/15 text-white text-xs focus:outline-none focus:border-gold"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-[11px] uppercase tracking-wider text-white/70 mb-1.5 font-medium">
+                  Related Tour Package Slugs (Comma-separated)
+                </label>
+                <input
+                  type="text"
+                  value={(editingDest.relatedPackageSlugs || []).join(", ")}
+                  onChange={(e) =>
+                    setEditingDest({
+                      ...editingDest,
+                      relatedPackageSlugs: e.target.value
+                        .split(",")
+                        .map((s) => s.trim())
+                        .filter(Boolean),
+                    })
+                  }
+                  placeholder="kerala-family-tour-package-munnar-thekkady-alleppey"
+                  className="w-full px-3.5 py-2 rounded-lg bg-white/[0.04] border border-white/15 text-white text-xs font-mono focus:outline-none focus:border-gold"
+                />
+              </div>
+
+              {/* Destination SEO Overrides & Snippet Preview */}
+              <SeoSnippetPreview
+                seo={editingDest.seo || {}}
+                onChange={(nextSeo) =>
+                  setEditingDest({ ...editingDest, seo: nextSeo })
+                }
+                fallbackTitle={`${editingDest.name || "Destination"} Tour Packages & Guide | Joshy Travels`}
+                fallbackDescription={
+                  editingDest.introSummary ||
+                  editingDest.tagline ||
+                  "Explore custom tour packages by Joshy Tours & Travels LLP."
+                }
+                urlPath={`/destinations/${editingDest.slug || "destination"}`}
+              />
 
               {/* Featured & Published Toggles */}
               <div className="flex flex-wrap items-center gap-6 p-4 rounded-xl bg-white/[0.02] border border-white/10">

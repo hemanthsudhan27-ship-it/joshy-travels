@@ -1,6 +1,7 @@
 import type { DestinationCategory, DestinationGuide } from '@/types/destination'
 import type { EnquiryStatus } from '@/types/enquiry'
 import type { GalleryItem } from '@/data/galleryData'
+import type { SeoOverrideFields } from '@/types/seo'
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const SLUG_REGEX = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
@@ -365,17 +366,78 @@ export function validateDestinationInput(
         .slice(0, 20)
     : existing?.galleryImages || []
 
+  const now = new Date().toISOString()
+  const rawSeo = isPlainObject(body.seo) ? body.seo : existing?.seo
+  let seo: SeoOverrideFields | undefined
+  if (rawSeo) {
+    let canonicalUrl: string | undefined
+    if (typeof rawSeo.canonicalUrl === 'string' && rawSeo.canonicalUrl.trim()) {
+      const c = rawSeo.canonicalUrl.trim().slice(0, 500)
+      if ((c.startsWith('/') && !c.startsWith('//')) || /^https?:\/\//i.test(c)) {
+        canonicalUrl = sanitizeHref(c, '')
+      }
+    }
+    seo = {
+      title: sanitizeString(rawSeo.title, 140) || undefined,
+      description: sanitizeString(rawSeo.description, 320) || undefined,
+      primaryKeyword: sanitizeString(rawSeo.primaryKeyword, 120) || undefined,
+      secondaryKeywords: Array.isArray(rawSeo.secondaryKeywords)
+        ? sanitizeStringArray(rawSeo.secondaryKeywords, 15, 80)
+        : existing?.seo?.secondaryKeywords || [],
+      canonicalUrl: canonicalUrl || undefined,
+      ogTitle: sanitizeString(rawSeo.ogTitle, 140) || undefined,
+      ogDescription: sanitizeString(rawSeo.ogDescription, 320) || undefined,
+      ogImage: sanitizeImageSrc(rawSeo.ogImage, '') || undefined,
+      noIndex: typeof rawSeo.noIndex === 'boolean' ? rawSeo.noIndex : Boolean(existing?.seo?.noIndex),
+      noFollow: typeof rawSeo.noFollow === 'boolean' ? rawSeo.noFollow : Boolean(existing?.seo?.noFollow),
+      updatedAt: now,
+    }
+  }
+
+  const attractions = Array.isArray(body.attractions)
+    ? body.attractions.slice(0, 20).reduce<NonNullable<DestinationGuide['attractions']>>((acc, a) => {
+        if (!isPlainObject(a)) return acc
+        const attrName = sanitizeString(a.name, 140)
+        const attrDesc = sanitizeString(a.description, 800)
+        if (attrName && attrDesc) acc.push({ name: attrName, description: attrDesc })
+        return acc
+      }, [])
+    : existing?.attractions
+
+  const sampleItineraries = Array.isArray(body.sampleItineraries)
+    ? body.sampleItineraries.slice(0, 12).reduce<NonNullable<DestinationGuide['sampleItineraries']>>((acc, it) => {
+        if (!isPlainObject(it)) return acc
+        const title = sanitizeString(it.title, 160)
+        const duration = sanitizeString(it.duration, 80)
+        const summary = sanitizeString(it.summary, 1200)
+        if (title && summary) acc.push({ title, duration, summary })
+        return acc
+      }, [])
+    : existing?.sampleItineraries
+
+  const faqs = Array.isArray(body.faqs)
+    ? body.faqs.slice(0, 20).reduce<NonNullable<DestinationGuide['faqs']>>((acc, f) => {
+        if (!isPlainObject(f)) return acc
+        const question = sanitizeString(f.question, 300)
+        const answer = sanitizeString(f.answer, 2000)
+        if (question && answer) acc.push({ question, answer })
+        return acc
+      }, [])
+    : existing?.faqs
+
   return {
     id: existing ? existing.id : sanitizeId(body.id, 'dest'),
     slug,
     name,
     countryOrRegion: sanitizeString(body.countryOrRegion, 120, existing?.countryOrRegion || ''),
+    stateOrRegion: sanitizeString(body.stateOrRegion, 120, existing?.stateOrRegion || '') || undefined,
     duration: sanitizeString(body.duration, 80, existing?.duration || ''),
     tagline: sanitizeString(body.tagline, 300, existing?.tagline || ''),
     category,
     categoryLabel:
       category === 'domestic' ? 'Domestic India Tours' : 'International Tours',
     coverImage,
+    imageAlt: sanitizeString(body.imageAlt, 220, existing?.imageAlt || `${name} tour destination`) || undefined,
     galleryImages,
     introSummary: sanitizeString(body.introSummary, 1000, existing?.introSummary || ''),
     overviewParagraphs: Array.isArray(body.overviewParagraphs)
@@ -385,10 +447,27 @@ export function validateDestinationInput(
     highlights: Array.isArray(body.highlights)
       ? sanitizeStringArray(body.highlights, 30, 300)
       : existing?.highlights || [],
+    attractions,
+    sampleItineraries,
+    pickupAndDeparture:
+      sanitizeString(body.pickupAndDeparture, 800, existing?.pickupAndDeparture || '') || undefined,
+    travelTips: Array.isArray(body.travelTips)
+      ? sanitizeStringArray(body.travelTips, 20, 500)
+      : existing?.travelTips,
     bestTimeToVisit: sanitizeString(body.bestTimeToVisit, 500, existing?.bestTimeToVisit || ''),
     whyTravelWithUs: sanitizeString(body.whyTravelWithUs, 2000, existing?.whyTravelWithUs || ''),
+    faqs,
+    relatedDestinationSlugs: Array.isArray(body.relatedDestinationSlugs)
+      ? sanitizeStringArray(body.relatedDestinationSlugs, 10, 100)
+      : existing?.relatedDestinationSlugs,
+    relatedPackageSlugs: Array.isArray(body.relatedPackageSlugs)
+      ? sanitizeStringArray(body.relatedPackageSlugs, 10, 100)
+      : existing?.relatedPackageSlugs,
+    seo,
     featured: typeof body.featured === 'boolean' ? body.featured : Boolean(existing?.featured),
     published: typeof body.published === 'boolean' ? body.published : existing?.published !== false,
+    createdAt: existing?.createdAt || now,
+    updatedAt: now,
   }
 }
 

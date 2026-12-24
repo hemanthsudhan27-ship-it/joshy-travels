@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   Compass,
   User,
@@ -37,6 +37,14 @@ export default function DestinationEnquiryForm({
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [todayStr, setTodayStr] = useState<string>("");
+
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      setTodayStr(new Date().toISOString().split("T")[0]);
+    });
+    return () => cancelAnimationFrame(id);
+  }, []);
 
   const validate = () => {
     const errs: Record<string, string> = {};
@@ -95,8 +103,6 @@ export default function DestinationEnquiryForm({
       setIsSubmitting(false);
     }
   };
-
-  const todayStr = new Date().toISOString().split("T")[0];
 
   return (
     <section
